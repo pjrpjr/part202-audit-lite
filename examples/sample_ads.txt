@@ -1,0 +1,22 @@
+# Anonymized Publisher /ads.txt Fixture for part202-audit-lite CI & Demo Testing
+# Demonstrates standard U.S./EU SSP lines alongside DIRECT and RESELLER lines
+# associated in public filings with 28 CFR §202.209 jurisdictions.
+
+OWNERDOMAIN=example-health-media.test
+MANAGERDOMAIN=adops.example-health-media.test
+
+# Standard U.S. / EU Programmatic SSP Seats
+google.com, pub-0000000000001001, DIRECT, f08c47fec0942fa0
+rubiconproject.com, 18420, DIRECT, 0bfd66d529a55807
+pubmatic.com, 159042, DIRECT, 5d62403b186f2ace
+indexexchange.com, 192844, DIRECT, 50b1c356f2c5c8fc
+openx.com, 540998121, DIRECT, 6a698e2ec38604c6
+applovin.com, pub-demo-7710, DIRECT, 081a9e38c26d47f3
+teads.tv, 88214, DIRECT, 15a9c44f6d26cbe1
+criteo.com, 44910, RESELLER, 9ebe8e9e8b895f51
+
+# Direct & Reseller Reference-Registry Authorizations (Public Filings Basis)
+mintegral.com, pub-demo-4421, DIRECT, 1b7c9d2e4f6a8b0c
+pangle-global.com, seat-demo-9902, RESELLER, 2c8d0e3f5a7b9c1d
+tiktok.com, tt-demo-3184, DIRECT
+yandex.ru, yx-demo-5501, RESELLER

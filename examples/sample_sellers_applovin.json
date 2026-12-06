@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "contact_email": "adops-demo@applovin.example",
+  "sellers": [
+    {
+      "seller_id": "pub-demo-7710",
+      "name": "Example Health Media LLC",
+      "domain": "example-health-media.test",
+      "seller_type": "PUBLISHER",
+      "is_confidential": 0
+    },
+    {
+      "seller_id": "partner-demo-201",
+      "name": "Mintegral International Limited",
+      "domain": "mintegral.com",
+      "seller_type": "INTERMEDIARY",
+      "is_confidential": 0
+    },
+    {
+      "seller_id": "partner-demo-202",
+      "name": "Bigo Technology Pte. Ltd.",
+      "domain": "bigo.sg",
+      "seller_type": "BOTH",
+      "is_confidential": 0
+    },
+    {
+      "seller_id": "partner-demo-999",
+      "name": "",
+      "domain": "",
+      "seller_type": "INTERMEDIARY",
+      "is_confidential": 1
+    }
+  ]
+}
