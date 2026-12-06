@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Empirical Audit of U.S. Programmatic Supply Chains Under DOJ 28 CFR Part 202 (173 Live Domains, Offline-Verifiable Ed25519 Proofs)</title>
-  <meta name="description" content="Publication-grade empirical audit of 173 U.S. domains (122 active programmatic publishers, 34,088 /ads.txt records, 173/173 offline-verifiable Ed25519 certificates) under DOJ 28 CFR Part 202 (EO 14117)." />
+  <title>2026 Empirical Audit of U.S. Programmatic Supply Chains Under DOJ 28 CFR Part 202 (359 Live Domains, Offline-Verifiable Ed25519 Proofs)</title>
+  <meta name="description" content="Publication-grade empirical audit of 359 U.S. domains (152 active programmatic publishers, 38,587 /ads.txt records, 359/359 offline-verifiable Ed25519 certificates) under DOJ 28 CFR Part 202 (EO 14117)." />
   <style>
     :root {
       --bg: #070b12;
@@ -426,7 +426,7 @@
         <span>part202-audit-lite · 2026 Empirical Whitepaper</span>
       </div>
       <div class="nav-links">
-        <a class="btn" href="./">&larr; Interactive 122-Site Index</a>
+        <a class="btn" href="./">&larr; Interactive 152-Site Index</a>
         <a class="btn" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
         <a class="btn btn-primary" href="https://github.com/pjrpjr/part202-audit-lite/issues/new/choose" target="_blank" rel="noopener noreferrer">Request Kovel Privileged Briefing</a>
       </div>
@@ -435,17 +435,17 @@
 
   <main class="article">
     <div class="kicker">2026 Empirical Data-Journalism Report · Zero CDN · 100% Ed25519 Verified</div>
-    <h1>2026 Empirical Audit of U.S. Programmatic Supply Chains Under DOJ 28 CFR Part 202 (173 Live Domains, Offline-Verifiable Ed25519 Proofs)</h1>
+    <h1>2026 Empirical Audit of U.S. Programmatic Supply Chains Under DOJ 28 CFR Part 202 (359 Live Domains, Offline-Verifiable Ed25519 Proofs)</h1>
     <p class="subtitle">
-      A passive, reproducible measurement of <strong>173 major U.S. domains</strong> across consumer health,
-      finance, news, lifestyle, tech media, and real estate — isolating <strong>122 active programmatic publishers</strong>
-      (34,088 parsed <code>/ads.txt</code> records), mapping repeating corporate parent <code>/ads.txt</code> templates,
+      A passive, reproducible measurement of <strong>359 major U.S. domains</strong> across consumer health,
+      finance, news, lifestyle, tech media, automotive/consumer, and real estate — isolating <strong>152 active programmatic publishers</strong>
+      (38,587 parsed <code>/ads.txt</code> records), mapping repeating corporate parent <code>/ads.txt</code> templates,
       quantifying upstream SSP <code>sellers.json</code> concentration, and binding every snapshot to an offline-verifiable OpenSSL Ed25519 certificate.
     </p>
 
     <div class="meta-strip">
-      <span><strong>Capture Window (UTC):</strong> 2026-12-06T12:16:28Z &rarr; 2026-12-06T14:35:44Z</span>
-      <span><strong>Ed25519 Verified:</strong> 173/173 (100.0%)</span>
+      <span><strong>Capture Window (UTC):</strong> 2026-12-06T12:16:28Z &rarr; 2026-12-06T18:04:09Z</span>
+      <span><strong>Ed25519 Verified:</strong> 359/359 (100.0%)</span>
       <span><strong>Signing Key FP:</strong> 23981885d5b12655</span>
       <span><strong>Transport:</strong> Direct U.S. Read-Only HTTP</span>
       <span><strong>Wording Guardrail:</strong> 0 Accusatory Triggers</span>
@@ -465,7 +465,7 @@
       <a href="#findings">01 Executive Findings</a>
       <a href="#statutory">02 28 CFR Part 202 Mechanics</a>
       <a href="#charts">03 Empirical Charts</a>
-      <a href="#register">04 All 17 /ads.txt Hit Publishers</a>
+      <a href="#register">04 All 20 /ads.txt Hit Publishers</a>
       <a href="#parents">05 Corporate Parent Rollups</a>
       <a href="#ssps">06 Upstream SSP sellers.json</a>
       <a href="#methodology">07 Methodology &amp; Hygiene</a>
@@ -477,43 +477,43 @@
       <div class="kpi-grid">
         <div class="kpi">
           <div class="label">Offline Ed25519 Corpus</div>
-          <div class="value green-text">173 / 173</div>
+          <div class="value green-text">359 / 359</div>
           <div class="note">100.0% independently verified via OpenSSL <code>pkeyutl -verify -rawin</code>; 0 signature failures across 3 corpus batches.</div>
         </div>
         <div class="kpi">
           <div class="label">Active Programmatic Index</div>
-          <div class="value cyan-text">122 Publishers</div>
-          <div class="note">34,088 <code>/ads.txt</code> records parsed (13,966 DIRECT [41.0%] / 20,122 RESELLER [59.0%]); 51 non-programmatic/blocked domains excluded.</div>
+          <div class="value cyan-text">152 Publishers</div>
+          <div class="note">38,587 <code>/ads.txt</code> records parsed (15,432 DIRECT [40.0%] / 23,155 RESELLER [60.0%]); 207 non-programmatic/blocked domains excluded.</div>
         </div>
         <div class="kpi">
           <div class="label">Direct /ads.txt &sect;202.209 Lines</div>
-          <div class="value amber-text">17 / 122 (13.9%)</div>
-          <div class="note">20 total lines (1 <code>DIRECT</code> [RU], 19 <code>RESELLER</code> [CN]). Just 3 Mintegral reseller seat IDs represent 80% of all lines.</div>
+          <div class="value amber-text">20 / 152 (13.2%)</div>
+          <div class="note">23 total lines (1 <code>DIRECT</code> [RU], 22 <code>RESELLER</code> [CN]). Just 3 Mintegral reseller seat IDs represent 83% of all lines.</div>
         </div>
         <div class="kpi">
           <div class="label">Consumer Health Vertical Rate</div>
-          <div class="value amber-text">11 / 34 (32.4%)</div>
+          <div class="value amber-text">11 / 38 (28.9%)</div>
           <div class="note">Highest direct <code>/ads.txt</code> incidence in the corpus — despite Personal Health Data carrying a 10&times; tighter <code>10,000</code>-person threshold (<code>&sect;202.206(f)</code>).</div>
         </div>
         <div class="kpi">
           <div class="label">Upstream SSP Diligence Scope</div>
-          <div class="value red-text">118 / 122 (96.7%)</div>
+          <div class="value red-text">138 / 152 (90.8%)</div>
           <div class="note">Publishers authorizing at least one prioritized upstream SSP whose public <code>sellers.json</code> lists &ge;1 <code>&sect;202.209</code> reference entity seat.</div>
         </div>
         <div class="kpi">
           <div class="label">Shared Corporate Templates</div>
-          <div class="value cyan-text">47 Brands / 8 Tpls</div>
-          <div class="note">38.5% of active publishers inherit line-identical parent <code>/ads.txt</code> templates across 18 multi-brand holding companies.</div>
+          <div class="value cyan-text">49 Brands / 9 Tpls</div>
+          <div class="note">32.2% of active publishers inherit line-identical parent <code>/ads.txt</code> templates across 20 multi-brand holding companies.</div>
         </div>
       </div>
 
       <div class="callout">
         <strong>Headline Structural Discovery:</strong> Three empirical patterns separate real-world U.S. programmatic supply chains from ad-hoc assumptions:
-        (1) <strong>Health-vertical asymmetry</strong> — 32.4% of active U.S. consumer health publishers (11/34)
-        publish explicit <code>&sect;202.209</code> exchange lines in <code>/ads.txt</code>, compared to 8.0% in Finance and 0.0% in Tech Media and Lifestyle;
-        (2) <strong>Reseller seat-ID amplification</strong> — 16 of 17 observed <code>mintegral.com</code> lines (94.1%)
+        (1) <strong>Health-vertical asymmetry</strong> — 28.9% of active U.S. consumer health publishers (11/38)
+        publish explicit <code>&sect;202.209</code> exchange lines in <code>/ads.txt</code>, compared to 15.9% in News &amp; Publishing, 7.4% in Finance, and 0.0% across Lifestyle, Tech Media, Auto &amp; Consumer, Real Estate;
+        (2) <strong>Reseller seat-ID amplification</strong> — 19 of 20 observed <code>mintegral.com</code> lines (95.0%)
         map to just three recurring <code>RESELLER</code> seat IDs (<code>10003</code>, <code>10026</code>, <code>10043</code>) propagated via shared templates; and
-        (3) <strong>Upstream intermediary ubiquity</strong> — even among publishers with zero direct <code>/ads.txt</code> hits, 101 of 105 authorize major U.S. SSPs whose public <code>sellers.json</code> registries include <code>&sect;202.209</code> partner seats.
+        (3) <strong>Upstream intermediary ubiquity</strong> — even among publishers with zero direct <code>/ads.txt</code> hits, 118 of 132 authorize major U.S. SSPs whose public <code>sellers.json</code> registries include <code>&sect;202.209</code> partner seats.
       </div>
     </section>
 
@@ -581,137 +581,142 @@
     <section class="chapter" id="charts">
       <h2><span class="sec-num">03</span> Empirical Visualizations (Pure Inline SVG, Derived Directly from Verified Certs)</h2>
       <p>
-        Every bar, coordinate, and ratio below is deterministically computed from the 173 verified Ed25519 certificates via
+        Every bar, coordinate, and ratio below is deterministically computed from the 359 verified Ed25519 certificates via
         <code>analyze_173_corpus.py</code> — zero external charting libraries, zero manual edits, zero estimates.
       </p>
-      <div class="chart-wrap"><svg viewBox="0 0 860 344" role="img" aria-label="Active publishers and direct ads.txt 28 CFR 202.209 observations by vertical" class="chart-svg">
-<rect x="0" y="0" width="860" height="344" rx="10" fill="#090f1a" stroke="#1e2c42"/>
-<text x="20" y="26" fill="#e6edf7" font-size="13" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Figure 1 · Active Programmatic Publishers vs. Direct /ads.txt §202.209 Lines by Vertical (n = 122)</text>
-<line x1="152.0" y1="40" x2="152.0" y2="316" stroke="#19263c" stroke-dasharray="3,3"/>
-<text x="152.0" y="332" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">0</text>
-<line x1="314.6" y1="40" x2="314.6" y2="316" stroke="#19263c" stroke-dasharray="3,3"/>
-<text x="314.6" y="332" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">10</text>
-<line x1="477.3" y1="40" x2="477.3" y2="316" stroke="#19263c" stroke-dasharray="3,3"/>
-<text x="477.3" y="332" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">20</text>
-<line x1="639.9" y1="40" x2="639.9" y2="316" stroke="#19263c" stroke-dasharray="3,3"/>
-<text x="639.9" y="332" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">30</text>
-<text x="140" y="65" text-anchor="end" fill="#fbbf24" font-size="12" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Health</text>
+      <div class="chart-wrap"><svg viewBox="0 0 860 388" role="img" aria-label="Active publishers and direct ads.txt 28 CFR 202.209 observations by vertical" class="chart-svg">
+<rect x="0" y="0" width="860" height="388" rx="10" fill="#090f1a" stroke="#1e2c42"/>
+<text x="20" y="26" fill="#e6edf7" font-size="13" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Figure 1 · Active Programmatic Publishers vs. Direct /ads.txt §202.209 Lines by Vertical (n = 152)</text>
+<line x1="152.0" y1="40" x2="152.0" y2="360" stroke="#19263c" stroke-dasharray="3,3"/>
+<text x="152.0" y="376" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">0</text>
+<line x1="277.7" y1="40" x2="277.7" y2="360" stroke="#19263c" stroke-dasharray="3,3"/>
+<text x="277.7" y="376" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">10</text>
+<line x1="403.4" y1="40" x2="403.4" y2="360" stroke="#19263c" stroke-dasharray="3,3"/>
+<text x="403.4" y="376" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">20</text>
+<line x1="529.0" y1="40" x2="529.0" y2="360" stroke="#19263c" stroke-dasharray="3,3"/>
+<text x="529.0" y="376" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">30</text>
+<line x1="654.7" y1="40" x2="654.7" y2="360" stroke="#19263c" stroke-dasharray="3,3"/>
+<text x="654.7" y="376" text-anchor="middle" fill="#647896" font-size="10.5" font-family="ui-monospace,monospace">40</text>
+<text x="140" y="65" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">News &amp; Publishing</text>
 <rect x="152" y="51" width="553.0" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<rect x="152" y="51" width="178.9" height="22" rx="4" fill="#f59e0b"/>
-<text x="715.0" y="66" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">11/34 (32.4%)</text>
-<text x="140" y="109" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">News &amp; Publishing</text>
-<rect x="152" y="95" width="504.2" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<rect x="152" y="95" width="65.1" height="22" rx="4" fill="#ef4444"/>
-<text x="666.2" y="110" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">4/31 (12.9%)</text>
+<rect x="152" y="51" width="88.0" height="22" rx="4" fill="#ef4444"/>
+<text x="715.0" y="66" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">7/44 (15.9%)</text>
+<text x="140" y="109" text-anchor="end" fill="#fbbf24" font-size="12" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Health</text>
+<rect x="152" y="95" width="477.6" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<rect x="152" y="95" width="138.2" height="22" rx="4" fill="#f59e0b"/>
+<text x="639.6" y="110" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">11/38 (28.9%)</text>
 <text x="140" y="153" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Finance</text>
-<rect x="152" y="139" width="406.6" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<rect x="152" y="139" width="32.5" height="22" rx="4" fill="#ef4444"/>
-<text x="568.6" y="154" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">2/25 (8.0%)</text>
+<rect x="152" y="139" width="339.3" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<rect x="152" y="139" width="25.1" height="22" rx="4" fill="#ef4444"/>
+<text x="501.3" y="154" fill="#fbbf24" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">2/27 (7.4%)</text>
 <text x="140" y="197" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Lifestyle</text>
-<rect x="152" y="183" width="260.2" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<text x="422.2" y="198" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/16 (0.0%)</text>
+<rect x="152" y="183" width="213.7" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<text x="375.7" y="198" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/17 (0.0%)</text>
 <text x="140" y="241" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Tech Media</text>
-<rect x="152" y="227" width="195.2" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<text x="357.2" y="242" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/12 (0.0%)</text>
-<text x="140" y="285" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real Estate</text>
-<rect x="152" y="271" width="65.1" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
-<text x="227.1" y="286" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/4 (0.0%)</text>
-<rect x="272" y="323" width="11" height="11" rx="2" fill="#1b3556" stroke="#2d5584"/>
-<text x="288" y="332" fill="#92a4bf" font-size="10.5" font-family="-apple-system,sans-serif">Active Publishers</text>
-<rect x="397" y="323" width="11" height="11" rx="2" fill="#f59e0b"/>
-<text x="413" y="332" fill="#92a4bf" font-size="10.5" font-family="-apple-system,sans-serif">Direct /ads.txt §202.209 Hits (Health = 10k Threshold)</text>
+<rect x="152" y="227" width="150.8" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<text x="312.8" y="242" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/12 (0.0%)</text>
+<text x="140" y="285" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Auto &amp; Consumer</text>
+<rect x="152" y="271" width="113.1" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<text x="275.1" y="286" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/9 (0.0%)</text>
+<text x="140" y="329" text-anchor="end" fill="#cbd5e1" font-size="12" font-weight="600" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real Estate</text>
+<rect x="152" y="315" width="62.8" height="22" rx="4" fill="#1b3556" stroke="#2d5584" stroke-width="1"/>
+<text x="224.8" y="330" fill="#8aa0bd" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace">0/5 (0.0%)</text>
+<rect x="272" y="367" width="11" height="11" rx="2" fill="#1b3556" stroke="#2d5584"/>
+<text x="288" y="376" fill="#92a4bf" font-size="10.5" font-family="-apple-system,sans-serif">Active Publishers</text>
+<rect x="397" y="367" width="11" height="11" rx="2" fill="#f59e0b"/>
+<text x="413" y="376" fill="#92a4bf" font-size="10.5" font-family="-apple-system,sans-serif">Direct /ads.txt §202.209 Hits (Health = 10k Threshold)</text>
 </svg></div>
-      <div class="chart-wrap"><svg viewBox="0 0 860 344" role="img" aria-label="Seat ID concentration across 20 direct ads.txt 28 CFR 202.209 lines" class="chart-svg">
+      <div class="chart-wrap"><svg viewBox="0 0 860 344" role="img" aria-label="Seat ID concentration across 23 direct ads.txt 28 CFR 202.209 lines" class="chart-svg">
 <rect x="0" y="0" width="860" height="344" rx="10" fill="#090f1a" stroke="#1e2c42"/>
-<text x="20" y="27" fill="#e6edf7" font-size="13" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Figure 2 · Reseller Seat-ID Amplification Across All 20 Direct /ads.txt §202.209 Lines</text>
-<text x="248" y="65" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10003 [CN]</text>
+<text x="20" y="27" fill="#e6edf7" font-size="13" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Figure 2 · Reseller Seat-ID Amplification Across All 23 Direct /ads.txt §202.209 Lines</text>
+<text x="248" y="65" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10043 [CN]</text>
 <rect x="260" y="52" width="405.0" height="20" rx="4" fill="#38bdf8"/>
-<text x="675.0" y="66" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">6 sites (30%) · RESELLER</text>
-<text x="248" y="103" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10026 [CN]</text>
-<rect x="260" y="90" width="337.5" height="20" rx="4" fill="#38bdf8"/>
-<text x="607.5" y="104" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">5 sites (25%) · RESELLER</text>
-<text x="248" y="141" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10043 [CN]</text>
-<rect x="260" y="128" width="337.5" height="20" rx="4" fill="#38bdf8"/>
-<text x="607.5" y="142" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">5 sites (25%) · RESELLER</text>
+<text x="675.0" y="66" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">8 sites (35%) · RESELLER</text>
+<text x="248" y="103" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10003 [CN]</text>
+<rect x="260" y="90" width="303.8" height="20" rx="4" fill="#38bdf8"/>
+<text x="573.8" y="104" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">6 sites (26%) · RESELLER</text>
+<text x="248" y="141" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 10026 [CN]</text>
+<rect x="260" y="128" width="253.1" height="20" rx="4" fill="#38bdf8"/>
+<text x="523.1" y="142" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">5 sites (22%) · RESELLER</text>
 <text x="248" y="179" text-anchor="end" fill="#92a4bf" font-size="11.5" font-family="ui-monospace,monospace">bigo.sg · tef1q2vbni [CN]</text>
-<rect x="260" y="166" width="67.5" height="20" rx="4" fill="#64748b"/>
-<text x="337.5" y="180" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (5%) · RESELLER</text>
+<rect x="260" y="166" width="50.6" height="20" rx="4" fill="#64748b"/>
+<text x="320.6" y="180" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (4%) · RESELLER</text>
 <text x="248" y="217" text-anchor="end" fill="#92a4bf" font-size="11.5" font-family="ui-monospace,monospace">bigo.sg · tf1ora1ldf [CN]</text>
-<rect x="260" y="204" width="67.5" height="20" rx="4" fill="#64748b"/>
-<text x="337.5" y="218" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (5%) · RESELLER</text>
+<rect x="260" y="204" width="50.6" height="20" rx="4" fill="#64748b"/>
+<text x="320.6" y="218" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (4%) · RESELLER</text>
 <text x="248" y="255" text-anchor="end" fill="#92a4bf" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com · 16124 [CN]</text>
-<rect x="260" y="242" width="67.5" height="20" rx="4" fill="#64748b"/>
-<text x="337.5" y="256" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (5%) · RESELLER</text>
+<rect x="260" y="242" width="50.6" height="20" rx="4" fill="#64748b"/>
+<text x="320.6" y="256" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (4%) · RESELLER</text>
 <text x="248" y="293" text-anchor="end" fill="#92a4bf" font-size="11.5" font-family="ui-monospace,monospace">yandex.com · a90af27cf576… [RU]</text>
-<rect x="260" y="280" width="67.5" height="20" rx="4" fill="#ef4444"/>
-<text x="337.5" y="294" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (5%) · DIRECT</text>
-<text x="20" y="334" fill="#7dd3fc" font-size="11" font-family="-apple-system,sans-serif">Finding: Just three mintegral.com RESELLER seat IDs (10003, 10026, 10043) account for 16 of 20 observed lines (80.0% overall; 94.1% of Mintegral lines).</text>
+<rect x="260" y="280" width="50.6" height="20" rx="4" fill="#ef4444"/>
+<text x="320.6" y="294" fill="#cbd5e1" font-size="11" font-family="ui-monospace,monospace">1 sites (4%) · DIRECT</text>
+<text x="20" y="334" fill="#7dd3fc" font-size="11" font-family="-apple-system,sans-serif">Finding: Just three mintegral.com RESELLER seat IDs (10003, 10026, 10043) account for 19 of 23 observed lines (82.6% overall; 95.0% of Mintegral lines).</text>
 </svg></div>
       <div class="chart-wrap"><svg viewBox="0 0 860 410" role="img" aria-label="Upstream SSP sellers.json reach and 28 CFR 202.209 ecosystem seat concentration" class="chart-svg">
 <rect x="0" y="0" width="860" height="410" rx="10" fill="#090f1a" stroke="#1e2c42"/>
 <text x="20" y="25" fill="#e6edf7" font-size="13" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Figure 3 · Upstream SSP sellers.json Reach vs. Observed §202.209 Partner Seats (Top-5 Lookup Lower Bound)</text>
-<text x="154" y="45" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">PUBLISHER REACH (OF 122 ACTIVE)</text>
+<text x="154" y="45" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">PUBLISHER REACH (OF 152 ACTIVE)</text>
 <text x="485" y="45" fill="#fbbf24" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace">OBSERVED §202.209 SEATS IN SELLERS.JSON</text>
 <text x="144" y="74" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">indexexchange.com</text>
 <rect x="154" y="61" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="61" width="201.4" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="74" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">117 (96%)</text>
+<rect x="154" y="61" width="186.5" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="74" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">135 (89%)</text>
 <rect x="485" y="61" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="61" width="113.8" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="74" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">9 seats</text>
 <text x="144" y="110" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">triplelift.com</text>
 <rect x="154" y="97" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="97" width="198.0" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="110" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">115 (94%)</text>
+<rect x="154" y="97" width="181.0" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="110" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">131 (86%)</text>
 <rect x="485" y="97" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="97" width="50.6" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="110" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">4 seats</text>
 <text x="144" y="146" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">sharethrough.com</text>
 <rect x="154" y="133" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="133" width="165.2" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="146" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 96 (79%)</text>
+<rect x="154" y="133" width="152.0" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="146" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">110 (72%)</text>
 <rect x="485" y="133" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="133" width="25.3" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="146" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">2 seats</text>
 <text x="144" y="182" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">pubmatic.com</text>
 <rect x="154" y="169" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="169" width="34.4" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="182" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 20 (16%)</text>
+<rect x="154" y="169" width="37.3" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="182" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 27 (18%)</text>
 <rect x="485" y="169" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="169" width="215.0" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="182" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">17 seats</text>
 <text x="144" y="218" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">mintegral.com</text>
 <rect x="154" y="205" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="205" width="27.5" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="218" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 16 (13%)</text>
+<rect x="154" y="205" width="26.2" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="218" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 19 (12%)</text>
 <rect x="485" y="205" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="205" width="151.8" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="218" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">12 seats</text>
-<text x="144" y="254" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">criteo.com</text>
+<text x="144" y="254" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">rubiconproject.com</text>
 <rect x="154" y="241" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="241" width="18.9" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="254" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 11 (9%)</text>
+<rect x="154" y="241" width="16.6" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="254" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 12 (8%)</text>
 <rect x="485" y="241" width="215" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="485" y="241" width="37.9" height="18" rx="3" fill="#f59e0b"/>
-<text x="708" y="254" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">3 seats</text>
-<text x="144" y="290" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">applovin.com</text>
+<rect x="485" y="241" width="101.2" height="18" rx="3" fill="#f59e0b"/>
+<text x="708" y="254" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">8 seats</text>
+<text x="144" y="290" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">criteo.com</text>
 <rect x="154" y="277" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="277" width="12.0" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="290" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">  7 (6%)</text>
+<rect x="154" y="277" width="15.2" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="290" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace"> 11 (7%)</text>
 <rect x="485" y="277" width="215" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="485" y="277" width="101.2" height="18" rx="3" fill="#f59e0b"/>
-<text x="708" y="290" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">8 seats (+56 conf.)</text>
-<text x="144" y="326" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">rubiconproject.com</text>
+<rect x="485" y="277" width="37.9" height="18" rx="3" fill="#f59e0b"/>
+<text x="708" y="290" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">3 seats</text>
+<text x="144" y="326" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">applovin.com</text>
 <rect x="154" y="313" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="313" width="12.0" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="326" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">  7 (6%)</text>
+<rect x="154" y="313" width="9.7" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="326" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">  7 (5%)</text>
 <rect x="485" y="313" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="313" width="101.2" height="18" rx="3" fill="#f59e0b"/>
-<text x="708" y="326" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">8 seats</text>
+<text x="708" y="326" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">8 seats (+56 conf.)</text>
 <text x="144" y="362" text-anchor="end" fill="#e6edf7" font-size="11.5" font-family="ui-monospace,monospace">inmobi.com</text>
 <rect x="154" y="349" width="210" height="18" rx="3" fill="#0f1b2d"/>
-<rect x="154" y="349" width="4.0" height="18" rx="3" fill="#0ea5e9"/>
-<text x="372" y="362" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">  2 (2%)</text>
+<rect x="154" y="349" width="4.1" height="18" rx="3" fill="#0ea5e9"/>
+<text x="372" y="362" fill="#92a4bf" font-size="11" font-family="ui-monospace,monospace">  3 (2%)</text>
 <rect x="485" y="349" width="215" height="18" rx="3" fill="#0f1b2d"/>
 <rect x="485" y="349" width="75.9" height="18" rx="3" fill="#f59e0b"/>
 <text x="708" y="362" fill="#fbbf24" font-size="11" font-family="ui-monospace,monospace">6 seats</text>
@@ -769,12 +774,12 @@
     </section>
 
     <section class="chapter" id="register">
-      <h2><span class="sec-num">04</span> Complete Register: All 17 Publishers with Public <code>/ads.txt</code> &sect;202.209 Reference Lines</h2>
+      <h2><span class="sec-num">04</span> Complete Register: All 20 Publishers with Public <code>/ads.txt</code> &sect;202.209 Reference Lines</h2>
       <p>
-        Across 122 active programmatic publishers (34,088 total parsed lines),
-        <strong>17 domains (13.9%)</strong> contained exactly
-        <strong>20 explicit <code>/ads.txt</code> lines</strong> referencing exchange domains linked in public corporate
-        disclosures to <code>28 CFR &sect;202.209</code> jurisdictions: 17 <code>mintegral.com</code>
+        Across 152 active programmatic publishers (38,587 total parsed lines),
+        <strong>20 domains (13.2%)</strong> contained exactly
+        <strong>23 explicit <code>/ads.txt</code> lines</strong> referencing exchange domains linked in public corporate
+        disclosures to <code>28 CFR &sect;202.209</code> jurisdictions: 20 <code>mintegral.com</code>
         (HKEX 1860.HK, Mobvista Inc.), 2 <code>bigo.sg</code> (SEC Form 20-F, JOYY Inc.), and
         1 <code>yandex.com</code> (RU public corporate &amp; IAB filings — the sole <code>DIRECT</code> authorization observed).
       </p>
@@ -792,7 +797,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="mono strong">singlecare.com</td><td>RxSense / SingleCare</td><td><span class="tag">Health</span></td><td class="num mono">762</td><td><span class="mono-pill pill-amber">L224 mintegral.com (10043 RESELLER [CN])</span><br/><span class="mono-pill pill-amber">L444 mintegral.com (10026 RESELLER [CN])</span><br/><span class="mono-pill pill-red">L605 yandex.com (a90af27cf576c45e86984e256f43ed23 DIRECT [RU])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-C81C4F76E790<br/><span class="muted">sha256:c81c4f76e79044bb…</span></td></tr><tr><td class="mono strong">aol.com</td><td>Yahoo (Apollo)</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">1,157</td><td><span class="mono-pill pill-amber">L1240 mintegral.com (10043 RESELLER [CN])</span><br/><span class="mono-pill pill-amber">L1364 bigo.sg (tf1ora1ldf RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-17CFAFB13209<br/><span class="muted">sha256:17cfafb13209b075…</span></td></tr><tr><td class="mono strong">cnn.com</td><td>Warner Bros. Discovery</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">860</td><td><span class="mono-pill pill-amber">L383 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">33</td><td class="mono dim">PART202_RADAR-696FF21FDB68<br/><span class="muted">sha256:696ff21fdb681398…</span></td></tr><tr><td class="mono strong">huffpost.com</td><td>BuzzFeed, Inc.</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">2,513</td><td><span class="mono-pill pill-amber">L948 mintegral.com (16124 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-9365E273D956<br/><span class="muted">sha256:9365e273d95653b1…</span></td></tr><tr><td class="mono strong">espn.com</td><td>The Walt Disney Company</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">828</td><td><span class="mono-pill pill-amber">L565 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-7277138268FD<br/><span class="muted">sha256:7277138268fd37dc…</span></td></tr><tr><td class="mono strong">fortune.com</td><td>Fortune Media</td><td><span class="tag">Finance</span></td><td class="num mono">753</td><td><span class="mono-pill pill-amber">L268 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-6297F15BDB3E<br/><span class="muted">sha256:6297f15bdb3e2815…</span></td></tr><tr><td class="mono strong">emedicinehealth.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-005EC8005DC4<br/><span class="muted">sha256:005ec8005dc4cf44…</span></td></tr><tr><td class="mono strong">medicinenet.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-4D970666451C<br/><span class="muted">sha256:4d970666451c2810…</span></td></tr><tr><td class="mono strong">rxlist.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-8022E977E03E<br/><span class="muted">sha256:8022e977e03e402d…</span></td></tr><tr><td class="mono strong">webmd.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-ADC9BB5DAB8B<br/><span class="muted">sha256:adc9bb5dab8be489…</span></td></tr><tr><td class="mono strong">drugs.com</td><td>Drugsite Trust</td><td><span class="tag">Health</span></td><td class="num mono">480</td><td><span class="mono-pill pill-amber">L237 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-A5DC943803E4<br/><span class="muted">sha256:a5dc943803e4d340…</span></td></tr><tr><td class="mono strong">greatist.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-220FED74B094<br/><span class="muted">sha256:220fed74b0942a47…</span></td></tr><tr><td class="mono strong">healthline.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-0764A2658CBA<br/><span class="muted">sha256:0764a2658cba0e3f…</span></td></tr><tr><td class="mono strong">medicalnewstoday.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-1B958900C621<br/><span class="muted">sha256:1b958900c6215f23…</span></td></tr><tr><td class="mono strong">psychcentral.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-C0163A38B96E<br/><span class="muted">sha256:c0163a38b96ef649…</span></td></tr><tr><td class="mono strong">barchart.com</td><td>Barchart</td><td><span class="tag">Finance</span></td><td class="num mono">262</td><td><span class="mono-pill pill-amber">L70 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-7A0E06342E45<br/><span class="muted">sha256:7a0e06342e45dae8…</span></td></tr><tr><td class="mono strong">patient.info</td><td>Navigate Health</td><td><span class="tag">Health</span></td><td class="num mono">524</td><td><span class="mono-pill pill-amber">L274 bigo.sg (tef1q2vbni RESELLER [CN])</span></td><td class="num mono strong">15</td><td class="mono dim">PART202_RADAR-3FA2E66C4A50<br/><span class="muted">sha256:3fa2e66c4a506587…</span></td></tr>
+            <tr><td class="mono strong">singlecare.com</td><td>RxSense / SingleCare</td><td><span class="tag">Health</span></td><td class="num mono">762</td><td><span class="mono-pill pill-amber">L224 mintegral.com (10043 RESELLER [CN])</span><br/><span class="mono-pill pill-amber">L444 mintegral.com (10026 RESELLER [CN])</span><br/><span class="mono-pill pill-red">L605 yandex.com (a90af27cf576c45e86984e256f43ed23 DIRECT [RU])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-C81C4F76E790<br/><span class="muted">sha256:c81c4f76e79044bb…</span></td></tr><tr><td class="mono strong">aol.com</td><td>Yahoo (Apollo)</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">1,157</td><td><span class="mono-pill pill-amber">L1240 mintegral.com (10043 RESELLER [CN])</span><br/><span class="mono-pill pill-amber">L1364 bigo.sg (tf1ora1ldf RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-17CFAFB13209<br/><span class="muted">sha256:17cfafb13209b075…</span></td></tr><tr><td class="mono strong">cnn.com</td><td>Warner Bros. Discovery</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">860</td><td><span class="mono-pill pill-amber">L383 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">33</td><td class="mono dim">PART202_RADAR-696FF21FDB68<br/><span class="muted">sha256:696ff21fdb681398…</span></td></tr><tr><td class="mono strong">huffpost.com</td><td>BuzzFeed, Inc.</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">2,513</td><td><span class="mono-pill pill-amber">L948 mintegral.com (16124 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-9365E273D956<br/><span class="muted">sha256:9365e273d95653b1…</span></td></tr><tr><td class="mono strong">nationalreview.com</td><td>National Review, Inc.</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">1,425</td><td><span class="mono-pill pill-amber">L335 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-B83267874830<br/><span class="muted">sha256:b832678748301499…</span></td></tr><tr><td class="mono strong">espn.com</td><td>The Walt Disney Company</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">828</td><td><span class="mono-pill pill-amber">L565 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-7277138268FD<br/><span class="muted">sha256:7277138268fd37dc…</span></td></tr><tr><td class="mono strong">fortune.com</td><td>Fortune Media</td><td><span class="tag">Finance</span></td><td class="num mono">753</td><td><span class="mono-pill pill-amber">L268 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-6297F15BDB3E<br/><span class="muted">sha256:6297f15bdb3e2815…</span></td></tr><tr><td class="mono strong">propublica.org</td><td>ProPublica</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">703</td><td><span class="mono-pill pill-amber">L34 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-8BDACBA6FB73<br/><span class="muted">sha256:8bdacba6fb73df24…</span></td></tr><tr><td class="mono strong">emedicinehealth.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-005EC8005DC4<br/><span class="muted">sha256:005ec8005dc4cf44…</span></td></tr><tr><td class="mono strong">medicinenet.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-4D970666451C<br/><span class="muted">sha256:4d970666451c2810…</span></td></tr><tr><td class="mono strong">rxlist.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-8022E977E03E<br/><span class="muted">sha256:8022e977e03e402d…</span></td></tr><tr><td class="mono strong">webmd.com</td><td>Internet Brands / WebMD (KKR)</td><td><span class="tag">Health</span></td><td class="num mono">623</td><td><span class="mono-pill pill-amber">L289 mintegral.com (10026 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-ADC9BB5DAB8B<br/><span class="muted">sha256:adc9bb5dab8be489…</span></td></tr><tr><td class="mono strong">drugs.com</td><td>Drugsite Trust</td><td><span class="tag">Health</span></td><td class="num mono">480</td><td><span class="mono-pill pill-amber">L237 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-A5DC943803E4<br/><span class="muted">sha256:a5dc943803e4d340…</span></td></tr><tr><td class="mono strong">reason.com</td><td>Reason Foundation</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">438</td><td><span class="mono-pill pill-amber">L308 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-4DC183B6EBF5<br/><span class="muted">sha256:4dc183b6ebf5d0a3…</span></td></tr><tr><td class="mono strong">greatist.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-220FED74B094<br/><span class="muted">sha256:220fed74b0942a47…</span></td></tr><tr><td class="mono strong">healthline.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-0764A2658CBA<br/><span class="muted">sha256:0764a2658cba0e3f…</span></td></tr><tr><td class="mono strong">medicalnewstoday.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-1B958900C621<br/><span class="muted">sha256:1b958900c6215f23…</span></td></tr><tr><td class="mono strong">psychcentral.com</td><td>Red Ventures / RVO Health</td><td><span class="tag">Health</span></td><td class="num mono">372</td><td><span class="mono-pill pill-amber">L265 mintegral.com (10003 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-C0163A38B96E<br/><span class="muted">sha256:c0163a38b96ef649…</span></td></tr><tr><td class="mono strong">barchart.com</td><td>Barchart</td><td><span class="tag">Finance</span></td><td class="num mono">262</td><td><span class="mono-pill pill-amber">L70 mintegral.com (10043 RESELLER [CN])</span></td><td class="num mono strong">27</td><td class="mono dim">PART202_RADAR-7A0E06342E45<br/><span class="muted">sha256:7a0e06342e45dae8…</span></td></tr><tr><td class="mono strong">patient.info</td><td>Navigate Health</td><td><span class="tag">Health</span></td><td class="num mono">524</td><td><span class="mono-pill pill-amber">L274 bigo.sg (tef1q2vbni RESELLER [CN])</span></td><td class="num mono strong">15</td><td class="mono dim">PART202_RADAR-3FA2E66C4A50<br/><span class="muted">sha256:3fa2e66c4a506587…</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -801,18 +806,19 @@
     <section class="chapter" id="parents">
       <h2><span class="sec-num">05</span> Corporate Parent Holding Company Rollup &amp; Shared Template Leverage</h2>
       <p>
-        Enterprise publishing portfolios rarely manage <code>/ads.txt</code> per domain. Across the 122 active publishers
-        (spanning 51 distinct corporate parents, including <strong>18 multi-brand holding companies</strong>),
-        <strong>47 brands (38.5%)</strong> deploy line-identical shared
-        <code>/ads.txt</code> templates across <strong>8 clusters</strong>.
+        Enterprise publishing portfolios rarely manage <code>/ads.txt</code> per domain. Across the 152 active publishers
+        (spanning 79 distinct corporate parents, including <strong>20 multi-brand holding companies</strong>),
+        <strong>49 brands (32.2%)</strong> deploy line-identical shared
+        <code>/ads.txt</code> templates across <strong>9 clusters</strong>.
         Two shared health-portfolio templates alone — <strong>Internet Brands / WebMD (KKR)</strong> (623 lines &times; 4 properties, L289 <code>mintegral.com 10026</code>)
         and <strong>Red Ventures / RVO Health</strong> (372 lines &times; 4 properties, L265 <code>mintegral.com 10003</code>) — account for
         <strong>8 of the 11</strong> consumer health publishers with direct <code>/ads.txt</code> hits. Conversely,
-        <strong>Dotdash Meredith / People Inc. (IAC)</strong> (17 properties on an identical 386-line template) and
-        <strong>Hearst Communications</strong> (13 properties across 2 clean templates) illustrate clean-template hygiene at portfolio scale.
+        <strong>Dotdash Meredith / People Inc. (IAC)</strong> (17 properties on an identical 386-line template),
+        <strong>Hearst Communications</strong> (13 properties across 2 clean templates), and
+        <strong>Cox Automotive</strong> (2 properties on an identical 27-line template) illustrate clean-template governance at portfolio scale.
       </p>
 
-      <h3>5.1 Multi-Brand Holding Company Rollup (18 Conglomerates)</h3>
+      <h3>5.1 Multi-Brand Holding Company Rollup (20 Conglomerates)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -827,12 +833,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="strong">Red Ventures / RVO Health</td><td class="num mono">7</td><td><span class="mono-pill pill-amber">4/7 (4L)</span></td><td class="num mono">30</td><td class="num mono">221</td><td class="small">372-line template (4 sites) · L265 mintegral.com</td><td class="mono small dim">bankrate.com, creditcards.com, greatist.com, healthgrades.com, healthline.com (+2 more)</td></tr><tr><td class="strong">Internet Brands / WebMD (KKR)</td><td class="num mono">4</td><td><span class="mono-pill pill-amber">4/4 (4L)</span></td><td class="num mono">27</td><td class="num mono">623</td><td class="small">623-line template (4 sites) · L289 mintegral.com</td><td class="mono small dim">emedicinehealth.com, medicinenet.com, rxlist.com, webmd.com</td></tr><tr><td class="strong">Yahoo (Apollo)</td><td class="num mono">3</td><td><span class="mono-pill pill-amber">1/3 (2L)</span></td><td class="num mono">27</td><td class="num mono">651</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">aol.com, engadget.com, yahoo.com</td></tr><tr><td class="strong">Warner Bros. Discovery</td><td class="num mono">2</td><td><span class="mono-pill pill-amber">1/2 (1L)</span></td><td class="num mono">33</td><td class="num mono">554</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">bleacherreport.com, cnn.com</td></tr><tr><td class="strong">BuzzFeed, Inc.</td><td class="num mono">2</td><td><span class="mono-pill pill-amber">1/2 (1L)</span></td><td class="num mono">27</td><td class="num mono">1644</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">buzzfeed.com, huffpost.com</td></tr><tr><td class="strong">Dotdash Meredith / People Inc. (IAC)</td><td class="num mono">17</td><td><span class="mono dim">0/17</span></td><td class="num mono">15</td><td class="num mono">386</td><td class="small">386-line template (17 sites)</td><td class="mono small dim">allrecipes.com, bhg.com, eatingwell.com, foodandwine.com, health.com (+12 more)</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono">13</td><td><span class="mono dim">0/13</span></td><td class="num mono">15</td><td class="num mono">94</td><td class="small">70-line template (11 sites); 223-line template (2 sites)</td><td class="mono small dim">bicycling.com, chron.com, cosmopolitan.com, delish.com, elle.com (+8 more)</td></tr><tr><td class="strong">Ziff Davis</td><td class="num mono">9</td><td><span class="mono dim">0/9</span></td><td class="num mono">38</td><td class="num mono">222</td><td class="small">283-line template (2 sites)</td><td class="mono small dim">babycenter.com, cnet.com, everydayhealth.com, ign.com, lifehacker.com (+4 more)</td></tr><tr><td class="strong">News Corp / Dow Jones</td><td class="num mono">7</td><td><span class="mono dim">0/7</span></td><td class="num mono">38</td><td class="num mono">84</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">barrons.com, mansionglobal.com, marketwatch.com, nypost.com, pagesix.com (+2 more)</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono">7</td><td><span class="mono dim">0/7</span></td><td class="num mono">33</td><td class="num mono">50</td><td class="small">49-line template (5 sites); 51-line template (2 sites)</td><td class="mono small dim">arstechnica.com, gq.com, newyorker.com, self.com, vanityfair.com (+2 more)</td></tr><tr><td class="strong">Penske Media (PMC)</td><td class="num mono">3</td><td><span class="mono dim">0/3</span></td><td class="num mono">15</td><td class="num mono">360</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">hollywoodreporter.com, rollingstone.com, variety.com</td></tr><tr><td class="strong">The Arena Group (Paradium.AI)</td><td class="num mono">3</td><td><span class="mono dim">0/3</span></td><td class="num mono">15</td><td class="num mono">364</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">mensjournal.com, parade.com, thestreet.com</td></tr><tr><td class="strong">Zillow Group</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">38</td><td class="num mono">14</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">trulia.com, zillow.com</td></tr><tr><td class="strong">Fox Corporation</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">23</td><td class="num mono">180</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">foxbusiness.com, foxnews.com</td></tr><tr><td class="strong">NBCUniversal (Comcast)</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">23</td><td class="num mono">198</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">cnbc.com, nbcnews.com</td></tr><tr><td class="strong">Axel Springer</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">21</td><td class="num mono">117</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">businessinsider.com, politico.com</td></tr><tr><td class="strong">Francisco Partners</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">15</td><td class="num mono">130</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">myfitnesspal.com, weather.com</td></tr><tr><td class="strong">Vox Media</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">15</td><td class="num mono">194</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">theverge.com, vox.com</td></tr>
+            <tr><td class="strong">Red Ventures / RVO Health</td><td class="num mono">7</td><td><span class="mono-pill pill-amber">4/7 (4L)</span></td><td class="num mono">30</td><td class="num mono">221</td><td class="small">372-line template (4 sites) · L265 mintegral.com</td><td class="mono small dim">bankrate.com, creditcards.com, greatist.com, healthgrades.com, healthline.com (+2 more)</td></tr><tr><td class="strong">Internet Brands / WebMD (KKR)</td><td class="num mono">4</td><td><span class="mono-pill pill-amber">4/4 (4L)</span></td><td class="num mono">27</td><td class="num mono">623</td><td class="small">623-line template (4 sites) · L289 mintegral.com</td><td class="mono small dim">emedicinehealth.com, medicinenet.com, rxlist.com, webmd.com</td></tr><tr><td class="strong">Yahoo (Apollo)</td><td class="num mono">3</td><td><span class="mono-pill pill-amber">1/3 (2L)</span></td><td class="num mono">27</td><td class="num mono">651</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">aol.com, engadget.com, yahoo.com</td></tr><tr><td class="strong">Warner Bros. Discovery</td><td class="num mono">2</td><td><span class="mono-pill pill-amber">1/2 (1L)</span></td><td class="num mono">33</td><td class="num mono">554</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">bleacherreport.com, cnn.com</td></tr><tr><td class="strong">BuzzFeed, Inc.</td><td class="num mono">2</td><td><span class="mono-pill pill-amber">1/2 (1L)</span></td><td class="num mono">27</td><td class="num mono">1644</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">buzzfeed.com, huffpost.com</td></tr><tr><td class="strong">Dotdash Meredith / People Inc. (IAC)</td><td class="num mono">17</td><td><span class="mono dim">0/17</span></td><td class="num mono">15</td><td class="num mono">386</td><td class="small">386-line template (17 sites)</td><td class="mono small dim">allrecipes.com, bhg.com, eatingwell.com, foodandwine.com, health.com (+12 more)</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono">13</td><td><span class="mono dim">0/13</span></td><td class="num mono">15</td><td class="num mono">94</td><td class="small">70-line template (11 sites); 223-line template (2 sites)</td><td class="mono small dim">bicycling.com, chron.com, cosmopolitan.com, delish.com, elle.com (+8 more)</td></tr><tr><td class="strong">Ziff Davis</td><td class="num mono">9</td><td><span class="mono dim">0/9</span></td><td class="num mono">38</td><td class="num mono">222</td><td class="small">283-line template (2 sites)</td><td class="mono small dim">babycenter.com, cnet.com, everydayhealth.com, ign.com, lifehacker.com (+4 more)</td></tr><tr><td class="strong">News Corp / Dow Jones</td><td class="num mono">7</td><td><span class="mono dim">0/7</span></td><td class="num mono">38</td><td class="num mono">84</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">barrons.com, mansionglobal.com, marketwatch.com, nypost.com, pagesix.com (+2 more)</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono">7</td><td><span class="mono dim">0/7</span></td><td class="num mono">33</td><td class="num mono">50</td><td class="small">49-line template (5 sites); 51-line template (2 sites)</td><td class="mono small dim">arstechnica.com, gq.com, newyorker.com, self.com, vanityfair.com (+2 more)</td></tr><tr><td class="strong">Penske Media (PMC)</td><td class="num mono">3</td><td><span class="mono dim">0/3</span></td><td class="num mono">15</td><td class="num mono">360</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">hollywoodreporter.com, rollingstone.com, variety.com</td></tr><tr><td class="strong">The Arena Group (Paradium.AI)</td><td class="num mono">3</td><td><span class="mono dim">0/3</span></td><td class="num mono">15</td><td class="num mono">364</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">mensjournal.com, parade.com, thestreet.com</td></tr><tr><td class="strong">Cox Automotive</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">38</td><td class="num mono">27</td><td class="small">27-line template (2 sites)</td><td class="mono small dim">autotrader.com, kbb.com</td></tr><tr><td class="strong">Zillow Group</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">38</td><td class="num mono">14</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">trulia.com, zillow.com</td></tr><tr><td class="strong">Fox Corporation</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">23</td><td class="num mono">180</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">foxbusiness.com, foxnews.com</td></tr><tr><td class="strong">NBCUniversal (Comcast)</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">23</td><td class="num mono">198</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">cnbc.com, nbcnews.com</td></tr><tr><td class="strong">Axel Springer</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">21</td><td class="num mono">117</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">businessinsider.com, politico.com</td></tr><tr><td class="strong">Francisco Partners</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">15</td><td class="num mono">130</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">myfitnesspal.com, weather.com</td></tr><tr><td class="strong">Mansueto Ventures</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">15</td><td class="num mono">118</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">fastcompany.com, inc.com</td></tr><tr><td class="strong">Vox Media</td><td class="num mono">2</td><td><span class="mono dim">0/2</span></td><td class="num mono">15</td><td class="num mono">194</td><td class="small">Distinct per-brand templates</td><td class="mono small dim">theverge.com, vox.com</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3>5.2 All 8 Exact Shared <code>/ads.txt</code> Template Clusters (47 Brands)</h3>
+      <h3>5.2 All 9 Exact Shared <code>/ads.txt</code> Template Clusters (49 Brands)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -846,7 +852,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="strong">Dotdash Meredith / People Inc. (IAC)</td><td class="num mono strong">17</td><td class="num mono">386 <span class="muted">(253D/133R)</span></td><td class="num mono">62</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">allrecipes.com, bhg.com, eatingwell.com, foodandwine.com, health.com, investopedia.com, marthastewart.com, parents.com, people.com, realsimple.com, shape.com, southernliving.com, thebalancemoney.com, thespruce.com, verywellfit.com, verywellhealth.com, verywellmind.com</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono strong">11</td><td class="num mono">70 <span class="muted">(69D/1R)</span></td><td class="num mono">26</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">bicycling.com, cosmopolitan.com, delish.com, elle.com, esquire.com, goodhousekeeping.com, menshealth.com, popularmechanics.com, prevention.com, runnersworld.com, womenshealthmag.com</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono strong">5</td><td class="num mono">49 <span class="muted">(46D/3R)</span></td><td class="num mono">23</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">arstechnica.com, gq.com, self.com, vanityfair.com, wired.com</td></tr><tr><td class="strong">Internet Brands / WebMD (KKR)</td><td class="num mono strong">4</td><td class="num mono">623 <span class="muted">(134D/489R)</span></td><td class="num mono">139</td><td class="small amber-text">L289 mintegral.com (10026 RESELLER)</td><td class="mono small dim">emedicinehealth.com, medicinenet.com, rxlist.com, webmd.com</td></tr><tr><td class="strong">Red Ventures / RVO Health</td><td class="num mono strong">4</td><td class="num mono">372 <span class="muted">(99D/273R)</span></td><td class="num mono">84</td><td class="small amber-text">L265 mintegral.com (10003 RESELLER)</td><td class="mono small dim">greatist.com, healthline.com, medicalnewstoday.com, psychcentral.com</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono strong">2</td><td class="num mono">51 <span class="muted">(48D/3R)</span></td><td class="num mono">23</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">newyorker.com, vogue.com</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono strong">2</td><td class="num mono">223 <span class="muted">(126D/97R)</span></td><td class="num mono">49</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">chron.com, sfgate.com</td></tr><tr><td class="strong">Ziff Davis</td><td class="num mono strong">2</td><td class="num mono">283 <span class="muted">(128D/155R)</span></td><td class="num mono">70</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">cnet.com, zdnet.com</td></tr>
+            <tr><td class="strong">Dotdash Meredith / People Inc. (IAC)</td><td class="num mono strong">17</td><td class="num mono">386 <span class="muted">(253D/133R)</span></td><td class="num mono">62</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">allrecipes.com, bhg.com, eatingwell.com, foodandwine.com, health.com, investopedia.com, marthastewart.com, parents.com, people.com, realsimple.com, shape.com, southernliving.com, thebalancemoney.com, thespruce.com, verywellfit.com, verywellhealth.com, verywellmind.com</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono strong">11</td><td class="num mono">70 <span class="muted">(69D/1R)</span></td><td class="num mono">26</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">bicycling.com, cosmopolitan.com, delish.com, elle.com, esquire.com, goodhousekeeping.com, menshealth.com, popularmechanics.com, prevention.com, runnersworld.com, womenshealthmag.com</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono strong">5</td><td class="num mono">49 <span class="muted">(46D/3R)</span></td><td class="num mono">23</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">arstechnica.com, gq.com, self.com, vanityfair.com, wired.com</td></tr><tr><td class="strong">Internet Brands / WebMD (KKR)</td><td class="num mono strong">4</td><td class="num mono">623 <span class="muted">(134D/489R)</span></td><td class="num mono">139</td><td class="small amber-text">L289 mintegral.com (10026 RESELLER)</td><td class="mono small dim">emedicinehealth.com, medicinenet.com, rxlist.com, webmd.com</td></tr><tr><td class="strong">Red Ventures / RVO Health</td><td class="num mono strong">4</td><td class="num mono">372 <span class="muted">(99D/273R)</span></td><td class="num mono">84</td><td class="small amber-text">L265 mintegral.com (10003 RESELLER)</td><td class="mono small dim">greatist.com, healthline.com, medicalnewstoday.com, psychcentral.com</td></tr><tr><td class="strong">Condé Nast (Advance Publications)</td><td class="num mono strong">2</td><td class="num mono">51 <span class="muted">(48D/3R)</span></td><td class="num mono">23</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">newyorker.com, vogue.com</td></tr><tr><td class="strong">Cox Automotive</td><td class="num mono strong">2</td><td class="num mono">27 <span class="muted">(22D/5R)</span></td><td class="num mono">8</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">autotrader.com, kbb.com</td></tr><tr><td class="strong">Hearst Communications</td><td class="num mono strong">2</td><td class="num mono">223 <span class="muted">(126D/97R)</span></td><td class="num mono">49</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">chron.com, sfgate.com</td></tr><tr><td class="strong">Ziff Davis</td><td class="num mono strong">2</td><td class="num mono">283 <span class="muted">(128D/155R)</span></td><td class="num mono">70</td><td class="small dim">0 direct /ads.txt §202.209 lines</td><td class="mono small dim">cnet.com, zdnet.com</td></tr>
           </tbody>
         </table>
       </div>
@@ -855,15 +861,15 @@
     <section class="chapter" id="ssps">
       <h2><span class="sec-num">06</span> Upstream SSP <code>sellers.json</code> Concentration &amp; Indirect Diligence Scope</h2>
       <p>
-        Auditing <code>/ads.txt</code> alone catches only direct or explicit reseller authorizations (13.9% of publishers).
+        Auditing <code>/ads.txt</code> alone catches only direct or explicit reseller authorizations (13.2% of publishers).
         When cross-referencing up to 5 prioritized upstream SSP <code>/sellers.json</code> registries per publisher,
-        <strong>118 of 122 active publishers (96.7%)</strong>
+        <strong>138 of 152 active publishers (90.8%)</strong>
         reference at least one SSP listing entities associated with <code>28 CFR &sect;202.209</code> jurisdictions in its public partner table.
-        Only <strong>4 minimal-stack publishers</strong> (1&ndash;4 <code>/ads.txt</code> lines each:
-        <code>experian.com (1L), money.com (1L), morningstar.com (1L), nerdwallet.com (4L)</code>) showed zero upstream partner seats within the queried window.
+        Only <strong>14 minimal-stack publishers</strong> (1&ndash;4 <code>/ads.txt</code> lines each:
+        <code>autozone.com (1L), care.com (1L), carfax.com (1L), cvs.com (1L), experian.com (1L), hbr.org (2L), justanswer.com (1L), money.com (1L), morningstar.com (1L), nerdwallet.com (4L), realself.com (2L), semafor.com (1L), sitejabber.com (2L), springhealth.com (1L)</code>) showed zero upstream partner seats within the queried window.
       </p>
 
-      <h3>6.1 SSP <code>sellers.json</code> Concentration Across the 122-Publisher Corpus</h3>
+      <h3>6.1 SSP <code>sellers.json</code> Concentration Across the 152-Publisher Corpus</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -878,14 +884,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="mono strong">indexexchange.com</td><td class="num mono">117 <span class="muted">(95.9%)</span></td><td class="num mono strong amber-text">9</td><td class="num mono">4,053</td><td class="num mono">2,276</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN]</td></tr><tr><td class="mono strong">triplelift.com</td><td class="num mono">115 <span class="muted">(94.3%)</span></td><td class="num mono strong amber-text">4</td><td class="num mono">8,039</td><td class="num mono">4,204</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN]</td></tr><tr><td class="mono strong">sharethrough.com</td><td class="num mono">96 <span class="muted">(78.7%)</span></td><td class="num mono strong amber-text">2</td><td class="num mono">5,246</td><td class="num mono">2,462</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN]</td></tr><tr><td class="mono strong">gumgum.com</td><td class="num mono">24 <span class="muted">(19.7%)</span></td><td class="num mono strong dim">0</td><td class="num mono">597</td><td class="num mono">150</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr><tr><td class="mono strong">pubmatic.com</td><td class="num mono">20 <span class="muted">(16.4%)</span></td><td class="num mono strong amber-text">17</td><td class="num mono">6,559</td><td class="num mono">2,939</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN], Cheetah Mobile [CN], Mintegral / Mobvista [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">mintegral.com</td><td class="num mono">16 <span class="muted">(13.1%)</span></td><td class="num mono strong amber-text">12</td><td class="num mono">2,711</td><td class="num mono">13</td><td class="num mono">0</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Bigo Ads / JOYY [CN], Cheetah Mobile [CN], Kuaishou / Kwai [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">criteo.com</td><td class="num mono">11 <span class="muted">(9.0%)</span></td><td class="num mono strong amber-text">3</td><td class="num mono">1,707</td><td class="num mono">538</td><td class="num mono">0</td><td class="small dim">Mintegral / Mobvista [CN], SHAREit / SmartAd [CN]</td></tr><tr><td class="mono strong">applovin.com</td><td class="num mono">7 <span class="muted">(5.7%)</span></td><td class="num mono strong amber-text">8</td><td class="num mono">6,855</td><td class="num mono">16</td><td class="num mono">56</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Baidu / Baidu Tongji [CN], Kuaishou / Kwai [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], VK / myTarget [RU]</td></tr><tr><td class="mono strong">rubiconproject.com</td><td class="num mono">7 <span class="muted">(5.7%)</span></td><td class="num mono strong amber-text">8</td><td class="num mono">3,362</td><td class="num mono">1,699</td><td class="num mono">0</td><td class="small dim">Baidu / Baidu Tongji [CN], Bigo Ads / JOYY [CN], Mintegral / Mobvista [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN]</td></tr><tr><td class="mono strong">google.com</td><td class="num mono">3 <span class="muted">(2.5%)</span></td><td class="num mono strong dim">0</td><td class="num mono">0</td><td class="num mono">0</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr><tr><td class="mono strong">inmobi.com</td><td class="num mono">2 <span class="muted">(1.6%)</span></td><td class="num mono strong amber-text">6</td><td class="num mono">3,262</td><td class="num mono">649</td><td class="num mono">0</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Bigo Ads / JOYY [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">contextweb.com</td><td class="num mono">1 <span class="muted">(0.8%)</span></td><td class="num mono strong dim">0</td><td class="num mono">34</td><td class="num mono">24</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr>
+            <tr><td class="mono strong">indexexchange.com</td><td class="num mono">135 <span class="muted">(88.8%)</span></td><td class="num mono strong amber-text">9</td><td class="num mono">4,053</td><td class="num mono">2,276</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN]</td></tr><tr><td class="mono strong">triplelift.com</td><td class="num mono">131 <span class="muted">(86.2%)</span></td><td class="num mono strong amber-text">4</td><td class="num mono">8,039</td><td class="num mono">4,204</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN]</td></tr><tr><td class="mono strong">sharethrough.com</td><td class="num mono">110 <span class="muted">(72.4%)</span></td><td class="num mono strong amber-text">2</td><td class="num mono">5,246</td><td class="num mono">2,462</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN]</td></tr><tr><td class="mono strong">pubmatic.com</td><td class="num mono">27 <span class="muted">(17.8%)</span></td><td class="num mono strong amber-text">17</td><td class="num mono">6,559</td><td class="num mono">2,939</td><td class="num mono">0</td><td class="small dim">Bigo Ads / JOYY [CN], Cheetah Mobile [CN], Mintegral / Mobvista [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">gumgum.com</td><td class="num mono">25 <span class="muted">(16.4%)</span></td><td class="num mono strong dim">0</td><td class="num mono">597</td><td class="num mono">150</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr><tr><td class="mono strong">mintegral.com</td><td class="num mono">19 <span class="muted">(12.5%)</span></td><td class="num mono strong amber-text">12</td><td class="num mono">2,711</td><td class="num mono">13</td><td class="num mono">0</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Bigo Ads / JOYY [CN], Cheetah Mobile [CN], Kuaishou / Kwai [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">rubiconproject.com</td><td class="num mono">12 <span class="muted">(7.9%)</span></td><td class="num mono strong amber-text">8</td><td class="num mono">3,362</td><td class="num mono">1,699</td><td class="num mono">0</td><td class="small dim">Baidu / Baidu Tongji [CN], Bigo Ads / JOYY [CN], Mintegral / Mobvista [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN]</td></tr><tr><td class="mono strong">google.com</td><td class="num mono">12 <span class="muted">(7.9%)</span></td><td class="num mono strong dim">0</td><td class="num mono">0</td><td class="num mono">0</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr><tr><td class="mono strong">criteo.com</td><td class="num mono">11 <span class="muted">(7.2%)</span></td><td class="num mono strong amber-text">3</td><td class="num mono">1,707</td><td class="num mono">538</td><td class="num mono">0</td><td class="small dim">Mintegral / Mobvista [CN], SHAREit / SmartAd [CN]</td></tr><tr><td class="mono strong">applovin.com</td><td class="num mono">7 <span class="muted">(4.6%)</span></td><td class="num mono strong amber-text">8</td><td class="num mono">6,855</td><td class="num mono">16</td><td class="num mono">56</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Baidu / Baidu Tongji [CN], Kuaishou / Kwai [CN], Tencent / WeChat [CN], TikTok / ByteDance / Pangle [CN], VK / myTarget [RU]</td></tr><tr><td class="mono strong">inmobi.com</td><td class="num mono">3 <span class="muted">(2.0%)</span></td><td class="num mono strong amber-text">6</td><td class="num mono">3,262</td><td class="num mono">649</td><td class="num mono">0</td><td class="small dim">Alibaba / AliExpress / Alimama / Umeng [CN], Bigo Ads / JOYY [CN], SHAREit / SmartAd [CN], Tencent / WeChat [CN], Yandex / Yandex Metrica [RU]</td></tr><tr><td class="mono strong">contextweb.com</td><td class="num mono">2 <span class="muted">(1.3%)</span></td><td class="num mono strong dim">0</td><td class="num mono">34</td><td class="num mono">24</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr><tr><td class="mono strong">33across.com</td><td class="num mono">1 <span class="muted">(0.7%)</span></td><td class="num mono strong dim">0</td><td class="num mono">2,180</td><td class="num mono">945</td><td class="num mono">0</td><td class="small dim">None observed in snapshot</td></tr>
           </tbody>
         </table>
       </div>
 
       <h3>6.2 Top 10 High-Density Upstream SSP Publishers (0 Direct <code>/ads.txt</code> Hits)</h3>
       <p>
-        These publishers maintain zero explicit <code>&sect;202.209</code> exchange domains in <code>/ads.txt</code>, yet carry 33&ndash;40
+        These publishers maintain zero explicit <code>&sect;202.209</code> exchange domains in <code>/ads.txt</code>, yet carry 38&ndash;40
         observed partner seats across their top-5 prioritized SSPs — illustrating why written <code>28 CFR &sect;202.1001</code>
         non-onward-transfer attestations from primary U.S. SSPs are essential even after <code>/ads.txt</code> pruning.
       </p>
@@ -903,7 +909,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="mono strong">bloomberg.com</td><td>Bloomberg L.P.</td><td><span class="tag">Finance</span></td><td class="num mono">122</td><td class="num mono strong amber-text">40</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), applovin.com (8), triplelift.com (4), sharethrough.com (2)</td><td class="mono small dim">PART202_RADAR-04BD45021F87</td></tr><tr><td class="mono strong">everydayhealth.com</td><td>Ziff Davis</td><td><span class="tag">Health</span></td><td class="num mono">100</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), inmobi.com (6), triplelift.com (4), sharethrough.com (2)</td><td class="mono small dim">PART202_RADAR-1E89016DA13F</td></tr><tr><td class="mono strong">mansionglobal.com</td><td>News Corp / Dow Jones</td><td><span class="tag">Real Estate</span></td><td class="num mono">47</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-DC7E0D89EA28</td></tr><tr><td class="mono strong">nytimes.com</td><td>The New York Times Company</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">32</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-A6713BF292D0</td></tr><tr><td class="mono strong">accuweather.com</td><td>AccuWeather</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">25</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-31CDCD480908</td></tr><tr><td class="mono strong">zillow.com</td><td>Zillow Group</td><td><span class="tag">Real Estate</span></td><td class="num mono">15</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-742086B79B0E</td></tr><tr><td class="mono strong">trulia.com</td><td>Zillow Group</td><td><span class="tag">Real Estate</span></td><td class="num mono">12</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-4A675009D3DA</td></tr><tr><td class="mono strong">barrons.com</td><td>News Corp / Dow Jones</td><td><span class="tag">Finance</span></td><td class="num mono">72</td><td class="num mono strong amber-text">33</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), triplelift.com (4), criteo.com (3)</td><td class="mono small dim">PART202_RADAR-A7EED08873EA</td></tr><tr><td class="mono strong">newyorker.com</td><td>Condé Nast (Advance Publications)</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">51</td><td class="num mono strong amber-text">33</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), triplelift.com (4), criteo.com (3)</td><td class="mono small dim">PART202_RADAR-AEADA8CB61B2</td></tr><tr><td class="mono strong">vogue.com</td><td>Condé Nast (Advance Publications)</td><td><span class="tag">Lifestyle</span></td><td class="num mono">51</td><td class="num mono strong amber-text">33</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), triplelift.com (4), criteo.com (3)</td><td class="mono small dim">PART202_RADAR-79DADD745204</td></tr>
+            <tr><td class="mono strong">bloomberg.com</td><td>Bloomberg L.P.</td><td><span class="tag">Finance</span></td><td class="num mono">122</td><td class="num mono strong amber-text">40</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), applovin.com (8), triplelift.com (4), sharethrough.com (2)</td><td class="mono small dim">PART202_RADAR-04BD45021F87</td></tr><tr><td class="mono strong">everydayhealth.com</td><td>Ziff Davis</td><td><span class="tag">Health</span></td><td class="num mono">100</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), inmobi.com (6), triplelift.com (4), sharethrough.com (2)</td><td class="mono small dim">PART202_RADAR-1E89016DA13F</td></tr><tr><td class="mono strong">mansionglobal.com</td><td>News Corp / Dow Jones</td><td><span class="tag">Real Estate</span></td><td class="num mono">47</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-DC7E0D89EA28</td></tr><tr><td class="mono strong">nytimes.com</td><td>The New York Times Company</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">32</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-A6713BF292D0</td></tr><tr><td class="mono strong">autotrader.com</td><td>Cox Automotive</td><td><span class="tag">Auto &amp; Consumer</span></td><td class="num mono">27</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-6B7609620FFE</td></tr><tr><td class="mono strong">kbb.com</td><td>Cox Automotive</td><td><span class="tag">Auto &amp; Consumer</span></td><td class="num mono">27</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-46D27F52FB75</td></tr><tr><td class="mono strong">accuweather.com</td><td>AccuWeather</td><td><span class="tag">News &amp; Publishing</span></td><td class="num mono">25</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-31CDCD480908</td></tr><tr><td class="mono strong">upmc.com</td><td>UPMC</td><td><span class="tag">Health</span></td><td class="num mono">16</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-0F4CF362B726</td></tr><tr><td class="mono strong">zillow.com</td><td>Zillow Group</td><td><span class="tag">Real Estate</span></td><td class="num mono">15</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-742086B79B0E</td></tr><tr><td class="mono strong">trulia.com</td><td>Zillow Group</td><td><span class="tag">Real Estate</span></td><td class="num mono">12</td><td class="num mono strong amber-text">38</td><td class="mono small dim">pubmatic.com (17), indexexchange.com (9), rubiconproject.com (8), triplelift.com (4)</td><td class="mono small dim">PART202_RADAR-4A675009D3DA</td></tr>
           </tbody>
         </table>
       </div>
@@ -912,25 +918,25 @@
     <section class="chapter" id="methodology">
       <h2><span class="sec-num">07</span> Methodology, Anti-False-Positive Hygiene &amp; Scope Boundaries</h2>
       <p>
-        All 173 snapshots were collected passively between <code>2026-12-06T12:16:28Z</code> and
-        <code>2026-12-06T14:35:44Z</code> using direct U.S. read-only HTTP GET requests (zero browser exploitation, zero form submissions,
+        All 359 snapshots were collected passively between <code>2026-12-06T12:16:28Z</code> and
+        <code>2026-12-06T18:04:09Z</code> using direct U.S. read-only HTTP GET requests (zero browser exploitation, zero form submissions,
         zero authenticated endpoints). Each payload was canonicalized (<code>sort_keys=True</code>, compact UTF-8 JSON), SHA-256 hashed,
         and signed with a single OpenSSL Ed25519 key (fingerprint <code>23981885d5b12655</code>).
       </p>
       <ul>
         <li>
-          <strong>Strict Active-Programmatic Filter (51 Domains Excluded):</strong>
+          <strong>Strict Active-Programmatic Filter (207 Domains Excluded):</strong>
           Only domains returning HTTP <code>200</code> on <code>/ads.txt</code> with valid IAB Tech Lab comma-delimited records (&gt;0 rows)
-          entered the 122-publisher index. The remaining 51 domains were retained in the verified
-          173-cert Ed25519 corpus for transparency and excluded from programmatic denominators:
-          <div style="margin-top:8px;"><span class="mono-pill pill-slate">HTTP 403 WAF / Bot Gate: <strong>21</strong></span> <span class="mono-pill pill-slate">HTTP 404 No /ads.txt: <strong>18</strong></span> <span class="mono-pill pill-slate">HTTP 200 Non-IAB / 0 Records: <strong>6</strong></span> <span class="mono-pill pill-slate">DNS / Network Timeout: <strong>2</strong></span> <span class="mono-pill pill-slate">HTTP 406 Not Acceptable: <strong>2</strong></span> <span class="mono-pill pill-slate">HTTP 202 Challenge: <strong>1</strong></span> <span class="mono-pill pill-slate">HTTP 500 Origin Error: <strong>1</strong></span></div>
+          entered the 152-publisher index. The remaining 207 domains were retained in the verified
+          359-cert Ed25519 corpus for transparency and excluded from programmatic denominators:
+          <div style="margin-top:8px;"><span class="mono-pill pill-slate">HTTP 404 No /ads.txt: <strong>117</strong></span> <span class="mono-pill pill-slate">HTTP 403 WAF / Bot Gate: <strong>59</strong></span> <span class="mono-pill pill-slate">HTTP 200 Non-IAB / 0 Records: <strong>18</strong></span> <span class="mono-pill pill-slate">DNS / Network Timeout: <strong>4</strong></span> <span class="mono-pill pill-slate">HTTP 406 Not Acceptable: <strong>4</strong></span> <span class="mono-pill pill-slate">HTTP 202 Challenge: <strong>2</strong></span> <span class="mono-pill pill-slate">HTTP 410 Gone: <strong>1</strong></span> <span class="mono-pill pill-slate">HTTP 429 Rate Limit: <strong>1</strong></span> <span class="mono-pill pill-slate">HTTP 500 Origin Error: <strong>1</strong></span></div>
         </li>
         <li style="margin-top:10px;">
-          <strong>Zero Social-Profile False Positives (28 Links Filtered):</strong>
+          <strong>Zero Social-Profile False Positives (45 Links Filtered):</strong>
           Naive regex scanners frequently misclassify public homepage JSON-LD <code>sameAs</code> social links
           (e.g., <code>https://www.tiktok.com/@brand</code>) as tracking beacons. Our audit explicitly isolated and excluded all
-          28 homepage social-profile URLs — including 5
-          on non-programmatic excluded domains (<code>lendingtree.com, moneygeek.com, policygenius.com, seekingalpha.com, thepointsguy.com</code>) — so direct counts reflect genuine IAB
+          45 homepage social-profile URLs — including 16
+          on non-programmatic excluded domains (<code>23andme.com, capitalone.com, ethoslife.com, hellowisp.com, hingehealth.com, jerry.ai, lendingtree.com, moneygeek.com, opendoor.com, pbs.org, policygenius.com, progressive.com, rent.com, seekingalpha.com, stridehealth.com, thepointsguy.com</code>) — so direct counts reflect genuine IAB
           <code>/ads.txt</code> programmatic authorizations only.
         </li>
         <li style="margin-top:10px;">
@@ -949,7 +955,7 @@
     <section class="chapter" id="verify">
       <h2><span class="sec-num">08</span> Offline Cryptographic Verification (OpenSSL Ed25519 Proof)</h2>
       <p>
-        Every certificate in the 173-domain corpus follows schema <code>sovereign.attest.v1</code>: the signing key signs the canonical JSON
+        Every certificate in the 359-domain corpus follows schema <code>sovereign.attest.v1</code>: the signing key signs the canonical JSON
         envelope binding <code>cert_id</code>, <code>subject</code>, <code>issued_at</code>, <code>key_fingerprint</code>, and
         <code>payload_sha256</code> via native OpenSSL Ed25519 (<code>openssl pkeyutl -sign -rawin</code>). You can verify a real
         corpus certificate (<code>PART202_RADAR-ADC9BB5DAB8B</code> for <code>webmd.com</code>) right now offline in
@@ -1022,7 +1028,7 @@ python3 part202_audit.py example.com --out-dir ./audit_out</pre>
         <a class="btn btn-primary" href="https://github.com/pjrpjr/part202-audit-lite/issues/new/choose" target="_blank" rel="noopener noreferrer">
           Open Privileged Kovel Briefing Intake &rarr;
         </a>
-        <a class="btn" href="./">Explore Interactive 122-Publisher Index</a>
+        <a class="btn" href="./">Explore Interactive 152-Publisher Index</a>
         <a class="btn" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">Inspect MIT Source Code</a>
       </div>
     </section>

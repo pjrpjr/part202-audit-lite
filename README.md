@@ -1,32 +1,32 @@
-# `part202-audit-lite` — 28 CFR Part 202 Passive `/ads.txt` & SSP `sellers.json` Auditor + 2026 U.S. Top-100 Index
+# `part202-audit-lite` — 28 CFR Part 202 Passive `/ads.txt` & SSP `sellers.json` Auditor + 2026 U.S. 359-Domain Empirical Audit
 
 [![CI](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/Release-v0.2.0-7c3aed.svg)](https://github.com/pjrpjr/part202-audit-lite/releases/tag/v0.2.0)
-[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](./LICENSE)
-[![2026 Top-100 Index](https://img.shields.io/badge/2026%20U.S.%20Top--100%20Index-122%20Verified%20Publishers-0ea5e9.svg)](https://pjrpjr.github.io/part202-audit-lite/)
+[![Release](https://img.shields.io/badge/Release-v0.3.0-7c3aed.svg)](https://github.com/pjrpjr/part202-audit-lite/releases/tag/v0.3.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea4f.svg)](./LICENSE)
+[![2026 Empirical Audit](https://img.shields.io/badge/2026%20U.S.%20Empirical%20Audit-359%20Domains%20%7C%20152%20Publishers-0ea5e9.svg)](https://pjrpjr.github.io/part202-audit-lite/)
 
 > **Explore the Live Interactive Index & In-Browser Auditor (zero install, 100% client-side):**
-> **[The 2026 U.S. Top-100 Health, Finance & Publishing 28 CFR Part 202 Programmatic Audit Index -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)**
-> **[2026 Empirical Whitepaper (173 Live Domains, Pure-SVG Charts & Offline OpenSSL Ed25519 Proofs) -> `https://pjrpjr.github.io/part202-audit-lite/report-2026.html`](https://pjrpjr.github.io/part202-audit-lite/report-2026.html)**
-> Search, filter, and export **122 active programmatic U.S. publishers** (filtered from 173 offline-verifiable Ed25519 certificates), inspect Corporate Parent Holding Company `/ads.txt` template rollups, paste any `/ads.txt` for instant client-side auditing, or calculate `28 CFR §202.206` rolling 12-month bulk thresholds.
+> **[The 2026 U.S. 359-Domain Health, Finance, Auto & Publishing 28 CFR Part 202 Programmatic Audit Index -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)**
+> **[2026 Empirical Whitepaper (359 Live Domains, Pure-SVG Charts & Offline OpenSSL Ed25519 Proofs) -> `https://pjrpjr.github.io/part202-audit-lite/report-2026.html`](https://pjrpjr.github.io/part202-audit-lite/report-2026.html)**
+> Search, filter, and export **152 active programmatic U.S. publishers** (filtered from 359 offline-verifiable Ed25519 certificates), inspect Corporate Parent Holding Company `/ads.txt` template rollups, paste any `/ads.txt` for instant client-side auditing, or calculate `28 CFR §202.206` rolling 12-month bulk thresholds.
 
 > **Instant, passive, zero-dependency supply-chain audit for DOJ 28 CFR Part 202 (EO 14117).**
 > Single-file Python 3 stdlib CLI · Zero pip dependencies · MIT licensed · Strictly factual & anti-defamation safe.
 
 ---
 
-## 2026 U.S. Top-100 Health, Finance & Publishing Benchmark Findings (`v0.2.0`)
+## 2026 U.S. 359-Domain Empirical Benchmark Findings (`v0.3.0`)
 
-Captured passively on `2026-12-06 UTC` via direct U.S. read-only HTTP 200 `/ads.txt` and public SSP `/sellers.json` endpoints, backed by **173/173 offline-verifiable Ed25519 certificates** (`0` signature verification failures):
+Captured passively on `2026-12-06 UTC` via direct U.S. read-only HTTP 200 `/ads.txt` and public SSP `/sellers.json` endpoints, backed by **359/359 offline-verifiable Ed25519 certificates** (`0` signature verification failures):
 
 | Benchmark Metric | Observed 2026 Value |
 |---|---|
-| Unique U.S. Domains Scanned & Ed25519 Attested | **173** (`100% VERIFIED_ED25519`) |
-| Active Programmatic Publishers (`/ads.txt` HTTP 200 & `>0` records) | **122** (`34,088` `/ads.txt` lines parsed) |
-| Excluded Non-Programmatic / Blocked / Social-Link-Only Domains | **51** (strict anti-false-positive filter; excludes social-only hits such as `lendingtree.com`, `moneygeek.com`, `policygenius.com`, `seekingalpha.com`, `thepointsguy.com`) |
-| Publishers with Explicit `/ads.txt` `§202.209` Reference Lines | **17 / 122** (14%) — **20 total lines** (1 `DIRECT`, 19 `RESELLER`) |
-| Publishers Referencing Upstream SSPs with `§202.209` Partner Seats | **118 / 122** (97%) |
-| Brands Sharing Exact Corporate Parent `/ads.txt` Templates | **47 brands** across **18 multi-brand holding companies** |
+| Unique U.S. Domains Scanned & Ed25519 Attested | **359** (`100% VERIFIED_ED25519`) |
+| Active Programmatic Publishers (`/ads.txt` HTTP 200 & `>0` records) | **152** (`38,587` `/ads.txt` lines parsed: `15,432` `DIRECT` / `23,155` `RESELLER`) |
+| Excluded Non-Programmatic / Blocked / Social-Link-Only Domains | **207** (strict anti-false-positive filter; excludes `45` homepage social-profile links across `16` non-programmatic domains such as `lendingtree.com`, `moneygeek.com`, `policygenius.com`, `seekingalpha.com`, `thepointsguy.com`, `pbs.org`) |
+| Publishers with Explicit `/ads.txt` `§202.209` Reference Lines | **20 / 152** (`13.2%`) — **23 total lines** (`1` `DIRECT`, `22` `RESELLER`) |
+| Publishers Referencing Upstream SSPs with `§202.209` Partner Seats | **138 / 152** (`90.8%`) |
+| Brands Sharing Exact Corporate Parent `/ads.txt` Templates | **49 brands** across **9 templates** (**20 multi-brand holding companies**) |
 
 ### Key Structural Finding: Shared Corporate `/ads.txt` Templates Multiply Diligence Scope
 
@@ -46,14 +46,16 @@ Programmatic ad-ops teams at major U.S. publishing conglomerates routinely deplo
 | **News Corp / Dow Jones** | 7 | **0/7** (0 lines) | Up to **38** | Distinct brand templates | `mansionglobal.com`, `barrons.com`, `realtor.com`, `wsj.com`, `marketwatch.com` (+2 more) |
 | **Penske Media (PMC)** | 3 | **0/3** (0 lines) | Up to **15** | Distinct brand templates | `hollywoodreporter.com`, `rollingstone.com`, `variety.com` |
 | **The Arena Group (Paradium.AI)** | 3 | **0/3** (0 lines) | Up to **15** | Distinct brand templates | `mensjournal.com`, `parade.com`, `thestreet.com` |
+| **Cox Automotive** | 2 | **0/2** (0 lines) | Up to **38** | 27-line shared template (2 sites) | `autotrader.com`, `kbb.com` |
 | **Zillow Group** | 2 | **0/2** (0 lines) | Up to **38** | Distinct brand templates | `trulia.com`, `zillow.com` |
 | **Fox Corporation** | 2 | **0/2** (0 lines) | Up to **23** | Distinct brand templates | `foxbusiness.com`, `foxnews.com` |
 | **NBCUniversal (Comcast)** | 2 | **0/2** (0 lines) | Up to **23** | Distinct brand templates | `cnbc.com`, `nbcnews.com` |
 | **Axel Springer** | 2 | **0/2** (0 lines) | Up to **21** | Distinct brand templates | `businessinsider.com`, `politico.com` |
 | **Francisco Partners** | 2 | **0/2** (0 lines) | Up to **15** | Distinct brand templates | `weather.com`, `myfitnesspal.com` |
+| **Mansueto Ventures** | 2 | **0/2** (0 lines) | Up to **15** | Distinct brand templates | `fastcompany.com`, `inc.com` |
 | **Vox Media** | 2 | **0/2** (0 lines) | Up to **15** | Distinct brand templates | `theverge.com`, `vox.com` |
 
-### All 17 Verified Publishers with Observed `/ads.txt` `28 CFR §202.209` Reference Lines
+### All 20 Verified Publishers with Observed `/ads.txt` `28 CFR §202.209` Reference Lines
 
 | Publisher Domain | Corporate Parent | Vertical | `/ads.txt` Lines | Observed `/ads.txt` Reference Line(s) | Upstream SSP Seats | Verified Ed25519 Cert ID |
 |---|---|---|---:|---|---:|---|
@@ -61,13 +63,16 @@ Programmatic ad-ops teams at major U.S. publishing conglomerates routinely deplo
 | `aol.com` | Yahoo (Apollo) | News & Publishing | 1,157 | L1240 `mintegral.com` (`10043` `RESELLER` [`CN`]); L1364 `bigo.sg` (`tf1ora1ldf` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-17CFAFB13209` |
 | `cnn.com` | Warner Bros. Discovery | News & Publishing | 860 | L383 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **33** | `PART202_RADAR-696FF21FDB68` |
 | `huffpost.com` | BuzzFeed, Inc. | News & Publishing | 2,513 | L948 `mintegral.com` (`16124` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-9365E273D956` |
+| `nationalreview.com` | National Review, Inc. | News & Publishing | 1,425 | L335 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-B83267874830` |
 | `espn.com` | The Walt Disney Company | News & Publishing | 828 | L565 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-7277138268FD` |
 | `fortune.com` | Fortune Media | Finance | 753 | L268 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-6297F15BDB3E` |
+| `propublica.org` | ProPublica | News & Publishing | 703 | L34 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-8BDACBA6FB73` |
 | `emedicinehealth.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-005EC8005DC4` |
 | `medicinenet.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-4D970666451C` |
 | `rxlist.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-8022E977E03E` |
 | `webmd.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-ADC9BB5DAB8B` |
 | `drugs.com` | Drugsite Trust | Health | 480 | L237 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-A5DC943803E4` |
+| `reason.com` | Reason Foundation | News & Publishing | 438 | L308 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-4DC183B6EBF5` |
 | `greatist.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-220FED74B094` |
 | `healthline.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-0764A2658CBA` |
 | `medicalnewstoday.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-1B958900C621` |
@@ -76,7 +81,7 @@ Programmatic ad-ops teams at major U.S. publishing conglomerates routinely deplo
 | `patient.info` | Navigate Health | Health | 524 | L274 `bigo.sg` (`tef1q2vbni` `RESELLER` [`CN`]) | **15** | `PART202_RADAR-3FA2E66C4A50` |
 
 > **Notable High-Exposure Upstream SSP `sellers.json` Observations (`0` direct `/ads.txt` hits, `>=30` upstream SSP partner seats):**
-> `bloomberg.com` (40 seats), `everydayhealth.com` (38 seats), `mansionglobal.com` (38 seats), `nytimes.com` (38 seats), `accuweather.com` (38 seats), `zillow.com` (38 seats), `trulia.com` (38 seats), `barrons.com` (33 seats), `newyorker.com` (33 seats), `vogue.com` (33 seats). Browse and export all **122** verified publishers interactively at **[pjrpjr.github.io/part202-audit-lite](https://pjrpjr.github.io/part202-audit-lite/)**.
+> `bloomberg.com` (40 seats), `everydayhealth.com` (38 seats), `mansionglobal.com` (38 seats), `nytimes.com` (38 seats), `autotrader.com` (38 seats), `kbb.com` (38 seats), `accuweather.com` (38 seats), `upmc.com` (38 seats), `zillow.com` (38 seats), `trulia.com` (38 seats). Browse and export all **152** verified publishers interactively at **[pjrpjr.github.io/part202-audit-lite](https://pjrpjr.github.io/part202-audit-lite/)**.
 
 ---
 
