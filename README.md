@@ -1,5 +1,12 @@
 # `part202-audit-lite` — Passive 28 CFR Part 202 `/ads.txt` & SSP `sellers.json` Supply-Chain Exposure Auditor
 
+[![CI](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](./LICENSE)
+[![Live Auditor](https://img.shields.io/badge/Live%20Auditor%20%26%202026%20Index-pjrpjr.github.io%2Fpart202--audit--lite-0ea5e9.svg)](https://pjrpjr.github.io/part202-audit-lite/)
+
+> **Try it now in your browser (zero install, 100% client-side):**
+> **[Live Interactive Auditor & 2026 Benchmark Explorer -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)** — Paste any `/ads.txt` for instant passive auditing, calculate `28 CFR §202.206` rolling 12-month bulk thresholds, and explore our verified 2026 U.S. Publisher Supply-Chain Observation Index.
+
 > **Instant, passive, zero-dependency supply-chain audit for DOJ 28 CFR Part 202 (EO 14117).**
 > Single-file Python 3 stdlib CLI · Zero pip dependencies · MIT licensed · Strictly factual & anti-defamation safe.
 

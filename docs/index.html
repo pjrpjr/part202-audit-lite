@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>part202-audit-lite — 28 CFR Part 202 /ads.txt Passive Auditor &amp; 2026 Supply-Chain Index</title>
+  <meta name="description" content="Client-side passive 28 CFR Part 202 (EO 14117) /ads.txt auditor, rolling 12-month bulk threshold calculator, and verified 2026 U.S. publisher supply-chain observation index." />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-elev: #0d1420;
+      --bg-panel: #111a29;
+      --bg-code: #080d16;
+      --border: #1e2c42;
+      --border-hi: #2d4365;
+      --text: #e6edf7;
+      --text-dim: #92a4bf;
+      --text-muted: #647896;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.13);
+      --green-border: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.44);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.48);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --cyan-border: rgba(56, 189, 248, 0.4);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      --radius: 10px;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(1200px 600px at 8% -12%, rgba(56, 189, 248, 0.08), transparent 60%),
+                  radial-gradient(950px 520px at 92% -15%, rgba(245, 158, 11, 0.07), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px 56px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 18, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(245, 158, 11, 0.2));
+      border: 1px solid var(--cyan-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: -0.04em;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-sub { font-size: 12px; color: var(--text-dim); }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Badges & Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--mono);
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); border-color: var(--green-border); color: #34d399; }
+    .badge-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #fbbf24; }
+    .badge-red   { background: var(--red-bg);   border-color: var(--red-border);   color: #f87171; }
+    .badge-cyan  { background: var(--cyan-bg);  border-color: var(--cyan-border);  color: #7dd3fc; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      font-family: var(--sans);
+    }
+    .btn:hover { background: #18253a; border-color: #3f5d8c; text-decoration: none; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0ea5e9, #10b981); border-color: #7dd3fc; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+    /* Hero & Disclaimer Banner */
+    .hero {
+      padding: 26px 0 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: end;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--text-dim);
+      max-width: 790px;
+      font-size: 14.5px;
+    }
+    .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-width: 122px;
+    }
+    .stat-pill .k {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .stat-pill .v {
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: var(--mono);
+      margin-top: 2px;
+    }
+
+    .objective-banner {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.6px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .objective-banner strong { color: #7dd3fc; }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow-x: auto;
+      padding-bottom: 1px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--text-dim);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+      transition: color 0.15s, background 0.15s;
+      font-family: var(--sans);
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+    .tab-btn.active {
+      color: #ffffff;
+      background: var(--bg-elev);
+      border-color: var(--border);
+      border-bottom-color: var(--cyan);
+    }
+    .tab-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+      color: var(--text-dim);
+    }
+    .tab-btn.active .tab-num { background: var(--cyan-bg); color: #7dd3fc; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 16px; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Form Controls */
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: var(--bg-code);
+      color: var(--text);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12.8px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    textarea:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    }
+    textarea { resize: vertical; min-height: 180px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1c2a40;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070b12;
+      box-shadow: 0 0 0 2px var(--cyan-border);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 2px solid #070b12;
+      cursor: pointer;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 8px;
+      padding: 13px 15px;
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      font-size: 13.2px;
+      margin-bottom: 14px;
+    }
+    .callout-amber { background: rgba(245, 158, 11, 0.1); border-color: var(--amber-border); color: #fef3c7; }
+    .callout-red   { background: rgba(239, 68, 68, 0.1);  border-color: var(--red-border);   color: #fecaca; }
+    .callout-green { background: rgba(16, 185, 129, 0.09); border-color: var(--green-border); color: #d1fae5; }
+    .callout-cyan  { background: rgba(56, 189, 248, 0.09); border-color: var(--cyan-border);  color: #e0f2fe; }
+    .callout strong { color: #ffffff; }
+
+    /* KPI Boxes */
+    .kpi {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+    }
+    .kpi .k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .kpi .v {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: var(--mono);
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+    .kpi .sub {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-code);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(30, 44, 66, 0.85);
+      vertical-align: top;
+    }
+    th {
+      background: #0d1524;
+      font-family: var(--mono);
+      font-size: 11.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      white-space: nowrap;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: #ffffff; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(56, 189, 248, 0.04); }
+
+    .ssp-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      margin: 2px 4px 2px 0;
+      border-radius: 4px;
+      background: #131f33;
+      border: 1px solid #263a5a;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .ssp-chip strong { color: #fbbf24; }
+
+    /* Code Box */
+    .code-box {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      font-family: var(--mono);
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: #dbeafe;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 360px;
+      margin: 0;
+    }
+
+    /* Filter Pills */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--cyan); }
+    .filter-pill.active {
+      background: var(--cyan-bg);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    /* Threshold Gauge */
+    .gauge-track {
+      height: 16px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    /* Sub-tabs for JSON / Markdown output */
+    .out-toggle {
+      display: inline-flex;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .out-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+    .out-toggle button.active { background: var(--bg-panel); color: #ffffff; }
+
+    /* Enterprise Kovel CTA Card */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.11), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f1f1a;
+      color: #6ee7b7;
+      border: 1px solid var(--green-border);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: var(--mono);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero, .grid-2, .cta-box { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">202</div>
+        <div>
+          <div class="brand-title">
+            <span>part202-audit-lite</span>
+            <span class="badge badge-cyan">28 CFR Part 202 · EO 14117</span>
+          </div>
+          <div class="brand-sub">Passive `/ads.txt` &amp; SSP `sellers.json` Supply-Chain Exposure Auditor</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="badge badge-green">100% Client-Side · Zero Telemetry</span>
+        <a class="btn btn-primary btn-sm" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">
+          &#9733; View on GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Passive 28 CFR Part 202 Programmatic Supply-Chain Auditor &amp; 2026 Observation Index</h1>
+        <p>
+          Inspect IAB Tech Lab <code>/ads.txt</code> declarations against publicly verifiable corporate filings associated with
+          <code>28 CFR &sect;202.209</code> jurisdictions, evaluate <code>&sect;202.206</code> rolling 12-month bulk thresholds,
+          and explore verified 2026 public observations across 20 major U.S. publishers.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div class="k">Verified Certs</div>
+          <div class="v" style="color:#7dd3fc;">20 Publishers</div>
+        </div>
+        <div class="stat-pill">
+          <div class="k">Hashing Exempt</div>
+          <div class="v" style="color:#f87171;">NO (&sect;202.205)</div>
+        </div>
+        <div class="stat-pill">
+          <div class="k">CMP Exempt</div>
+          <div class="v" style="color:#f87171;">NO (Part 202)</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="objective-banner">
+      <strong>Objective Technical Observation Only — Not a Legal Determination:</strong>
+      This tool documents publicly observable IAB Tech Lab <code>/ads.txt</code> and SSP <code>sellers.json</code> declarations referencing
+      entities associated in public corporate filings (SEC Form 20-F, HKEX annual reports, IAB registries) with
+      <code>28 CFR &sect;202.209</code> jurisdictions. A reference-registry match does not establish covered-person status, 50%+ beneficial ownership,
+      data-transfer volumes, or regulatory non-compliance. Consult qualified legal counsel for <code>28 CFR &sect;202.1001</code> due diligence.
+    </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="part202-audit-lite interactive tools">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="auditor" id="tab-btn-auditor">
+        <span class="tab-num">01</span> Live In-Browser /ads.txt Auditor
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="threshold" id="tab-btn-threshold">
+        <span class="tab-num">02</span> &sect;202.206 Rolling 12-Month Calculator
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="index" id="tab-btn-index">
+        <span class="tab-num">03</span> 2026 U.S. Publisher Observation Index (20 Verified)
+      </button>
+    </nav>
+
+    <!-- ===================== TAB 1: LIVE /ADS.TXT AUDITOR ===================== -->
+    <section class="tab-panel active" id="panel-auditor" role="tabpanel" aria-labelledby="tab-btn-auditor">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            Paste Any Publisher <code>/ads.txt</code> Contents
+            <span class="badge badge-cyan">13 Embedded Public-Filing Entity Groups + Upstream SSP Lookup Map</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="btn-load-sample">Load Anonymized Sample</button>
+            <button class="btn btn-sm" id="btn-load-clean">Load Clean Baseline</button>
+            <button class="btn btn-sm" id="btn-clear-ads">Clear</button>
+          </div>
+        </div>
+
+        <label for="ads-input" style="position:absolute;left:-9999px;">ads.txt input</label>
+        <textarea id="ads-input" spellcheck="false" placeholder="Paste raw /ads.txt text here (e.g. google.com, pub-0000000000001001, DIRECT, f08c47fec0942fa0)..."></textarea>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap;font-size:12.2px;color:var(--text-muted);">
+          <span>Processed 100% locally in browser memory — nothing is uploaded or transmitted to any server.</span>
+          <span id="auditor-domain-meta" style="font-family:var(--mono);color:var(--text-dim);"></span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:16px;" id="auditor-kpi-row"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div class="card-title">Observed <code>/ads.txt</code> Reference-Registry Matches (<code>28 CFR &sect;202.209</code> Jurisdictions)</div>
+          <span class="badge" id="auditor-tier-badge">BASELINE_MONITORING</span>
+        </div>
+        <div id="auditor-hits-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Referenced Upstream SSPs Recommended for <code>sellers.json</code> Diligence</div>
+          <span class="badge badge-cyan">Includes AppLovin, PubMatic, Index Exchange, Magnite &amp; Others</span>
+        </div>
+        <div id="auditor-ssp-container"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Objective Diligence Report Export</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="out-toggle" role="group" aria-label="Report output format">
+              <button class="active" id="btn-fmt-md">Markdown</button>
+              <button id="btn-fmt-json">JSON</button>
+            </div>
+            <button class="btn btn-sm" id="btn-copy-report">Copy Report</button>
+            <button class="btn btn-sm" id="btn-dl-report">Download</button>
+          </div>
+        </div>
+        <pre class="code-box" id="auditor-report-out"></pre>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: BULK THRESHOLD CALCULATOR ===================== -->
+    <section class="tab-panel" id="panel-threshold" role="tabpanel" aria-labelledby="tab-btn-threshold">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">28 CFR &sect;202.206 Rolling 12-Month Volume Estimator</div>
+            <span class="badge badge-amber">Rolling 12-Month Window</span>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label for="calc-vertical" style="display:block;font-size:12px;font-family:var(--mono);color:var(--text-dim);margin-bottom:6px;text-transform:uppercase;">
+              Covered Sensitive Personal Data Category (&sect;202.206)
+            </label>
+            <select id="calc-vertical">
+              <option value="personal_identifiers">Personal Identifiers (cookie IDs, MAIDs, IP/device, hashed emails) — 100,000 U.S. persons</option>
+              <option value="personal_health" selected>Personal Health Data (&sect;202.206(f)) — 10,000 U.S. persons</option>
+              <option value="personal_financial">Personal Financial Data (&sect;202.206(g)) — 10,000 U.S. persons</option>
+              <option value="precise_geo">Precise Geolocation &lt;= 1,000m (&sect;202.206(d) / &sect;202.242) — 1,000 U.S. devices</option>
+              <option value="biometric">Biometric Identifiers (&sect;202.206(b)) — 1,000 U.S. persons</option>
+              <option value="genomic">Human Genomic Data (&sect;202.206(a)) — 100 U.S. persons</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+              <label for="calc-monthly-num" style="font-size:13px;font-weight:600;">Estimated U.S. Monthly Visitors / Devices</label>
+              <span style="font-family:var(--mono);font-weight:700;color:var(--cyan);font-size:15px;" id="calc-monthly-display">50,000 / mo</span>
+            </div>
+            <input type="number" id="calc-monthly-num" min="1" max="500000000" step="100" value="50000" />
+            <div class="pill-row" style="margin-top:8px;">
+              <button class="filter-pill" data-visitors="500">500/mo</button>
+              <button class="filter-pill" data-visitors="5000">5k/mo</button>
+              <button class="filter-pill active" data-visitors="50000">50k/mo</button>
+              <button class="filter-pill" data-visitors="250000">250k/mo</button>
+              <button class="filter-pill" data-visitors="2000000">2M/mo</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+              <label for="calc-mult" style="font-size:13px;font-weight:600;">12-Month Unique-to-Monthly Multiplier</label>
+              <span style="font-family:var(--mono);font-weight:700;color:#fbbf24;font-size:14.5px;" id="calc-mult-display">4.0x (Deduplicated)</span>
+            </div>
+            <input type="range" id="calc-mult" min="1" max="12" step="0.5" value="4" />
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-top:4px;">
+              <span>1.0x (100% repeat cohort)</span>
+              <span>4.0x (typical publisher)</span>
+              <span>12.0x (all distinct monthly)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Rolling 12-Month Threshold Evaluation</div>
+            <span class="badge" id="calc-status-badge">ABOVE THRESHOLD</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="kpi">
+              <div class="k">Est. 12-Month U.S. Uniques</div>
+              <div class="v" id="calc-12m-val" style="color:#7dd3fc;">200,000</div>
+              <div class="sub" id="calc-12m-sub">50,000/mo &times; 4.0x rolling 12m</div>
+            </div>
+            <div class="kpi">
+              <div class="k">Threshold Ratio (&sect;202.206)</div>
+              <div class="v" id="calc-ratio-val" style="color:#f87171;">20.0x</div>
+              <div class="sub" id="calc-thr-sub">Statutory bulk threshold: 10,000</div>
+            </div>
+          </div>
+
+          <div style="font-size:12.5px;display:flex;justify-content:space-between;">
+            <span style="color:var(--text-dim);">Progress vs. Rolling 12-Month Statutory Bulk Threshold</span>
+            <span style="font-family:var(--mono);font-weight:700;" id="calc-pct-lbl">2,000%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="calc-gauge-fill" style="width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);"></div>
+          </div>
+
+          <div class="callout callout-red" style="margin-top:14px;margin-bottom:0;">
+            <strong>Mandatory 28 CFR &sect;202.205 / &sect;202.249 Non-Exemption Notice:</strong>
+            <ul style="margin:6px 0 0 18px;padding:0;">
+              <li><strong>Hashing / Anonymization / Encryption Do NOT Exempt:</strong> SHA-256 hashed emails, pseudonymized identity tokens, and encrypted personal identifiers remain countable toward rolling 12-month bulk thresholds under <code>28 CFR &sect;202.205</code> and <code>&sect;202.249</code>.</li>
+              <li><strong>Cookie Banners &amp; CMP Opt-In Do NOT Exempt:</strong> Standard CCPA/GDPR consent banners and CMP signals do not exempt a covered data transaction from 28 CFR Part 202 Subpart C/D/J obligations.</li>
+              <li><strong>50% Ownership Rule (&sect;202.211):</strong> Entities 50%+ owned directly or indirectly by covered persons require structured <code>&sect;202.1001</code> written due diligence and <code>&sect;202.1101</code> 10-year recordkeeping.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div class="card-title">Cross-Category Rolling 12-Month Threshold Matrix (All 6 Statutory Categories)</div>
+          <span class="badge badge-cyan">28 CFR &sect;202.206(a)–(g)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sensitive Data Category</th>
+                <th>CFR Citation</th>
+                <th>12-Month Bulk Threshold</th>
+                <th>Est. 12-Month Ratio</th>
+                <th>Hashing / CMP Exempt?</th>
+                <th>Observed Position</th>
+              </tr>
+            </thead>
+            <tbody id="calc-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: 2026 PUBLIC OBSERVATION INDEX ===================== -->
+    <section class="tab-panel" id="panel-index" role="tabpanel" aria-labelledby="tab-btn-index">
+      <div class="grid-4" id="index-kpi-row" style="margin-bottom:16px;"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            2026 Public U.S. Programmatic Supply-Chain Observation Index
+            <span class="badge badge-green">20 Verified Ed25519-Signed Certificates</span>
+          </div>
+          <span class="badge" id="index-count-badge">Showing 20 of 20</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:14px;align-items:center;">
+          <input type="text" id="index-search" placeholder="Filter by domain, cert_id, vertical, exchange (e.g. mintegral.com), or SSP (e.g. pubmatic.com, applovin.com)..." />
+          <div class="pill-row" id="index-filter-pills">
+            <button class="filter-pill active" data-filter="all">All (20)</button>
+            <button class="filter-pill" data-filter="ads_hits">With /ads.txt Reference Lines (7)</button>
+            <button class="filter-pill" data-filter="health">Health (11)</button>
+            <button class="filter-pill" data-filter="finance">Finance (5)</button>
+            <button class="filter-pill" data-filter="ssp_hits">Upstream SSP Seats &gt; 0 (19)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="domain">Publisher Domain &#8597;</th>
+                <th class="sortable" data-sort="vertical">Vertical &#8597;</th>
+                <th>Verified Certificate ID</th>
+                <th class="sortable" data-sort="ads_total">/ads.txt Records &#8597;</th>
+                <th class="sortable" data-sort="ads_hits">Observed /ads.txt Reference Lines &#8597;</th>
+                <th class="sortable" data-sort="ssp_covered_seats">Upstream SSP sellers.json Reference-Entity Seats &#8597;</th>
+              </tr>
+            </thead>
+            <tbody id="index-table-body"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px;font-size:12px;color:var(--text-muted);line-height:1.6;">
+          <strong>Methodology &amp; Scope Hygiene:</strong>
+          All 20 entries reflect passive HTTP 200 public observations captured on <code>2026-12-06 UTC</code> via read-only <code>/ads.txt</code> and public SSP
+          <code>/sellers.json</code> endpoints, attested by Ed25519 certificate IDs (<code>PART202_RADAR-*</code>). Social-profile-only link domains without active
+          <code>/ads.txt</code> files and non-programmatic HTTP 403/0-record telehealth domains are excluded from this index to prevent false-positive attribution.
+          Observed SSP <code>sellers.json</code> counts represent ecosystem-wide reference-entity entries inside the sampled upstream SSP registries referenced by each publisher's
+          <code>/ads.txt</code> (onward-transfer diligence scope) and do not prove data transmission to any specific seat.
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <span class="badge badge-cyan" style="margin-bottom:8px;">GENERAL COUNSEL &amp; PRIVACY ENGINEERING</span>
+          <h2 style="margin:0 0 6px;font-size:19px;">Need Live 302 Cookie-Sync Forensics &amp; Privileged Kovel Remediation?</h2>
+          <p style="margin:0;color:var(--text-dim);font-size:13.8px;max-width:740px;">
+            <code>part202-audit-lite</code> inspects public <code>/ads.txt</code> &amp; <code>sellers.json</code> declarations.
+            Our <strong>Enterprise Privileged Kovel Full Edition</strong> adds live multi-hop <code>301/302/307</code> cookie-sync &amp; payload tracing,
+            Ed25519-signed 10-year <code>&sect;202.1101</code> chain-of-custody ledgers, lossless Server-Side GTM (<code>sGTM</code>) sanitizers,
+            and automated <code>&sect;202.1001</code> written vendor compliance affidavit packets under outside-counsel privilege.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:220px;">
+          <a class="btn btn-primary" href="https://github.com/pjrpjr/part202-audit-lite/issues/new?title=Privileged+Kovel+Full+Edition+Scoping+Request&labels=kovel-enterprise-inquiry" target="_blank" rel="noopener noreferrer">
+            Request Privileged Kovel Briefing &rarr;
+          </a>
+          <a class="btn" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">
+            Download CLI (part202-audit-lite)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <strong>part202-audit-lite</strong> &middot; MIT Licensed &middot; Strictly factual, passive, read-only technical observation tool.
+        Not legal advice; no legal conclusions asserted.
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/pjrpjr/part202-audit-lite/blob/main/part202_audit.py" target="_blank" rel="noopener noreferrer">part202_audit.py Source</a>
+        <a href="https://github.com/pjrpjr/part202-audit-lite/issues" target="_blank" rel="noopener noreferrer">Kovel Enterprise Inquiry</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* =========================================================================
+     * 1. Embedded Public-Filing Reference Registry (Mirrors part202_audit.py)
+     * ========================================================================= */
+
+    const OBJECTIVE_DISCLAIMER =
+      "Objective technical observation only. This output documents publicly accessible " +
+      "IAB Tech Lab /ads.txt and SSP sellers.json records cross-referenced against publicly " +
+      "verifiable corporate filings under 28 CFR §202.209 jurisdictions. It does not constitute " +
+      "legal advice and makes no determination regarding covered-person status, ownership " +
+      "percentages, data-transfer volumes, or regulatory compliance. Consult qualified legal " +
+      "counsel for 28 CFR §202.1001 due diligence.";
+
+    const ENTITY_REGISTRY = [
+      {
+        entity_id: "bytedance_tiktok",
+        entity_name: "TikTok / ByteDance / Pangle",
+        parent_group: "ByteDance Ltd.",
+        jurisdiction: "CN",
+        domains: ["analytics.tiktok.com", "tiktokv.com", "tiktok.com", "tiktokcdn.com", "tiktokw.us", "byteoversea.com", "ibytedtos.com", "bytedance.com", "pangle-global.com", "pangleglobal.com", "snssdk.com", "musical.ly"],
+        public_source: "Public corporate disclosures, TikTok Legal/Privacy documentation, and IAB Tech Lab sellers.json public registries"
+      },
+      {
+        entity_id: "tencent_wechat",
+        entity_name: "Tencent / WeChat",
+        parent_group: "Tencent Holdings Limited",
+        jurisdiction: "CN",
+        domains: ["qq.com", "wechat.com", "weixin.qq.com", "tencent.com", "gdt.qq.com", "gtimg.cn", "myqcloud.com", "tencentyun.com", "tenpay.com"],
+        public_source: "HKEX 0700.HK annual filings (Tencent Holdings Limited) and public DNS records"
+      },
+      {
+        entity_id: "alibaba_aliexpress",
+        entity_name: "Alibaba / AliExpress / Alimama / Umeng",
+        parent_group: "Alibaba Group Holding Limited",
+        jurisdiction: "CN",
+        domains: ["alibaba.com", "aliexpress.com", "alicdn.com", "mmstat.com", "tanx.com", "umeng.com", "aliyun.com", "alibabacloud.com", "taobao.com", "tmall.com", "alimama.com", "ucweb.com"],
+        public_source: "SEC Form 20-F (Alibaba Group Holding Limited, NYSE: BABA) and IAB sellers.json listings"
+      },
+      {
+        entity_id: "pdd_temu",
+        entity_name: "Temu / PDD Holdings",
+        parent_group: "PDD Holdings Inc.",
+        jurisdiction: "CN",
+        domains: ["temu.com", "pinduoduo.com", "pddpic.com", "kwcdn.com", "yangkeduo.com"],
+        public_source: "SEC Form 20-F (PDD Holdings Inc., NASDAQ: PDD) public disclosures"
+      },
+      {
+        entity_id: "baidu",
+        entity_name: "Baidu / Baidu Tongji",
+        parent_group: "Baidu, Inc.",
+        jurisdiction: "CN",
+        domains: ["baidu.com", "hm.baidu.com", "bdstatic.com", "baidustatic.com", "cpro.baidu.com", "pos.baidu.com", "baidubce.com"],
+        public_source: "SEC Form 20-F (Baidu, Inc., NASDAQ: BIDU) and public DNS records"
+      },
+      {
+        entity_id: "mintegral_mobvista",
+        entity_name: "Mintegral / Mobvista",
+        parent_group: "Mobvista Inc.",
+        jurisdiction: "CN",
+        domains: ["mintegral.com", "mintegral.net", "rayjump.com", "mobvista.com", "mindworks-creative.com"],
+        public_source: "HKEX 1860.HK annual filings (Mobvista Inc.) and public SSP sellers.json registries (including AppLovin/PubMatic/OpenX/Magnite partner tables)"
+      },
+      {
+        entity_id: "cheetah_mobile",
+        entity_name: "Cheetah Mobile",
+        parent_group: "Cheetah Mobile Inc.",
+        jurisdiction: "CN",
+        domains: ["cmcm.com", "cmcmcdn.com", "cheetahmobile.com", "ksmobile.com"],
+        public_source: "SEC Form 20-F (Cheetah Mobile Inc., NYSE: CMCM) and public SSP sellers.json registries"
+      },
+      {
+        entity_id: "bigo_joyy",
+        entity_name: "Bigo Ads / JOYY",
+        parent_group: "JOYY Inc.",
+        jurisdiction: "CN",
+        domains: ["bigo.sg", "bigo.tv", "bigossp.com", "likee.video"],
+        public_source: "SEC Form 20-F (JOYY Inc., NASDAQ: YY) and public SSP sellers.json partner registries"
+      },
+      {
+        entity_id: "kuaishou_kwai",
+        entity_name: "Kuaishou / Kwai",
+        parent_group: "Kuaishou Technology",
+        jurisdiction: "CN",
+        domains: ["kuaishou.com", "kwai.com", "kwaicdn.com", "kwai-pro.com"],
+        public_source: "HKEX 1024.HK annual filings (Kuaishou Technology) and public sellers.json listings"
+      },
+      {
+        entity_id: "shareit_group",
+        entity_name: "SHAREit / SmartAd",
+        parent_group: "SHAREit Group",
+        jurisdiction: "CN",
+        domains: ["ushareit.com", "shareit.com", "wshareit.com"],
+        public_source: "Public corporate disclosures and IAB Tech Lab sellers.json partner listings"
+      },
+      {
+        entity_id: "huawei_petal",
+        entity_name: "Huawei / Petal Ads",
+        parent_group: "Huawei Investment & Holding Co., Ltd.",
+        jurisdiction: "CN",
+        domains: ["huawei.com", "hicloud.com", "petalads.com", "huaweicloud.com"],
+        public_source: "Huawei public annual reports and IAB Tech Lab sellers.json registries"
+      },
+      {
+        entity_id: "yandex_ru",
+        entity_name: "Yandex / Yandex Metrica",
+        parent_group: "Yandex LLC / MKPAO Yandex",
+        jurisdiction: "RU",
+        domains: ["yandex.ru", "yandex.com", "mc.yandex.ru", "yastatic.net", "an.yandex.ru", "yandex.net"],
+        public_source: "Public corporate filings and IAB ads.txt / sellers.json registries (RU under 28 CFR §202.209)"
+      },
+      {
+        entity_id: "vk_mytarget",
+        entity_name: "VK / myTarget",
+        parent_group: "VK Company",
+        jurisdiction: "RU",
+        domains: ["vk.com", "mail.ru", "top-fwz1.mail.ru", "mytarget.com"],
+        public_source: "Public corporate filings (VK Company) and IAB sellers.json registries (RU under 28 CFR §202.209)"
+      }
+    ];
+
+    // Upstream SSP sellers.json directory with real observed ecosystem seat counts from verified 2026-12-06 snapshots
+    const KNOWN_SSPS = {
+      "applovin.com":     { url: "https://www.applovin.com/sellers.json", observed_seats: 8,  total_sellers: 6855, priority: 100 },
+      "mintegral.com":    { url: "https://www.mintegral.com/sellers.json", observed_seats: 12, total_sellers: 2711, priority: 98 },
+      "pangle-global.com":{ url: "https://www.pangleglobal.com/sellers.json", observed_seats: null, total_sellers: null, priority: 98 },
+      "pubmatic.com":     { url: "https://pubmatic.com/sellers.json", observed_seats: 17, total_sellers: 6559, priority: 95 },
+      "indexexchange.com":{ url: "https://www.indexexchange.com/sellers.json", observed_seats: 9, total_sellers: 4053, priority: 92 },
+      "rubiconproject.com":{ url: "https://rubiconproject.com/sellers.json", observed_seats: 8, total_sellers: 3362, priority: 90 },
+      "inmobi.com":       { url: "https://www.inmobi.com/sellers.json", observed_seats: 6, total_sellers: 3262, priority: 86 },
+      "triplelift.com":   { url: "https://triplelift.com/sellers.json", observed_seats: 4, total_sellers: 8039, priority: 84 },
+      "criteo.com":       { url: "https://www.criteo.com/sellers.json", observed_seats: 3, total_sellers: 1707, priority: 80 },
+      "sharethrough.com": { url: "https://www.sharethrough.com/sellers.json", observed_seats: 2, total_sellers: 5246, priority: 78 },
+      "teads.tv":         { url: "https://cdn.teads.tv/sellers.json", observed_seats: 0, total_sellers: null, priority: 74 },
+      "openx.com":        { url: "https://openx.com/sellers.json", observed_seats: 0, total_sellers: null, priority: 72 },
+      "sovrn.com":        { url: "https://www.sovrn.com/sellers.json", observed_seats: 0, total_sellers: null, priority: 70 },
+      "gumgum.com":       { url: "https://gumgum.com/sellers.json", observed_seats: 0, total_sellers: 597, priority: 68 },
+      "appnexus.com":     { url: "https://adnxs.com/sellers.json", observed_seats: 0, total_sellers: null, priority: 60 },
+      "google.com":       { url: "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json", observed_seats: 0, total_sellers: null, priority: 20 }
+    };
+
+    const DOMAIN_INDEX = {};
+    for (const ent of ENTITY_REGISTRY) {
+      for (const d of ent.domains) DOMAIN_INDEX[d.toLowerCase()] = ent;
+    }
+
+    function normalizeDomain(raw) {
+      let val = (raw || "").trim().toLowerCase();
+      if (!val) return "";
+      if (val.includes("://")) {
+        try { val = new URL(val).hostname.toLowerCase(); } catch (_) { val = val.split("://")[1].split("/")[0]; }
+      } else {
+        val = val.split("/")[0].split("?")[0].split("#")[0];
+        if (val.includes("@")) val = val.split("@").pop();
+        if (val.includes(":")) val = val.split(":")[0];
+      }
+      val = val.replace(/^\.+|\.+$/g, "");
+      if (val.startsWith("www.") && val.split(".").length >= 3) val = val.slice(4);
+      return val;
+    }
+
+    function matchEntityDomain(host) {
+      const norm = normalizeDomain(host);
+      if (!norm) return null;
+      const parts = norm.split(".");
+      for (let i = 0; i < parts.length - 1; i++) {
+        const cand = parts.slice(i).join(".");
+        if (DOMAIN_INDEX[cand]) return { matched_domain: cand, ...DOMAIN_INDEX[cand] };
+      }
+      return null;
+    }
+
+    /* =========================================================================
+     * 2. Verified 2026 U.S. Publisher Observation Dataset (20 Real Certs)
+     *    Strictly extracted from verified Ed25519-signed PART202_RADAR certs.
+     * ========================================================================= */
+
+    const VERIFIED_PUBLISHERS = [
+      {domain:"cnn.com",vertical:"News",cert_id:"PART202_RADAR-696FF21FDB68",issued_at:"2026-12-06T12:16:48Z",ads_total:860,ads_direct:230,ads_reseller:630,exchanges:137,ads_hits:[{line:383,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10043",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:33,ssp_breakdown:[{ssp:"applovin.com",seats:8},{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4}]},
+      {domain:"medicinenet.com",vertical:"Health",cert_id:"PART202_RADAR-4D970666451C",issued_at:"2026-12-06T13:07:08Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"rxlist.com",vertical:"Health",cert_id:"PART202_RADAR-8022E977E03E",issued_at:"2026-12-06T12:22:55Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"webmd.com",vertical:"Health",cert_id:"PART202_RADAR-ADC9BB5DAB8B",issued_at:"2026-12-06T12:16:28Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"drugs.com",vertical:"Health",cert_id:"PART202_RADAR-A5DC943803E4",issued_at:"2026-12-06T12:22:11Z",ads_total:480,ads_direct:135,ads_reseller:345,exchanges:107,ads_hits:[{line:237,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"healthline.com",vertical:"Health",cert_id:"PART202_RADAR-0764A2658CBA",issued_at:"2026-12-06T12:16:39Z",ads_total:372,ads_direct:99,ads_reseller:273,exchanges:84,ads_hits:[{line:265,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"medicalnewstoday.com",vertical:"Health",cert_id:"PART202_RADAR-1B958900C621",issued_at:"2026-12-06T13:06:57Z",ads_total:372,ads_direct:99,ads_reseller:273,exchanges:84,ads_hits:[{line:265,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"everydayhealth.com",vertical:"Health",cert_id:"PART202_RADAR-1E89016DA13F",issued_at:"2026-12-06T12:22:03Z",ads_total:100,ads_direct:55,ads_reseller:45,exchanges:38,ads_hits:[],ssp_checked:5,ssp_covered_seats:38,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"indexexchange.com",seats:9},{ssp:"inmobi.com",seats:6},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"bankrate.com",vertical:"Finance",cert_id:"PART202_RADAR-62752D11EEB8",issued_at:"2026-12-06T12:22:19Z",ads_total:27,ads_direct:27,ads_reseller:0,exchanges:14,ads_hits:[],ssp_checked:5,ssp_covered_seats:30,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4}]},
+      {domain:"goodrx.com",vertical:"Health",cert_id:"PART202_RADAR-2AB09963F117",issued_at:"2026-12-06T12:16:30Z",ads_total:18,ads_direct:10,ads_reseller:8,exchanges:12,ads_hits:[],ssp_checked:5,ssp_covered_seats:25,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"rubiconproject.com",seats:8}]},
+      {domain:"healthgrades.com",vertical:"Health",cert_id:"PART202_RADAR-55348EEC686F",issued_at:"2026-12-06T13:07:17Z",ads_total:5,ads_direct:4,ads_reseller:1,exchanges:5,ads_hits:[],ssp_checked:3,ssp_covered_seats:17,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"rubiconproject.com",seats:8}]},
+      {domain:"marketwatch.com",vertical:"Finance",cert_id:"PART202_RADAR-68F4EC10BE57",issued_at:"2026-12-06T13:07:26Z",ads_total:90,ads_direct:53,ads_reseller:37,exchanges:30,ads_hits:[],ssp_checked:5,ssp_covered_seats:16,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"criteo.com",seats:3}]},
+      {domain:"allrecipes.com",vertical:"Lifestyle",cert_id:"PART202_RADAR-E628CEAC8276",issued_at:"2026-12-06T12:16:56Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"health.com",vertical:"Health",cert_id:"PART202_RADAR-736936CC3A33",issued_at:"2026-12-06T12:23:09Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"investopedia.com",vertical:"Finance",cert_id:"PART202_RADAR-3C7CA98B1B7C",issued_at:"2026-12-06T12:23:08Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"verywellhealth.com",vertical:"Health",cert_id:"PART202_RADAR-9398FEF651E1",issued_at:"2026-12-06T12:25:15Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"cnet.com",vertical:"Tech Media",cert_id:"PART202_RADAR-53584DEC5DBD",issued_at:"2026-12-06T12:23:27Z",ads_total:283,ads_direct:128,ads_reseller:155,exchanges:70,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"zdnet.com",vertical:"Tech Media",cert_id:"PART202_RADAR-34D6CC7E6A49",issued_at:"2026-12-06T12:23:37Z",ads_total:283,ads_direct:128,ads_reseller:155,exchanges:70,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"forbes.com",vertical:"Finance / News",cert_id:"PART202_RADAR-0F3B98A0647B",issued_at:"2026-12-06T12:16:51Z",ads_total:89,ads_direct:59,ads_reseller:30,exchanges:33,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
+      {domain:"nerdwallet.com",vertical:"Finance",cert_id:"PART202_RADAR-DF773A4B10A9",issued_at:"2026-12-06T12:23:15Z",ads_total:4,ads_direct:4,ads_reseller:0,exchanges:1,ads_hits:[],ssp_checked:1,ssp_covered_seats:0,ssp_breakdown:[]}
+    ];
+
+    /* =========================================================================
+     * 3. Shared Helpers & Tabs
+     * ========================================================================= */
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label}`)).catch(() => fallbackCopy(text, label));
+      } else fallbackCopy(text, label);
+    }
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(`Copied ${label}`); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+    function escHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    function activateTab(tabName) {
+      tabBtns.forEach(b => {
+        const on = b.dataset.tab === tabName;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      tabPanels.forEach(p => p.classList.toggle("active", p.id === `panel-${tabName}`));
+      if (history.replaceState) history.replaceState(null, "", `#${tabName}`);
+    }
+    tabBtns.forEach(btn => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+    const initHash = (window.location.hash || "").replace("#", "");
+    if (["auditor", "threshold", "index"].includes(initHash)) activateTab(initHash);
+
+    /* =========================================================================
+     * 4. Tab 1: Live In-Browser /ads.txt Passive Auditor
+     * ========================================================================= */
+
+    const SAMPLE_ADS_TXT = `# Anonymized Publisher /ads.txt Sample (example-health-media.test)
+# Demonstrates standard U.S./EU SSP authorizations alongside DIRECT and RESELLER lines
+# associated in public filings with 28 CFR §202.209 jurisdictions.
+
+OWNERDOMAIN=example-health-media.test
+MANAGERDOMAIN=adops.example-health-media.test
+
+# Standard U.S. / EU Programmatic SSP Seats
+google.com, pub-0000000000001001, DIRECT, f08c47fec0942fa0
+rubiconproject.com, 18420, DIRECT, 0bfd66d529a55807
+pubmatic.com, 159042, DIRECT, 5d62403b186f2ace
+indexexchange.com, 192844, DIRECT, 50b1c356f2c5c8fc
+openx.com, 540998121, DIRECT, 6a698e2ec38604c6
+applovin.com, pub-demo-7710, DIRECT, 081a9e38c26d47f3
+teads.tv, 88214, DIRECT, 15a9c44f6d26cbe1
+criteo.com, 44910, RESELLER, 9ebe8e9e8b895f51
+
+# Direct & Reseller Reference-Registry Authorizations (Public Filings Basis)
+mintegral.com, pub-demo-4421, DIRECT, 1b7c9d2e4f6a8b0c
+pangle-global.com, seat-demo-9902, RESELLER, 2c8d0e3f5a7b9c1d
+tiktok.com, tt-demo-3184, DIRECT
+bigo.sg, bg-demo-6118, RESELLER
+yandex.ru, yx-demo-5501, RESELLER`;
+
+    const CLEAN_ADS_TXT = `# Anonymized Clean Baseline /ads.txt Sample
+OWNERDOMAIN=baseline-publisher.example
+
+google.com, pub-0000000000009001, DIRECT, f08c47fec0942fa0
+google.com, pub-0000000000009002, DIRECT, f08c47fec0942fa0`;
+
+    function parseAdsTxt(text) {
+      const records = [];
+      const variables = {};
+      const malformed = [];
+      const hits = [];
+      const sspMap = {};
+      let directCount = 0;
+      let resellerCount = 0;
+
+      const lines = (text || "").split(/\r?\n/);
+      lines.forEach((rawLine, idx) => {
+        const lineno = idx + 1;
+        const line = rawLine.split("#")[0].trim();
+        if (!line) return;
+
+        const eqIdx = line.indexOf("=");
+        if (eqIdx !== -1 && !line.slice(0, eqIdx).includes(",")) {
+          const k = line.slice(0, eqIdx).trim().toUpperCase();
+          const v = line.slice(eqIdx + 1).trim();
+          if (k && v) {
+            if (!variables[k]) variables[k] = [];
+            variables[k].push(v);
+          }
+          return;
+        }
+
+        const parts = line.split(",").map(p => p.trim());
+        if (parts.length < 3) { malformed.push({ line: lineno, raw: rawLine.trim() }); return; }
+
+        const exchange = normalizeDomain(parts[0]);
+        const seatId = parts[1];
+        const rel = parts[2].toUpperCase();
+        const certId = parts[3] || "";
+
+        if (!exchange || !seatId || (rel !== "DIRECT" && rel !== "RESELLER")) {
+          malformed.push({ line: lineno, raw: rawLine.trim() });
+          return;
+        }
+
+        if (rel === "DIRECT") directCount++; else resellerCount++;
+        const rec = { line: lineno, exchange_domain: exchange, publisher_account_id: seatId, relationship: rel, cert_authority_id: certId };
+        records.push(rec);
+        if (!sspMap[exchange]) sspMap[exchange] = [];
+        sspMap[exchange].push(rec);
+
+        const match = matchEntityDomain(exchange);
+        if (match) {
+          hits.push({
+            line: lineno,
+            exchange_domain: exchange,
+            publisher_account_id: seatId,
+            relationship: rel,
+            cert_authority_id: certId,
+            entity_id: match.entity_id,
+            entity_name: match.entity_name,
+            parent_group: match.parent_group,
+            jurisdiction: match.jurisdiction,
+            matched_domain: match.matched_domain,
+            public_source: match.public_source
+          });
+        }
+      });
+
+      const directHits = hits.filter(h => h.relationship === "DIRECT");
+      const resellerHits = hits.filter(h => h.relationship === "RESELLER");
+
+      const sspLookups = [];
+      for (const [dom, accts] of Object.entries(sspMap)) {
+        if (KNOWN_SSPS[dom]) {
+          sspLookups.push({
+            ssp_domain: dom,
+            sellers_json_url: KNOWN_SSPS[dom].url,
+            priority: KNOWN_SSPS[dom].priority,
+            observed_2026_ecosystem_seats: KNOWN_SSPS[dom].observed_seats,
+            observed_2026_total_sellers: KNOWN_SSPS[dom].total_sellers,
+            account_ids: [...new Set(accts.map(a => a.publisher_account_id))]
+          });
+        }
+      }
+      sspLookups.sort((a, b) => b.priority - a.priority || a.ssp_domain.localeCompare(b.ssp_domain));
+
+      const sspSeatsSignal = sspLookups.some(s => (s.observed_2026_ecosystem_seats || 0) > 0);
+      let reviewTier = "BASELINE_MONITORING";
+      const basis = [];
+      if (directHits.length > 0) {
+        basis.push(`Observed ${directHits.length} DIRECT /ads.txt authorization(s) pointing to exchange domains associated in public filings with 28 CFR §202.209 jurisdictions.`);
+      }
+      if (resellerHits.length > 0) {
+        basis.push(`Observed ${resellerHits.length} RESELLER /ads.txt authorization(s) pointing to exchange domains associated in public filings with 28 CFR §202.209 jurisdictions.`);
+      }
+      if (sspSeatsSignal) {
+        const flaggedSsps = sspLookups.filter(s => (s.observed_2026_ecosystem_seats || 0) > 0).map(s => s.ssp_domain);
+        basis.push(`Referenced ${flaggedSsps.length} upstream SSP(s) (${flaggedSsps.join(", ")}) whose public sellers.json registries list reference-entity partner seats (onward-transfer diligence scope).`);
+      }
+      if (!basis.length) {
+        basis.push("No built-in reference-registry matches were observed in the pasted /ads.txt text; live client-side 302 cookie-sync and SSP sellers.json review remain advisable.");
+      }
+
+      if (directHits.length > 0) reviewTier = "PRIORITY_COUNSEL_REVIEW";
+      else if (resellerHits.length > 0 || sspSeatsSignal) reviewTier = "STANDARD_202_1001_ATTESTATION";
+
+      const ownerDomain = (variables.OWNERDOMAIN && variables.OWNERDOMAIN[0]) ? normalizeDomain(variables.OWNERDOMAIN[0]) : "pasted-ads-txt.local";
+
+      return {
+        schema: "part202.audit_lite.v1",
+        mode: "browser_passive_parser",
+        audited_at_utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+        domain: ownerDomain,
+        review_tier: reviewTier,
+        objective_basis: basis,
+        ads_txt: {
+          total_records: records.length,
+          direct_count: directCount,
+          reseller_count: resellerCount,
+          unique_exchange_count: Object.keys(sspMap).length,
+          ownerdomain: variables.OWNERDOMAIN || [],
+          malformed_count: malformed.length,
+          direct_reference_hits_count: directHits.length,
+          reseller_reference_hits_count: resellerHits.length,
+          registry_hits: hits,
+          recommended_ssp_lookups: sspLookups
+        },
+        regulatory_reference: {
+          citation: "28 CFR Part 202 (EO 14117 Final Rule)",
+          rolling_window_months: 12,
+          bulk_thresholds: {
+            personal_identifiers_12m: 100000,
+            personal_health_data_12m: 10000,
+            personal_financial_data_12m: 10000,
+            precise_geolocation_devices_12m: 1000,
+            biometric_identifiers_12m: 1000,
+            human_genomic_data_12m: 100
+          },
+          hashing_exempt: false,
+          anonymization_exempt: false,
+          encryption_exempt: false,
+          consent_exempt: false
+        },
+        disclaimer: OBJECTIVE_DISCLAIMER
+      };
+    }
+
+    function renderAuditMarkdown(rep) {
+      const ads = rep.ads_txt;
+      const lines = [
+        `# 28 CFR Part 202 Passive /ads.txt Diligence Summary — \`${rep.domain}\``,
+        "",
+        `- **Audited (UTC)**: \`${rep.audited_at_utc}\` · **Mode**: \`${rep.mode}\``,
+        `- **Suggested Review Tier**: \`${rep.review_tier}\``,
+        "",
+        "## 1. Executive Summary",
+        "| Metric | Observed Value |",
+        "|---|---|",
+        `| \`/ads.txt\` Total Records | **${ads.total_records}** (${ads.direct_count} DIRECT / ${ads.reseller_count} RESELLER / ${ads.unique_exchange_count} exchanges) |`,
+        `| \`/ads.txt\` Reference-Registry Hits (DIRECT) | **${ads.direct_reference_hits_count}** |`,
+        `| \`/ads.txt\` Reference-Registry Hits (RESELLER) | **${ads.reseller_reference_hits_count}** |`,
+        `| Prioritized Upstream SSPs Referenced | **${ads.recommended_ssp_lookups.length}** |`,
+        "| 12-Month Bulk Thresholds (§202.206) | **100k IDs / 10k Health / 10k Financial / 1k Precise Geo** |",
+        "| Hashing / Anonymization / CMP Consent Exempt | **NO (Non-Exempt under §202.205 / §202.249)** |",
+        "",
+        "### Objective Basis"
+      ];
+      for (const b of rep.objective_basis) lines.push(`- ${b}`);
+      lines.push("", "## 2. `/ads.txt` Reference-Registry Observations (28 CFR §202.209 Jurisdictions)");
+      if (ads.registry_hits.length) {
+        lines.push("| Line | Exchange Domain | Relationship | Seat ID | Reference Entity | Jurisdiction | Public Filing Basis |");
+        lines.push("|---|---|---|---|---|---|---|");
+        for (const h of ads.registry_hits) {
+          lines.push(`| ${h.line} | \`${h.exchange_domain}\` | \`${h.relationship}\` | \`${h.publisher_account_id}\` | ${h.entity_name} | \`${h.jurisdiction}\` | ${h.public_source} |`);
+        }
+      } else {
+        lines.push("- None observed against the embedded public-filing reference registry.");
+      }
+      lines.push("", "## 3. Referenced Upstream SSP `sellers.json` Diligence Queue");
+      if (ads.recommended_ssp_lookups.length) {
+        lines.push("| SSP Domain | Publisher Seat IDs | Observed 2026 Ecosystem Reference Seats | Public sellers.json Endpoint |");
+        lines.push("|---|---|---|---|");
+        for (const s of ads.recommended_ssp_lookups) {
+          const seatTxt = s.observed_2026_ecosystem_seats === null ? "Run CLI live lookup" : String(s.observed_2026_ecosystem_seats);
+          lines.push(`| \`${s.ssp_domain}\` | \`${s.account_ids.slice(0, 4).join(", ")}\` | **${seatTxt}** | ${s.sellers_json_url} |`);
+        }
+      } else {
+        lines.push("- No prioritized upstream SSP domains observed.");
+      }
+      lines.push("", "## 4. Strictly Objective Scope Disclaimer", `> ${rep.disclaimer}`, "");
+      return lines.join("\n");
+    }
+
+    const adsInput = document.getElementById("ads-input");
+    const kpiRow = document.getElementById("auditor-kpi-row");
+    const hitsContainer = document.getElementById("auditor-hits-container");
+    const sspContainer = document.getElementById("auditor-ssp-container");
+    const tierBadge = document.getElementById("auditor-tier-badge");
+    const domainMeta = document.getElementById("auditor-domain-meta");
+    const reportOut = document.getElementById("auditor-report-out");
+    const btnFmtMd = document.getElementById("btn-fmt-md");
+    const btnFmtJson = document.getElementById("btn-fmt-json");
+
+    let reportFmt = "md";
+    let lastReport = null;
+    let lastMd = "";
+    let lastJson = "";
+
+    function runAdsAudit() {
+      const rep = parseAdsTxt(adsInput.value);
+      lastReport = rep;
+      lastMd = renderAuditMarkdown(rep);
+      lastJson = JSON.stringify(rep, null, 2);
+
+      const ads = rep.ads_txt;
+      domainMeta.textContent = `OWNERDOMAIN: ${rep.domain} · ${ads.malformed_count} malformed line(s)`;
+
+      const tierClass = rep.review_tier === "PRIORITY_COUNSEL_REVIEW"
+        ? "badge-red"
+        : (rep.review_tier === "STANDARD_202_1001_ATTESTATION" ? "badge-amber" : "badge-green");
+      tierBadge.className = `badge ${tierClass}`;
+      tierBadge.textContent = rep.review_tier;
+
+      kpiRow.innerHTML = `
+        <div class="kpi">
+          <div class="k">Total /ads.txt Records</div>
+          <div class="v">${ads.total_records.toLocaleString("en-US")}</div>
+          <div class="sub">${ads.direct_count} DIRECT &middot; ${ads.reseller_count} RESELLER &middot; ${ads.unique_exchange_count} exchanges</div>
+        </div>
+        <div class="kpi">
+          <div class="k">DIRECT Reference Hits</div>
+          <div class="v" style="color:${ads.direct_reference_hits_count > 0 ? "#f87171" : "#34d399"};">${ads.direct_reference_hits_count}</div>
+          <div class="sub">Direct exchange seats matching &sect;202.209 filings</div>
+        </div>
+        <div class="kpi">
+          <div class="k">RESELLER Reference Hits</div>
+          <div class="v" style="color:${ads.reseller_reference_hits_count > 0 ? "#fbbf24" : "#34d399"};">${ads.reseller_reference_hits_count}</div>
+          <div class="sub">Reseller seats matching &sect;202.209 filings</div>
+        </div>
+        <div class="kpi">
+          <div class="k">Upstream SSPs to Verify</div>
+          <div class="v" style="color:#7dd3fc;">${ads.recommended_ssp_lookups.length}</div>
+          <div class="sub">Public sellers.json endpoints in queue</div>
+        </div>`;
+
+      if (ads.registry_hits.length) {
+        hitsContainer.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Line</th>
+                  <th>Exchange Domain</th>
+                  <th>Relationship</th>
+                  <th>Publisher Seat ID</th>
+                  <th>Reference Entity (Public Filing)</th>
+                  <th>Jurisdiction</th>
+                  <th>Public Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ads.registry_hits.map(h => `
+                  <tr>
+                    <td style="font-family:var(--mono);">L${h.line}</td>
+                    <td style="font-family:var(--mono);font-weight:700;color:#ffffff;">${escHtml(h.exchange_domain)}</td>
+                    <td><span class="badge ${h.relationship === "DIRECT" ? "badge-red" : "badge-amber"}">${escHtml(h.relationship)}</span></td>
+                    <td style="font-family:var(--mono);color:var(--text-dim);">${escHtml(h.publisher_account_id)}</td>
+                    <td><strong>${escHtml(h.entity_name)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escHtml(h.parent_group)}</div></td>
+                    <td><span class="badge badge-amber">${escHtml(h.jurisdiction)}</span></td>
+                    <td style="font-size:12px;color:var(--text-dim);">${escHtml(h.public_source)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        hitsContainer.innerHTML = `<div class="callout callout-green" style="margin-bottom:0;"><strong>No Direct or Reseller Reference-Registry Lines Observed:</strong> None of the parsed exchange domains matched the embedded <code>28 CFR &sect;202.209</code> public-filing table. Check upstream SSP <code>sellers.json</code> tables below and run live 302 cookie-sync verification as part of periodic diligence.</div>`;
+      }
+
+      if (ads.recommended_ssp_lookups.length) {
+        sspContainer.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Referenced SSP Domain</th>
+                  <th>Publisher Seat IDs</th>
+                  <th>2026 Snapshot Reference-Entity Ecosystem Seats</th>
+                  <th>Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ads.recommended_ssp_lookups.map(s => {
+                  const seats = s.observed_2026_ecosystem_seats;
+                  const badge = seats === null
+                    ? `<span class="badge">CLI Live Check</span>`
+                    : (seats > 0
+                      ? `<span class="badge badge-amber">${seats} partner seats${s.observed_2026_total_sellers ? ` / ${s.observed_2026_total_sellers.toLocaleString("en-US")}` : ""}</span>`
+                      : `<span class="badge badge-green">0 observed</span>`);
+                  return `
+                    <tr>
+                      <td style="font-family:var(--mono);font-weight:700;">${escHtml(s.ssp_domain)}</td>
+                      <td style="font-family:var(--mono);font-size:12px;color:var(--text-dim);">${escHtml(s.account_ids.slice(0, 5).join(", "))}</td>
+                      <td>${badge}</td>
+                      <td style="font-size:12.2px;color:var(--text-dim);">Request written <code>&sect;202.1001</code> onward-transfer attestation or inspect live <code>sellers.json</code> via CLI</td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        sspContainer.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">No recognized upstream SSP domains were found in the pasted text.</div>`;
+      }
+
+      renderReportView();
+    }
+
+    function renderReportView() {
+      reportOut.textContent = reportFmt === "md" ? lastMd : lastJson;
+    }
+
+    btnFmtMd.addEventListener("click", () => {
+      reportFmt = "md";
+      btnFmtMd.classList.add("active"); btnFmtJson.classList.remove("active");
+      renderReportView();
+    });
+    btnFmtJson.addEventListener("click", () => {
+      reportFmt = "json";
+      btnFmtJson.classList.add("active"); btnFmtMd.classList.remove("active");
+      renderReportView();
+    });
+    document.getElementById("btn-copy-report").addEventListener("click", () => {
+      copyText(reportFmt === "md" ? lastMd : lastJson, reportFmt === "md" ? "Markdown Diligence Summary" : "JSON Audit Report");
+    });
+    document.getElementById("btn-dl-report").addEventListener("click", () => {
+      const content = reportFmt === "md" ? lastMd : lastJson;
+      const ext = reportFmt === "md" ? "md" : "json";
+      const mime = reportFmt === "md" ? "text/markdown;charset=utf-8" : "application/json;charset=utf-8";
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `part202_audit_report.${ext}`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded part202_audit_report.${ext}`);
+    });
+
+    document.getElementById("btn-load-sample").addEventListener("click", () => { adsInput.value = SAMPLE_ADS_TXT; runAdsAudit(); });
+    document.getElementById("btn-load-clean").addEventListener("click", () => { adsInput.value = CLEAN_ADS_TXT; runAdsAudit(); });
+    document.getElementById("btn-clear-ads").addEventListener("click", () => { adsInput.value = ""; runAdsAudit(); });
+    adsInput.addEventListener("input", runAdsAudit);
+
+    adsInput.value = SAMPLE_ADS_TXT;
+    runAdsAudit();
+
+    /* =========================================================================
+     * 5. Tab 2: 28 CFR §202.206 Rolling 12-Month Bulk Threshold Calculator
+     * ========================================================================= */
+
+    const CATEGORIES = [
+      { id: "personal_identifiers", label: "Personal Identifiers (cookies, MAIDs, IP/device, emails)", cite: "§202.206(e) / §202.241", threshold: 100000, unit: "U.S. persons" },
+      { id: "personal_health",      label: "Personal Health Data", cite: "§202.206(f)", threshold: 10000, unit: "U.S. persons" },
+      { id: "personal_financial",   label: "Personal Financial Data", cite: "§202.206(g)", threshold: 10000, unit: "U.S. persons" },
+      { id: "precise_geo",          label: "Precise Geolocation (<= 1,000m radius)", cite: "§202.206(d) / §202.242", threshold: 1000, unit: "U.S. devices" },
+      { id: "biometric",            label: "Biometric Identifiers", cite: "§202.206(b)", threshold: 1000, unit: "U.S. persons" },
+      { id: "genomic",              label: "Human Genomic Data", cite: "§202.206(a)", threshold: 100, unit: "U.S. persons" }
+    ];
+
+    const selVert = document.getElementById("calc-vertical");
+    const inpMonthly = document.getElementById("calc-monthly-num");
+    const sliderMult = document.getElementById("calc-mult");
+    const matrixBody = document.getElementById("calc-matrix-body");
+
+    function updateThresholdCalc() {
+      const cat = CATEGORIES.find(c => c.id === selVert.value) || CATEGORIES[1];
+      const monthly = Math.max(0, Number(inpMonthly.value) || 0);
+      const mult = Number(sliderMult.value) || 1;
+      const rolling12m = Math.round(monthly * mult);
+      const ratio = rolling12m / cat.threshold;
+      const pct = ratio * 100;
+
+      document.getElementById("calc-monthly-display").textContent = `${monthly.toLocaleString("en-US")} / mo`;
+      document.getElementById("calc-mult-display").textContent = `${mult.toFixed(1)}x ${mult === 1 ? "(Same Cohort)" : (mult === 12 ? "(All Distinct)" : "(Deduplicated)")}`;
+      document.getElementById("calc-12m-val").textContent = rolling12m.toLocaleString("en-US");
+      document.getElementById("calc-12m-sub").textContent = `${monthly.toLocaleString("en-US")}/mo × ${mult.toFixed(1)}x rolling 12m`;
+      document.getElementById("calc-thr-sub").textContent = `Statutory bulk threshold: ${cat.threshold.toLocaleString("en-US")} ${cat.unit}`;
+
+      const ratioStr = ratio >= 100 ? `${Math.round(ratio).toLocaleString("en-US")}x` : `${ratio.toFixed(2)}x`;
+      document.getElementById("calc-ratio-val").textContent = ratioStr;
+      document.getElementById("calc-pct-lbl").textContent = `${Math.round(pct).toLocaleString("en-US")}%`;
+
+      const statusBadge = document.getElementById("calc-status-badge");
+      const ratioEl = document.getElementById("calc-ratio-val");
+      const gauge = document.getElementById("calc-gauge-fill");
+      gauge.style.width = `${Math.min(100, Math.max(2, pct)).toFixed(1)}%`;
+
+      if (ratio >= 1.0) {
+        statusBadge.className = "badge badge-red";
+        statusBadge.textContent = "EXCEEDS §202.206 BULK THRESHOLD";
+        ratioEl.style.color = "#f87171";
+        gauge.style.background = "linear-gradient(90deg, #f59e0b, #ef4444)";
+      } else if (ratio >= 0.5) {
+        statusBadge.className = "badge badge-amber";
+        statusBadge.textContent = "APPROACHING BULK THRESHOLD (>=50%)";
+        ratioEl.style.color = "#fbbf24";
+        gauge.style.background = "linear-gradient(90deg, #0ea5e9, #f59e0b)";
+      } else {
+        statusBadge.className = "badge badge-green";
+        statusBadge.textContent = "BELOW BULK THRESHOLD";
+        ratioEl.style.color = "#34d399";
+        gauge.style.background = "linear-gradient(90deg, #059669, #10b981)";
+      }
+
+      matrixBody.innerHTML = CATEGORIES.map(c => {
+        const r = rolling12m / c.threshold;
+        const rTxt = r >= 100 ? `${Math.round(r).toLocaleString("en-US")}x` : `${r.toFixed(2)}x`;
+        const isSel = c.id === cat.id;
+        const badge = r >= 1
+          ? `<span class="badge badge-red">Above (${rTxt})</span>`
+          : (r >= 0.5 ? `<span class="badge badge-amber">Near (${rTxt})</span>` : `<span class="badge badge-green">Below (${rTxt})</span>`);
+        return `
+          <tr style="${isSel ? "background:rgba(56,189,248,0.08);" : ""}">
+            <td><strong>${escHtml(c.label)}</strong>${isSel ? ' <span class="badge badge-cyan" style="margin-left:6px;">Selected</span>' : ""}</td>
+            <td style="font-family:var(--mono);color:var(--text-dim);">${escHtml(c.cite)}</td>
+            <td style="font-family:var(--mono);">${c.threshold.toLocaleString("en-US")} ${escHtml(c.unit)}</td>
+            <td style="font-family:var(--mono);font-weight:700;">${rTxt}</td>
+            <td><span class="badge badge-red">NO (&sect;202.205 / &sect;202.249)</span></td>
+            <td>${badge}</td>
+          </tr>`;
+      }).join("");
+    }
+
+    selVert.addEventListener("change", updateThresholdCalc);
+    inpMonthly.addEventListener("input", () => {
+      document.querySelectorAll("[data-visitors]").forEach(b => b.classList.toggle("active", Number(b.dataset.visitors) === Number(inpMonthly.value)));
+      updateThresholdCalc();
+    });
+    sliderMult.addEventListener("input", updateThresholdCalc);
+    document.querySelectorAll("[data-visitors]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        inpMonthly.value = btn.dataset.visitors;
+        document.querySelectorAll("[data-visitors]").forEach(b => b.classList.toggle("active", b === btn));
+        updateThresholdCalc();
+      });
+    });
+    updateThresholdCalc();
+
+    /* =========================================================================
+     * 6. Tab 3: 2026 Public U.S. Programmatic Supply-Chain Observation Index
+     * ========================================================================= */
+
+    const indexKpiRow = document.getElementById("index-kpi-row");
+    const indexTbody = document.getElementById("index-table-body");
+    const indexSearch = document.getElementById("index-search");
+    const indexCountBadge = document.getElementById("index-count-badge");
+
+    let activeFilter = "all";
+    let sortField = "ads_hits";
+    let sortDir = "desc";
+
+    const totalPubs = VERIFIED_PUBLISHERS.length;
+    const withAdsHits = VERIFIED_PUBLISHERS.filter(p => p.ads_hits.length > 0).length;
+    const withSspSeats = VERIFIED_PUBLISHERS.filter(p => p.ssp_covered_seats > 0).length;
+    const totalAdsRecords = VERIFIED_PUBLISHERS.reduce((acc, p) => acc + p.ads_total, 0);
+
+    indexKpiRow.innerHTML = `
+      <div class="kpi">
+        <div class="k">Verified U.S. Publishers</div>
+        <div class="v" style="color:#7dd3fc;">${totalPubs}</div>
+        <div class="sub">HTTP 200 /ads.txt &middot; Ed25519 attested</div>
+      </div>
+      <div class="kpi">
+        <div class="k">With /ads.txt Reference Lines</div>
+        <div class="v" style="color:#fbbf24;">${withAdsHits} / ${totalPubs} (${Math.round((withAdsHits / totalPubs) * 100)}%)</div>
+        <div class="sub">Public RESELLER lines to mintegral.com (CN)</div>
+      </div>
+      <div class="kpi">
+        <div class="k">With SSP sellers.json Seats</div>
+        <div class="v" style="color:#f87171;">${withSspSeats} / ${totalPubs} (${Math.round((withSspSeats / totalPubs) * 100)}%)</div>
+        <div class="sub">Upstream SSPs listing &sect;202.209 partner seats</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Total /ads.txt Lines Parsed</div>
+        <div class="v">${totalAdsRecords.toLocaleString("en-US")}</div>
+        <div class="sub">Snapshot date: 2026-12-06 UTC</div>
+      </div>`;
+
+    function renderIndexTable() {
+      const q = (indexSearch.value || "").trim().toLowerCase();
+      let rows = VERIFIED_PUBLISHERS.filter(p => {
+        if (activeFilter === "ads_hits" && p.ads_hits.length === 0) return false;
+        if (activeFilter === "health" && !p.vertical.toLowerCase().includes("health")) return false;
+        if (activeFilter === "finance" && !p.vertical.toLowerCase().includes("finance")) return false;
+        if (activeFilter === "ssp_hits" && p.ssp_covered_seats === 0) return false;
+        if (!q) return true;
+        const hay = [
+          p.domain, p.vertical, p.cert_id,
+          ...p.ads_hits.map(h => `${h.exchange} ${h.entity} ${h.seat_id} ${h.jurisdiction}`),
+          ...p.ssp_breakdown.map(s => s.ssp)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      rows.sort((a, b) => {
+        let cmp = 0;
+        if (sortField === "domain") cmp = a.domain.localeCompare(b.domain);
+        else if (sortField === "vertical") cmp = a.vertical.localeCompare(b.vertical) || a.domain.localeCompare(b.domain);
+        else if (sortField === "ads_total") cmp = a.ads_total - b.ads_total;
+        else if (sortField === "ads_hits") cmp = a.ads_hits.length - b.ads_hits.length || a.ssp_covered_seats - b.ssp_covered_seats || a.ads_total - b.ads_total;
+        else if (sortField === "ssp_covered_seats") cmp = a.ssp_covered_seats - b.ssp_covered_seats || a.ads_hits.length - b.ads_hits.length;
+        return sortDir === "asc" ? cmp : -cmp;
+      });
+
+      indexCountBadge.textContent = `Showing ${rows.length} of ${totalPubs}`;
+
+      if (!rows.length) {
+        indexTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No verified publisher records match the current search filter.</td></tr>`;
+        return;
+      }
+
+      indexTbody.innerHTML = rows.map(p => {
+        const adsHitHtml = p.ads_hits.length
+          ? p.ads_hits.map(h => `
+              <div>
+                <span class="badge badge-amber">L${h.line} &middot; ${escHtml(h.rel)}</span>
+                <code style="color:#ffffff;font-family:var(--mono);font-size:12.2px;margin-left:4px;">${escHtml(h.exchange)}</code>
+                <div style="font-size:11.5px;color:var(--text-dim);margin-top:3px;">
+                  Seat <code>${escHtml(h.seat_id)}</code> &middot; ${escHtml(h.entity)} [<code>${escHtml(h.jurisdiction)}</code>]
+                </div>
+              </div>`).join("")
+          : `<span class="badge badge-green">None observed</span>`;
+
+        const sspChips = p.ssp_breakdown.length
+          ? `<div style="margin-top:5px;">${p.ssp_breakdown.map(s => `<span class="ssp-chip">${escHtml(s.ssp)}: <strong>${s.seats}</strong></span>`).join("")}</div>`
+          : `<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">google.com only (${p.ssp_checked} SSP sampled)</div>`;
+
+        const sspBadgeClass = p.ssp_covered_seats >= 25 ? "badge-red" : (p.ssp_covered_seats > 0 ? "badge-amber" : "badge-green");
+
+        return `
+          <tr>
+            <td>
+              <div style="font-family:var(--mono);font-weight:700;color:#ffffff;">${escHtml(p.domain)}</div>
+              <div style="font-size:11px;color:var(--text-muted);font-family:var(--mono);">${escHtml(p.issued_at)}</div>
+            </td>
+            <td><span class="badge">${escHtml(p.vertical)}</span></td>
+            <td style="font-family:var(--mono);font-size:11.8px;color:#7dd3fc;white-space:nowrap;">${escHtml(p.cert_id)}</td>
+            <td style="font-family:var(--mono);white-space:nowrap;">
+              <strong>${p.ads_total.toLocaleString("en-US")}</strong>
+              <div style="font-size:11px;color:var(--text-muted);">${p.ads_direct}D / ${p.ads_reseller}R &middot; ${p.exchanges} exch</div>
+            </td>
+            <td>${adsHitHtml}</td>
+            <td>
+              <span class="badge ${sspBadgeClass}">${p.ssp_covered_seats} ecosystem seats (${p.ssp_checked} SSPs)</span>
+              ${sspChips}
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    indexSearch.addEventListener("input", renderIndexTable);
+    document.querySelectorAll("#index-filter-pills .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("#index-filter-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderIndexTable();
+      });
+    });
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const f = th.dataset.sort;
+        if (sortField === f) sortDir = sortDir === "desc" ? "asc" : "desc";
+        else { sortField = f; sortDir = f === "domain" || f === "vertical" ? "asc" : "desc"; }
+        renderIndexTable();
+      });
+    });
+    renderIndexTable();
+  })();
+  </script>
+</body>
+</html>
