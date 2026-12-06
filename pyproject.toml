@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "part202-audit-lite"
+version = "1.0.0"
+description = "Zero-dependency passive DOJ 28 CFR Part 202 (EO 14117) /ads.txt & SSP sellers.json supply-chain exposure auditor"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["28-cfr-part-202", "eo-14117", "ads-txt", "sellers-json", "privacy", "compliance"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Legal Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/part202-audit-lite/"
+Repository = "https://github.com/pjrpjr/part202-audit-lite"
+Issues = "https://github.com/pjrpjr/part202-audit-lite/issues"
+
+[project.scripts]
+part202-audit-lite = "part202_audit:main"
+
+[tool.setuptools]
+py-modules = ["part202_audit"]
