@@ -7,6 +7,7 @@
 
 > **Explore the Live Interactive Index & In-Browser Auditor (zero install, 100% client-side):**
 > **[The 2026 U.S. Top-100 Health, Finance & Publishing 28 CFR Part 202 Programmatic Audit Index -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)**
+> **[2026 Empirical Whitepaper (173 Live Domains, Pure-SVG Charts & Offline OpenSSL Ed25519 Proofs) -> `https://pjrpjr.github.io/part202-audit-lite/report-2026.html`](https://pjrpjr.github.io/part202-audit-lite/report-2026.html)**
 > Search, filter, and export **122 active programmatic U.S. publishers** (filtered from 173 offline-verifiable Ed25519 certificates), inspect Corporate Parent Holding Company `/ads.txt` template rollups, paste any `/ads.txt` for instant client-side auditing, or calculate `28 CFR §202.206` rolling 12-month bulk thresholds.
 
 > **Instant, passive, zero-dependency supply-chain audit for DOJ 28 CFR Part 202 (EO 14117).**
