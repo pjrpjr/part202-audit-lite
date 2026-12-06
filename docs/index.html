@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>part202-audit-lite — 28 CFR Part 202 /ads.txt Passive Auditor &amp; 2026 Supply-Chain Index</title>
-  <meta name="description" content="Client-side passive 28 CFR Part 202 (EO 14117) /ads.txt auditor, rolling 12-month bulk threshold calculator, and verified 2026 U.S. publisher supply-chain observation index." />
+  <title>2026 U.S. Top-100 Health, Finance &amp; Publishing 28 CFR Part 202 Programmatic Audit Index — part202-audit-lite</title>
+  <meta name="description" content="The 2026 U.S. Top-100 Health, Finance &amp; Publishing 28 CFR Part 202 Programmatic Audit Index (122 verified active programmatic publishers from 173 Ed25519-attested domains), parent-company /ads.txt template rollups, and client-side passive /ads.txt auditor." />
   <style>
     :root {
       --bg: #070b12;
@@ -28,6 +28,9 @@
       --cyan: #38bdf8;
       --cyan-bg: rgba(56, 189, 248, 0.12);
       --cyan-border: rgba(56, 189, 248, 0.4);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.12);
+      --purple-border: rgba(167, 139, 250, 0.4);
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
       --radius: 10px;
@@ -54,7 +57,7 @@
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 20px 56px;
     }
@@ -69,7 +72,7 @@
       z-index: 40;
     }
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -123,10 +126,11 @@
       color: var(--text-dim);
       white-space: nowrap;
     }
-    .badge-green { background: var(--green-bg); border-color: var(--green-border); color: #34d399; }
-    .badge-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #fbbf24; }
-    .badge-red   { background: var(--red-bg);   border-color: var(--red-border);   color: #f87171; }
-    .badge-cyan  { background: var(--cyan-bg);  border-color: var(--cyan-border);  color: #7dd3fc; }
+    .badge-green  { background: var(--green-bg);  border-color: var(--green-border);  color: #34d399; }
+    .badge-amber  { background: var(--amber-bg);  border-color: var(--amber-border);  color: #fbbf24; }
+    .badge-red    { background: var(--red-bg);    border-color: var(--red-border);    color: #f87171; }
+    .badge-cyan   { background: var(--cyan-bg);   border-color: var(--cyan-border);   color: #7dd3fc; }
+    .badge-purple { background: var(--purple-bg); border-color: var(--purple-border); color: #c4b5fd; }
 
     .btn {
       display: inline-flex;
@@ -164,14 +168,14 @@
     }
     .hero h1 {
       margin: 0 0 8px;
-      font-size: clamp(22px, 3vw, 30px);
-      line-height: 1.22;
+      font-size: clamp(22px, 2.8vw, 31px);
+      line-height: 1.2;
       letter-spacing: -0.025em;
     }
     .hero p {
       margin: 0;
       color: var(--text-dim);
-      max-width: 790px;
+      max-width: 820px;
       font-size: 14.5px;
     }
     .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -180,7 +184,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      min-width: 122px;
+      min-width: 128px;
     }
     .stat-pill .k {
       font-size: 10.5px;
@@ -281,7 +285,68 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Parent Rollup Cards */
+    .parent-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .parent-card:hover {
+      border-color: var(--cyan);
+      background: #142034;
+      transform: translateY(-1px);
+    }
+    .parent-card.active {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .parent-card.has-hits {
+      border-left: 3px solid var(--amber);
+    }
+    .parent-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .parent-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .parent-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .parent-template {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #c4b5fd;
+      background: rgba(167, 139, 250, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 5px;
+      padding: 4px 7px;
+      line-height: 1.4;
+    }
+    .parent-domains {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
 
     /* Form Controls */
     textarea, input[type="text"], input[type="number"], select {
@@ -362,7 +427,7 @@
       font-family: var(--mono);
     }
     .kpi .v {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       font-family: var(--mono);
       margin-top: 4px;
@@ -384,18 +449,18 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.8px;
     }
     th, td {
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-bottom: 1px solid rgba(30, 44, 66, 0.85);
       vertical-align: top;
     }
     th {
       background: #0d1524;
       font-family: var(--mono);
-      font-size: 11.2px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--text-dim);
@@ -410,7 +475,7 @@
     .ssp-chip {
       display: inline-block;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.8px;
       padding: 2px 6px;
       margin: 2px 4px 2px 0;
       border-radius: 4px;
@@ -420,6 +485,18 @@
       white-space: nowrap;
     }
     .ssp-chip strong { color: #fbbf24; }
+
+    .cert-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: #7dd3fc;
+      font-family: var(--mono);
+      font-size: 11.4px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .cert-btn:hover { text-decoration: underline; color: #bae6fd; }
 
     /* Code Box */
     .code-box {
@@ -438,14 +515,14 @@
     }
 
     /* Filter Pills */
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .filter-pill {
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border-hi);
       background: var(--bg-panel);
       color: var(--text-dim);
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -455,6 +532,14 @@
       background: var(--cyan-bg);
       border-color: var(--cyan);
       color: #ffffff;
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 10px;
+      margin-bottom: 11px;
+      align-items: center;
     }
 
     /* Threshold Gauge */
@@ -540,12 +625,15 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    @media (max-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 960px) {
-      .hero, .grid-2, .cta-box { grid-template-columns: 1fr; }
+      .hero, .grid-2, .cta-box, .controls-bar { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 560px) {
-      .grid-4 { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -557,13 +645,13 @@
         <div>
           <div class="brand-title">
             <span>part202-audit-lite</span>
-            <span class="badge badge-cyan">28 CFR Part 202 · EO 14117</span>
+            <span class="badge badge-cyan">v0.2.0 · 28 CFR Part 202 (EO 14117)</span>
           </div>
-          <div class="brand-sub">Passive `/ads.txt` &amp; SSP `sellers.json` Supply-Chain Exposure Auditor</div>
+          <div class="brand-sub">The 2026 U.S. Top-100 Health, Finance &amp; Publishing Programmatic Audit Index &amp; Passive Auditor</div>
         </div>
       </div>
       <div class="top-actions">
-        <span class="badge badge-green">100% Client-Side · Zero Telemetry</span>
+        <span class="badge badge-green">100% Ed25519 Verified · Zero Telemetry</span>
         <a class="btn btn-primary btn-sm" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">
           &#9733; View on GitHub
         </a>
@@ -574,51 +662,204 @@
   <main class="container">
     <section class="hero">
       <div>
-        <h1>Passive 28 CFR Part 202 Programmatic Supply-Chain Auditor &amp; 2026 Observation Index</h1>
+        <h1>The 2026 U.S. Top-100 Health, Finance &amp; Publishing 28 CFR Part 202 Programmatic Audit Index</h1>
         <p>
-          Inspect IAB Tech Lab <code>/ads.txt</code> declarations against publicly verifiable corporate filings associated with
-          <code>28 CFR &sect;202.209</code> jurisdictions, evaluate <code>&sect;202.206</code> rolling 12-month bulk thresholds,
-          and explore verified 2026 public observations across 20 major U.S. publishers.
+          Empirical, offline-verifiable Ed25519 observations across <strong>122 active programmatic U.S. publishers</strong>
+          (filtered from 173 scanned U.S. domains) — mapping repeating corporate <code>/ads.txt</code> templates across
+          major holding companies, explicit <code>28 CFR &sect;202.209</code> exchange authorizations, and upstream SSP <code>sellers.json</code> partner tables.
         </p>
       </div>
       <div class="hero-stats">
         <div class="stat-pill">
-          <div class="k">Verified Certs</div>
-          <div class="v" style="color:#7dd3fc;">20 Publishers</div>
+          <div class="k">Active Index</div>
+          <div class="v" style="color:#7dd3fc;">122 Publishers</div>
         </div>
         <div class="stat-pill">
-          <div class="k">Hashing Exempt</div>
+          <div class="k">Ed25519 Corpus</div>
+          <div class="v" style="color:#34d399;">173/173 Verified</div>
+        </div>
+        <div class="stat-pill">
+          <div class="k">Hashing / CMP Exempt</div>
           <div class="v" style="color:#f87171;">NO (&sect;202.205)</div>
-        </div>
-        <div class="stat-pill">
-          <div class="k">CMP Exempt</div>
-          <div class="v" style="color:#f87171;">NO (Part 202)</div>
         </div>
       </div>
     </section>
 
     <div class="objective-banner">
       <strong>Objective Technical Observation Only — Not a Legal Determination:</strong>
-      This tool documents publicly observable IAB Tech Lab <code>/ads.txt</code> and SSP <code>sellers.json</code> declarations referencing
+      This index documents publicly observable IAB Tech Lab <code>/ads.txt</code> and SSP <code>sellers.json</code> declarations referencing
       entities associated in public corporate filings (SEC Form 20-F, HKEX annual reports, IAB registries) with
       <code>28 CFR &sect;202.209</code> jurisdictions. A reference-registry match does not establish covered-person status, 50%+ beneficial ownership,
       data-transfer volumes, or regulatory non-compliance. Consult qualified legal counsel for <code>28 CFR &sect;202.1001</code> due diligence.
     </div>
 
     <nav class="tab-bar" role="tablist" aria-label="part202-audit-lite interactive tools">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="auditor" id="tab-btn-auditor">
-        <span class="tab-num">01</span> Live In-Browser /ads.txt Auditor
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="index" id="tab-btn-index">
+        <span class="tab-num">01</span> 2026 U.S. Top-100 Audit Index (122 Verified)
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="auditor" id="tab-btn-auditor">
+        <span class="tab-num">02</span> Live In-Browser /ads.txt Auditor
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="threshold" id="tab-btn-threshold">
-        <span class="tab-num">02</span> &sect;202.206 Rolling 12-Month Calculator
-      </button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="index" id="tab-btn-index">
-        <span class="tab-num">03</span> 2026 U.S. Publisher Observation Index (20 Verified)
+        <span class="tab-num">03</span> &sect;202.206 Rolling 12-Month Calculator
       </button>
     </nav>
 
-    <!-- ===================== TAB 1: LIVE /ADS.TXT AUDITOR ===================== -->
-    <section class="tab-panel active" id="panel-auditor" role="tabpanel" aria-labelledby="tab-btn-auditor">
+    <!-- ===================== TAB 1: 2026 U.S. TOP-100 PROGRAMMATIC AUDIT INDEX ===================== -->
+    <section class="tab-panel active" id="panel-index" role="tabpanel" aria-labelledby="tab-btn-index">
+      <div class="grid-4" id="index-kpi-row" style="margin-bottom:16px;"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            Corporate Parent Holding Company Rollup &amp; Shared <code>/ads.txt</code> Templates
+            <span class="badge badge-purple">18 Multi-Brand Holding Companies · 47 Sites on Exact Shared Templates</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--text-dim);">Click any holding company card to filter the table below</span>
+            <button class="btn btn-sm" id="btn-clear-parent" style="display:none;">Clear Parent Filter</button>
+          </div>
+        </div>
+        <div class="grid-3" id="parent-rollup-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            Full 2026 U.S. Programmatic Supply-Chain Observation Table
+            <span class="badge badge-green">100% Offline-Verifiable Ed25519 Certs</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge" id="index-count-badge">Showing 122 of 122</span>
+            <button class="btn btn-sm" id="btn-export-csv">Export CSV</button>
+            <button class="btn btn-sm" id="btn-export-json">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <input type="text" id="index-search" placeholder="Search domain, parent company (e.g. WebMD, Red Ventures, Dotdash, Hearst, Ziff Davis, Dow Jones), cert_id, exchange (mintegral.com, yandex.com, bigo.sg), or SSP..." />
+          <select id="parent-select" aria-label="Filter by Corporate Parent Holding Company">
+            <option value="">All Corporate Parents (51)</option>
+              <option value="AccuWeather">AccuWeather (1)</option>
+              <option value="Ad Practitioners">Ad Practitioners (1)</option>
+              <option value="Associated Press">Associated Press (1)</option>
+              <option value="Axel Springer">Axel Springer (2)</option>
+              <option value="Barchart">Barchart (1)</option>
+              <option value="Benzinga">Benzinga (1)</option>
+              <option value="Bloomberg L.P.">Bloomberg L.P. (1)</option>
+              <option value="BuzzFeed, Inc.">BuzzFeed, Inc. (2)</option>
+              <option value="Cleveland Clinic Foundation">Cleveland Clinic Foundation (1)</option>
+              <option value="Condé Nast (Advance Publications)">Condé Nast (Advance Publications) (7)</option>
+              <option value="Dotdash Meredith / People Inc. (IAC)">Dotdash Meredith / People Inc. (IAC) (17)</option>
+              <option value="Drugsite Trust">Drugsite Trust (1)</option>
+              <option value="Experian plc">Experian plc (1)</option>
+              <option value="Forbes Media">Forbes Media (1)</option>
+              <option value="Fortune Media">Fortune Media (1)</option>
+              <option value="Fox Corporation">Fox Corporation (2)</option>
+              <option value="Francisco Partners">Francisco Partners (2)</option>
+              <option value="Gannett">Gannett (1)</option>
+              <option value="GoodRx Holdings">GoodRx Holdings (1)</option>
+              <option value="Hearst Communications">Hearst Communications (13)</option>
+              <option value="Internet Brands / WebMD (KKR)">Internet Brands / WebMD (KKR) (4)</option>
+              <option value="Investing.com">Investing.com (1)</option>
+              <option value="Microsoft">Microsoft (1)</option>
+              <option value="MindBodyGreen">MindBodyGreen (1)</option>
+              <option value="Morningstar, Inc.">Morningstar, Inc. (1)</option>
+              <option value="NBCUniversal (Comcast)">NBCUniversal (Comcast) (2)</option>
+              <option value="Nant Capital">Nant Capital (1)</option>
+              <option value="Nasdaq, Inc.">Nasdaq, Inc. (1)</option>
+              <option value="Nash Holdings">Nash Holdings (1)</option>
+              <option value="Navigate Health">Navigate Health (1)</option>
+              <option value="NerdWallet, Inc.">NerdWallet, Inc. (1)</option>
+              <option value="News Corp / Dow Jones">News Corp / Dow Jones (7)</option>
+              <option value="Newsweek">Newsweek (1)</option>
+              <option value="Nexstar Media Group">Nexstar Media Group (1)</option>
+              <option value="Paramount Global">Paramount Global (1)</option>
+              <option value="Penske Media (PMC)">Penske Media (PMC) (3)</option>
+              <option value="Red Ventures / RVO Health">Red Ventures / RVO Health (7)</option>
+              <option value="Regent">Regent (1)</option>
+              <option value="RxSense / SingleCare">RxSense / SingleCare (1)</option>
+              <option value="Sleep Doctor">Sleep Doctor (1)</option>
+              <option value="The Arena Group (Paradium.AI)">The Arena Group (Paradium.AI) (3)</option>
+              <option value="The Motley Fool">The Motley Fool (1)</option>
+              <option value="The New York Times Company">The New York Times Company (1)</option>
+              <option value="The Walt Disney Company">The Walt Disney Company (1)</option>
+              <option value="U.S. News & World Report">U.S. News & World Report (1)</option>
+              <option value="Vox Media">Vox Media (2)</option>
+              <option value="Warner Bros. Discovery">Warner Bros. Discovery (2)</option>
+              <option value="Wise Publishing">Wise Publishing (1)</option>
+              <option value="Yahoo (Apollo)">Yahoo (Apollo) (3)</option>
+              <option value="Ziff Davis">Ziff Davis (9)</option>
+              <option value="Zillow Group">Zillow Group (2)</option>
+          </select>
+        </div>
+
+        <div class="pill-row" id="index-filter-pills" style="margin-bottom:14px;">
+          <button class="filter-pill active" data-filter="all">All (122)</button>
+          <button class="filter-pill" data-filter="ads_hits">With /ads.txt Reference Lines (17)</button>
+          <button class="filter-pill" data-filter="shared_tpl">Exact Shared Templates (47)</button>
+          <button class="filter-pill" data-filter="health">Health (34)</button>
+          <button class="filter-pill" data-filter="finance">Finance (25)</button>
+          <button class="filter-pill" data-filter="news">News &amp; Publishing (31)</button>
+          <button class="filter-pill" data-filter="tech_life">Tech / Lifestyle / Real Estate (32)</button>
+          <button class="filter-pill" data-filter="ssp_high">SSP Seats &ge; 25 (36)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="domain">Publisher &amp; Parent Holding Co. &#8597;</th>
+                <th class="sortable" data-sort="vertical">Vertical &#8597;</th>
+                <th>Verified Ed25519 Cert</th>
+                <th class="sortable" data-sort="ads_total">/ads.txt Records &amp; Template &#8597;</th>
+                <th class="sortable" data-sort="ads_hits">Observed /ads.txt Reference Lines &#8597;</th>
+                <th class="sortable" data-sort="ssp_covered_seats">Upstream SSP sellers.json Seats &#8597;</th>
+              </tr>
+            </thead>
+            <tbody id="index-table-body"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.65;">
+          <strong>Methodology, Anti-False-Positive Hygiene &amp; Cryptographic Verification:</strong>
+          All <strong>122</strong> active programmatic publisher observations were captured passively on <code>2026-12-06 UTC</code> via direct U.S. read-only HTTP 200
+          <code>/ads.txt</code> and public SSP <code>/sellers.json</code> endpoints, and signed into offline-verifiable Ed25519 certificates
+          (<code>PART202_RADAR-*</code>; <code>173/173</code> unique scanned domains verified with <code>0</code> signature failures).
+          To preserve strict precision and prevent false-positive attribution, <strong>51</strong> scanned domains without active programmatic
+          <code>/ads.txt</code> stacks were excluded from this table (26 HTTP 403/406/500/unreachable domains,
+          25 HTTP 404/202/0-record non-programmatic domains, including 5 social-profile-link-only domains such as
+          <code>lendingtree.com</code>, <code>moneygeek.com</code>, <code>policygenius.com</code>, <code>seekingalpha.com</code>, <code>thepointsguy.com</code>). Observed SSP <code>sellers.json</code> counts represent ecosystem-wide reference-entity partner entries inside the top prioritized
+          upstream SSP registries referenced by each publisher's <code>/ads.txt</code> (<code>28 CFR &sect;202.1001</code> onward-transfer diligence scope) and do not
+          establish data transmission to any specific seat. Click any <code>PART202_RADAR-*</code> ID to copy the certificate identifier.
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <span class="badge badge-cyan" style="margin-bottom:8px;">GENERAL COUNSEL &amp; PRIVACY ENGINEERING</span>
+          <h2 style="margin:0 0 6px;font-size:19px;">Need Live 302 Cookie-Sync Forensics &amp; Privileged Kovel Remediation?</h2>
+          <p style="margin:0;color:var(--text-dim);font-size:13.8px;max-width:760px;">
+            <code>part202-audit-lite</code> inspects public <code>/ads.txt</code> &amp; <code>sellers.json</code> declarations.
+            Our <strong>Enterprise Privileged Kovel Full Edition</strong> adds live multi-hop <code>301/302/307</code> cookie-sync &amp; payload tracing,
+            Ed25519-signed 10-year <code>&sect;202.1101</code> chain-of-custody ledgers, lossless Server-Side GTM (<code>sGTM</code>) sanitizers,
+            and automated <code>&sect;202.1001</code> written vendor compliance affidavit packets under outside-counsel privilege — remediating an entire
+            multi-brand holding company template in one pass.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:235px;">
+          <a class="btn btn-primary" href="https://github.com/pjrpjr/part202-audit-lite/issues/new?template=kovel-privileged-briefing.yml" target="_blank" rel="noopener noreferrer">
+            Request Privileged Kovel Briefing &rarr;
+          </a>
+          <a class="btn" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">
+            Download CLI (part202-audit-lite)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: LIVE /ADS.TXT AUDITOR ===================== -->
+    <section class="tab-panel" id="panel-auditor" role="tabpanel" aria-labelledby="tab-btn-auditor">
       <div class="card">
         <div class="card-header">
           <div class="card-title">
@@ -675,7 +916,7 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 2: BULK THRESHOLD CALCULATOR ===================== -->
+    <!-- ===================== TAB 3: BULK THRESHOLD CALCULATOR ===================== -->
     <section class="tab-panel" id="panel-threshold" role="tabpanel" aria-labelledby="tab-btn-threshold">
       <div class="grid-2">
         <div class="card">
@@ -788,87 +1029,16 @@
       </div>
     </section>
 
-    <!-- ===================== TAB 3: 2026 PUBLIC OBSERVATION INDEX ===================== -->
-    <section class="tab-panel" id="panel-index" role="tabpanel" aria-labelledby="tab-btn-index">
-      <div class="grid-4" id="index-kpi-row" style="margin-bottom:16px;"></div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">
-            2026 Public U.S. Programmatic Supply-Chain Observation Index
-            <span class="badge badge-green">20 Verified Ed25519-Signed Certificates</span>
-          </div>
-          <span class="badge" id="index-count-badge">Showing 20 of 20</span>
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr auto;gap:12px;margin-bottom:14px;align-items:center;">
-          <input type="text" id="index-search" placeholder="Filter by domain, cert_id, vertical, exchange (e.g. mintegral.com), or SSP (e.g. pubmatic.com, applovin.com)..." />
-          <div class="pill-row" id="index-filter-pills">
-            <button class="filter-pill active" data-filter="all">All (20)</button>
-            <button class="filter-pill" data-filter="ads_hits">With /ads.txt Reference Lines (7)</button>
-            <button class="filter-pill" data-filter="health">Health (11)</button>
-            <button class="filter-pill" data-filter="finance">Finance (5)</button>
-            <button class="filter-pill" data-filter="ssp_hits">Upstream SSP Seats &gt; 0 (19)</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th class="sortable" data-sort="domain">Publisher Domain &#8597;</th>
-                <th class="sortable" data-sort="vertical">Vertical &#8597;</th>
-                <th>Verified Certificate ID</th>
-                <th class="sortable" data-sort="ads_total">/ads.txt Records &#8597;</th>
-                <th class="sortable" data-sort="ads_hits">Observed /ads.txt Reference Lines &#8597;</th>
-                <th class="sortable" data-sort="ssp_covered_seats">Upstream SSP sellers.json Reference-Entity Seats &#8597;</th>
-              </tr>
-            </thead>
-            <tbody id="index-table-body"></tbody>
-          </table>
-        </div>
-
-        <div style="margin-top:12px;font-size:12px;color:var(--text-muted);line-height:1.6;">
-          <strong>Methodology &amp; Scope Hygiene:</strong>
-          All 20 entries reflect passive HTTP 200 public observations captured on <code>2026-12-06 UTC</code> via read-only <code>/ads.txt</code> and public SSP
-          <code>/sellers.json</code> endpoints, attested by Ed25519 certificate IDs (<code>PART202_RADAR-*</code>). Social-profile-only link domains without active
-          <code>/ads.txt</code> files and non-programmatic HTTP 403/0-record telehealth domains are excluded from this index to prevent false-positive attribution.
-          Observed SSP <code>sellers.json</code> counts represent ecosystem-wide reference-entity entries inside the sampled upstream SSP registries referenced by each publisher's
-          <code>/ads.txt</code> (onward-transfer diligence scope) and do not prove data transmission to any specific seat.
-        </div>
-      </div>
-
-      <div class="cta-box">
-        <div>
-          <span class="badge badge-cyan" style="margin-bottom:8px;">GENERAL COUNSEL &amp; PRIVACY ENGINEERING</span>
-          <h2 style="margin:0 0 6px;font-size:19px;">Need Live 302 Cookie-Sync Forensics &amp; Privileged Kovel Remediation?</h2>
-          <p style="margin:0;color:var(--text-dim);font-size:13.8px;max-width:740px;">
-            <code>part202-audit-lite</code> inspects public <code>/ads.txt</code> &amp; <code>sellers.json</code> declarations.
-            Our <strong>Enterprise Privileged Kovel Full Edition</strong> adds live multi-hop <code>301/302/307</code> cookie-sync &amp; payload tracing,
-            Ed25519-signed 10-year <code>&sect;202.1101</code> chain-of-custody ledgers, lossless Server-Side GTM (<code>sGTM</code>) sanitizers,
-            and automated <code>&sect;202.1001</code> written vendor compliance affidavit packets under outside-counsel privilege.
-          </p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:220px;">
-          <a class="btn btn-primary" href="https://github.com/pjrpjr/part202-audit-lite/issues/new?title=Privileged+Kovel+Full+Edition+Scoping+Request&labels=kovel-enterprise-inquiry" target="_blank" rel="noopener noreferrer">
-            Request Privileged Kovel Briefing &rarr;
-          </a>
-          <a class="btn" href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">
-            Download CLI (part202-audit-lite)
-          </a>
-        </div>
-      </div>
-    </section>
-
     <footer class="footer">
       <div>
-        <strong>part202-audit-lite</strong> &middot; MIT Licensed &middot; Strictly factual, passive, read-only technical observation tool.
+        <strong>part202-audit-lite v0.2.0</strong> &middot; MIT Licensed &middot; Strictly factual, passive, read-only technical observation tool.
         Not legal advice; no legal conclusions asserted.
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
         <a href="https://github.com/pjrpjr/part202-audit-lite" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/pjrpjr/part202-audit-lite/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0 Release</a>
         <a href="https://github.com/pjrpjr/part202-audit-lite/blob/main/part202_audit.py" target="_blank" rel="noopener noreferrer">part202_audit.py Source</a>
-        <a href="https://github.com/pjrpjr/part202-audit-lite/issues" target="_blank" rel="noopener noreferrer">Kovel Enterprise Inquiry</a>
+        <a href="https://github.com/pjrpjr/part202-audit-lite/issues/new?template=kovel-privileged-briefing.yml" target="_blank" rel="noopener noreferrer">Kovel Enterprise Inquiry</a>
       </div>
     </footer>
   </main>
@@ -998,7 +1168,6 @@
       }
     ];
 
-    // Upstream SSP sellers.json directory with real observed ecosystem seat counts from verified 2026-12-06 snapshots
     const KNOWN_SSPS = {
       "applovin.com":     { url: "https://www.applovin.com/sellers.json", observed_seats: 8,  total_sellers: 6855, priority: 100 },
       "mintegral.com":    { url: "https://www.mintegral.com/sellers.json", observed_seats: 12, total_sellers: 2711, priority: 98 },
@@ -1050,32 +1219,22 @@
     }
 
     /* =========================================================================
-     * 2. Verified 2026 U.S. Publisher Observation Dataset (20 Real Certs)
-     *    Strictly extracted from verified Ed25519-signed PART202_RADAR certs.
+     * 2. Verified 2026 U.S. Top-100+ Publisher Observation Dataset (122 Active Certs)
+     *    Deterministically extracted from 173 offline-verified Ed25519 certs.
      * ========================================================================= */
 
-    const VERIFIED_PUBLISHERS = [
-      {domain:"cnn.com",vertical:"News",cert_id:"PART202_RADAR-696FF21FDB68",issued_at:"2026-12-06T12:16:48Z",ads_total:860,ads_direct:230,ads_reseller:630,exchanges:137,ads_hits:[{line:383,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10043",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:33,ssp_breakdown:[{ssp:"applovin.com",seats:8},{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4}]},
-      {domain:"medicinenet.com",vertical:"Health",cert_id:"PART202_RADAR-4D970666451C",issued_at:"2026-12-06T13:07:08Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"rxlist.com",vertical:"Health",cert_id:"PART202_RADAR-8022E977E03E",issued_at:"2026-12-06T12:22:55Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"webmd.com",vertical:"Health",cert_id:"PART202_RADAR-ADC9BB5DAB8B",issued_at:"2026-12-06T12:16:28Z",ads_total:623,ads_direct:134,ads_reseller:489,exchanges:139,ads_hits:[{line:289,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10026",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"drugs.com",vertical:"Health",cert_id:"PART202_RADAR-A5DC943803E4",issued_at:"2026-12-06T12:22:11Z",ads_total:480,ads_direct:135,ads_reseller:345,exchanges:107,ads_hits:[{line:237,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"healthline.com",vertical:"Health",cert_id:"PART202_RADAR-0764A2658CBA",issued_at:"2026-12-06T12:16:39Z",ads_total:372,ads_direct:99,ads_reseller:273,exchanges:84,ads_hits:[{line:265,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"medicalnewstoday.com",vertical:"Health",cert_id:"PART202_RADAR-1B958900C621",issued_at:"2026-12-06T13:06:57Z",ads_total:372,ads_direct:99,ads_reseller:273,exchanges:84,ads_hits:[{line:265,exchange:"mintegral.com",rel:"RESELLER",seat_id:"10003",entity:"Mintegral / Mobvista",jurisdiction:"CN"}],ssp_checked:5,ssp_covered_seats:27,ssp_breakdown:[{ssp:"mintegral.com",seats:12},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"everydayhealth.com",vertical:"Health",cert_id:"PART202_RADAR-1E89016DA13F",issued_at:"2026-12-06T12:22:03Z",ads_total:100,ads_direct:55,ads_reseller:45,exchanges:38,ads_hits:[],ssp_checked:5,ssp_covered_seats:38,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"indexexchange.com",seats:9},{ssp:"inmobi.com",seats:6},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"bankrate.com",vertical:"Finance",cert_id:"PART202_RADAR-62752D11EEB8",issued_at:"2026-12-06T12:22:19Z",ads_total:27,ads_direct:27,ads_reseller:0,exchanges:14,ads_hits:[],ssp_checked:5,ssp_covered_seats:30,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4}]},
-      {domain:"goodrx.com",vertical:"Health",cert_id:"PART202_RADAR-2AB09963F117",issued_at:"2026-12-06T12:16:30Z",ads_total:18,ads_direct:10,ads_reseller:8,exchanges:12,ads_hits:[],ssp_checked:5,ssp_covered_seats:25,ssp_breakdown:[{ssp:"pubmatic.com",seats:17},{ssp:"rubiconproject.com",seats:8}]},
-      {domain:"healthgrades.com",vertical:"Health",cert_id:"PART202_RADAR-55348EEC686F",issued_at:"2026-12-06T13:07:17Z",ads_total:5,ads_direct:4,ads_reseller:1,exchanges:5,ads_hits:[],ssp_checked:3,ssp_covered_seats:17,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"rubiconproject.com",seats:8}]},
-      {domain:"marketwatch.com",vertical:"Finance",cert_id:"PART202_RADAR-68F4EC10BE57",issued_at:"2026-12-06T13:07:26Z",ads_total:90,ads_direct:53,ads_reseller:37,exchanges:30,ads_hits:[],ssp_checked:5,ssp_covered_seats:16,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"criteo.com",seats:3}]},
-      {domain:"allrecipes.com",vertical:"Lifestyle",cert_id:"PART202_RADAR-E628CEAC8276",issued_at:"2026-12-06T12:16:56Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"health.com",vertical:"Health",cert_id:"PART202_RADAR-736936CC3A33",issued_at:"2026-12-06T12:23:09Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"investopedia.com",vertical:"Finance",cert_id:"PART202_RADAR-3C7CA98B1B7C",issued_at:"2026-12-06T12:23:08Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"verywellhealth.com",vertical:"Health",cert_id:"PART202_RADAR-9398FEF651E1",issued_at:"2026-12-06T12:25:15Z",ads_total:386,ads_direct:253,ads_reseller:133,exchanges:62,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"cnet.com",vertical:"Tech Media",cert_id:"PART202_RADAR-53584DEC5DBD",issued_at:"2026-12-06T12:23:27Z",ads_total:283,ads_direct:128,ads_reseller:155,exchanges:70,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"zdnet.com",vertical:"Tech Media",cert_id:"PART202_RADAR-34D6CC7E6A49",issued_at:"2026-12-06T12:23:37Z",ads_total:283,ads_direct:128,ads_reseller:155,exchanges:70,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"forbes.com",vertical:"Finance / News",cert_id:"PART202_RADAR-0F3B98A0647B",issued_at:"2026-12-06T12:16:51Z",ads_total:89,ads_direct:59,ads_reseller:30,exchanges:33,ads_hits:[],ssp_checked:5,ssp_covered_seats:15,ssp_breakdown:[{ssp:"indexexchange.com",seats:9},{ssp:"triplelift.com",seats:4},{ssp:"sharethrough.com",seats:2}]},
-      {domain:"nerdwallet.com",vertical:"Finance",cert_id:"PART202_RADAR-DF773A4B10A9",issued_at:"2026-12-06T12:23:15Z",ads_total:4,ads_direct:4,ads_reseller:0,exchanges:1,ads_hits:[],ssp_checked:1,ssp_covered_seats:0,ssp_breakdown:[]}
-    ];
+    const INDEX_META = {
+      total_scanned_domains: 173,
+      active_programmatic_count: 122,
+      excluded_non_programmatic_count: 51,
+      direct_lines: 1,
+      reseller_lines: 19,
+      total_hit_lines: 20,
+      shared_template_sites: 47
+    };
+
+    const VERIFIED_PUBLISHERS = [{"domain":"singlecare.com","parent":"RxSense / SingleCare","vertical":"Health","cert_id":"PART202_RADAR-C81C4F76E790","payload_sha256_prefix":"c81c4f76e79044bb","issued_at":"2026-12-06T14:20:55Z","ads_total":762,"ads_direct":119,"ads_reseller":643,"exchanges":142,"ads_hits":[{"line":224,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10043","entity":"Mintegral / Mobvista","jurisdiction":"CN"},{"line":444,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10026","entity":"Mintegral / Mobvista","jurisdiction":"CN"},{"line":605,"exchange":"yandex.com","rel":"DIRECT","seat_id":"a90af27cf576c45e86984e256f43ed23","entity":"Yandex / Yandex Metrica","jurisdiction":"RU"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"aol.com","parent":"Yahoo (Apollo)","vertical":"News & Publishing","cert_id":"PART202_RADAR-17CFAFB13209","payload_sha256_prefix":"17cfafb13209b075","issued_at":"2026-12-06T14:30:39Z","ads_total":1157,"ads_direct":407,"ads_reseller":750,"exchanges":143,"ads_hits":[{"line":1240,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10043","entity":"Mintegral / Mobvista","jurisdiction":"CN"},{"line":1364,"exchange":"bigo.sg","rel":"RESELLER","seat_id":"tf1ora1ldf","entity":"Bigo Ads / JOYY","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"cnn.com","parent":"Warner Bros. Discovery","vertical":"News & Publishing","cert_id":"PART202_RADAR-696FF21FDB68","payload_sha256_prefix":"696ff21fdb681398","issued_at":"2026-12-06T12:16:48Z","ads_total":860,"ads_direct":230,"ads_reseller":630,"exchanges":137,"ads_hits":[{"line":383,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10043","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"huffpost.com","parent":"BuzzFeed, Inc.","vertical":"News & Publishing","cert_id":"PART202_RADAR-9365E273D956","payload_sha256_prefix":"9365e273d95653b1","issued_at":"2026-12-06T14:31:59Z","ads_total":2513,"ads_direct":619,"ads_reseller":1894,"exchanges":238,"ads_hits":[{"line":948,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"16124","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"espn.com","parent":"The Walt Disney Company","vertical":"News & Publishing","cert_id":"PART202_RADAR-7277138268FD","payload_sha256_prefix":"7277138268fd37dc","issued_at":"2026-12-06T14:31:47Z","ads_total":828,"ads_direct":244,"ads_reseller":584,"exchanges":142,"ads_hits":[{"line":565,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"fortune.com","parent":"Fortune Media","vertical":"Finance","cert_id":"PART202_RADAR-6297F15BDB3E","payload_sha256_prefix":"6297f15bdb3e2815","issued_at":"2026-12-06T14:23:22Z","ads_total":753,"ads_direct":150,"ads_reseller":603,"exchanges":117,"ads_hits":[{"line":268,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10043","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"emedicinehealth.com","parent":"Internet Brands / WebMD (KKR)","vertical":"Health","cert_id":"PART202_RADAR-005EC8005DC4","payload_sha256_prefix":"005ec8005dc4cf44","issued_at":"2026-12-06T13:42:19Z","ads_total":623,"ads_direct":134,"ads_reseller":489,"exchanges":139,"ads_hits":[{"line":289,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10026","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"623-line shared template (4 sites) · L289 mintegral.com"},{"domain":"medicinenet.com","parent":"Internet Brands / WebMD (KKR)","vertical":"Health","cert_id":"PART202_RADAR-4D970666451C","payload_sha256_prefix":"4d970666451c2810","issued_at":"2026-12-06T13:07:08Z","ads_total":623,"ads_direct":134,"ads_reseller":489,"exchanges":139,"ads_hits":[{"line":289,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10026","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"623-line shared template (4 sites) · L289 mintegral.com"},{"domain":"rxlist.com","parent":"Internet Brands / WebMD (KKR)","vertical":"Health","cert_id":"PART202_RADAR-8022E977E03E","payload_sha256_prefix":"8022e977e03e402d","issued_at":"2026-12-06T12:22:55Z","ads_total":623,"ads_direct":134,"ads_reseller":489,"exchanges":139,"ads_hits":[{"line":289,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10026","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"623-line shared template (4 sites) · L289 mintegral.com"},{"domain":"webmd.com","parent":"Internet Brands / WebMD (KKR)","vertical":"Health","cert_id":"PART202_RADAR-ADC9BB5DAB8B","payload_sha256_prefix":"adc9bb5dab8be489","issued_at":"2026-12-06T12:16:28Z","ads_total":623,"ads_direct":134,"ads_reseller":489,"exchanges":139,"ads_hits":[{"line":289,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10026","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"623-line shared template (4 sites) · L289 mintegral.com"},{"domain":"drugs.com","parent":"Drugsite Trust","vertical":"Health","cert_id":"PART202_RADAR-A5DC943803E4","payload_sha256_prefix":"a5dc943803e4d340","issued_at":"2026-12-06T12:22:11Z","ads_total":480,"ads_direct":135,"ads_reseller":345,"exchanges":107,"ads_hits":[{"line":237,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"greatist.com","parent":"Red Ventures / RVO Health","vertical":"Health","cert_id":"PART202_RADAR-220FED74B094","payload_sha256_prefix":"220fed74b0942a47","issued_at":"2026-12-06T13:42:18Z","ads_total":372,"ads_direct":99,"ads_reseller":273,"exchanges":84,"ads_hits":[{"line":265,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"372-line shared template (4 sites) · L265 mintegral.com"},{"domain":"healthline.com","parent":"Red Ventures / RVO Health","vertical":"Health","cert_id":"PART202_RADAR-0764A2658CBA","payload_sha256_prefix":"0764a2658cba0e3f","issued_at":"2026-12-06T12:16:39Z","ads_total":372,"ads_direct":99,"ads_reseller":273,"exchanges":84,"ads_hits":[{"line":265,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"372-line shared template (4 sites) · L265 mintegral.com"},{"domain":"medicalnewstoday.com","parent":"Red Ventures / RVO Health","vertical":"Health","cert_id":"PART202_RADAR-1B958900C621","payload_sha256_prefix":"1b958900c6215f23","issued_at":"2026-12-06T13:06:57Z","ads_total":372,"ads_direct":99,"ads_reseller":273,"exchanges":84,"ads_hits":[{"line":265,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"372-line shared template (4 sites) · L265 mintegral.com"},{"domain":"psychcentral.com","parent":"Red Ventures / RVO Health","vertical":"Health","cert_id":"PART202_RADAR-C0163A38B96E","payload_sha256_prefix":"c0163a38b96ef649","issued_at":"2026-12-06T13:42:18Z","ads_total":372,"ads_direct":99,"ads_reseller":273,"exchanges":84,"ads_hits":[{"line":265,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10003","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"372-line shared template (4 sites) · L265 mintegral.com"},{"domain":"barchart.com","parent":"Barchart","vertical":"Finance","cert_id":"PART202_RADAR-7A0E06342E45","payload_sha256_prefix":"7a0e06342e45dae8","issued_at":"2026-12-06T14:30:26Z","ads_total":262,"ads_direct":40,"ads_reseller":222,"exchanges":79,"ads_hits":[{"line":70,"exchange":"mintegral.com","rel":"RESELLER","seat_id":"10043","entity":"Mintegral / Mobvista","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":27,"ssp_breakdown":[{"ssp":"mintegral.com","seats":12},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"patient.info","parent":"Navigate Health","vertical":"Health","cert_id":"PART202_RADAR-3FA2E66C4A50","payload_sha256_prefix":"3fa2e66c4a506587","issued_at":"2026-12-06T14:20:47Z","ads_total":524,"ads_direct":114,"ads_reseller":410,"exchanges":147,"ads_hits":[{"line":274,"exchange":"bigo.sg","rel":"RESELLER","seat_id":"tef1q2vbni","entity":"Bigo Ads / JOYY","jurisdiction":"CN"}],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"bloomberg.com","parent":"Bloomberg L.P.","vertical":"Finance","cert_id":"PART202_RADAR-04BD45021F87","payload_sha256_prefix":"04bd45021f87580d","issued_at":"2026-12-06T14:23:13Z","ads_total":122,"ads_direct":52,"ads_reseller":70,"exchanges":45,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":40,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"everydayhealth.com","parent":"Ziff Davis","vertical":"Health","cert_id":"PART202_RADAR-1E89016DA13F","payload_sha256_prefix":"1e89016da13f07c3","issued_at":"2026-12-06T12:22:03Z","ads_total":100,"ads_direct":55,"ads_reseller":45,"exchanges":38,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"inmobi.com","seats":6},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"mansionglobal.com","parent":"News Corp / Dow Jones","vertical":"Real Estate","cert_id":"PART202_RADAR-DC7E0D89EA28","payload_sha256_prefix":"dc7e0d89ea28f99a","issued_at":"2026-12-06T14:35:28Z","ads_total":47,"ads_direct":40,"ads_reseller":7,"exchanges":17,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"nytimes.com","parent":"The New York Times Company","vertical":"News & Publishing","cert_id":"PART202_RADAR-A6713BF292D0","payload_sha256_prefix":"a6713bf292d037c6","issued_at":"2026-12-06T14:35:36Z","ads_total":32,"ads_direct":32,"ads_reseller":0,"exchanges":15,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"accuweather.com","parent":"AccuWeather","vertical":"News & Publishing","cert_id":"PART202_RADAR-31CDCD480908","payload_sha256_prefix":"31cdcd4809085606","issued_at":"2026-12-06T14:31:45Z","ads_total":25,"ads_direct":21,"ads_reseller":4,"exchanges":13,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"zillow.com","parent":"Zillow Group","vertical":"Real Estate","cert_id":"PART202_RADAR-742086B79B0E","payload_sha256_prefix":"742086b79b0e8134","issued_at":"2026-12-06T14:23:39Z","ads_total":15,"ads_direct":15,"ads_reseller":0,"exchanges":8,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"trulia.com","parent":"Zillow Group","vertical":"Real Estate","cert_id":"PART202_RADAR-4A675009D3DA","payload_sha256_prefix":"4a675009d3da5e78","issued_at":"2026-12-06T14:24:25Z","ads_total":12,"ads_direct":12,"ads_reseller":0,"exchanges":7,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":38,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"barrons.com","parent":"News Corp / Dow Jones","vertical":"Finance","cert_id":"PART202_RADAR-A7EED08873EA","payload_sha256_prefix":"a7eed08873ea9af2","issued_at":"2026-12-06T14:22:41Z","ads_total":72,"ads_direct":52,"ads_reseller":20,"exchanges":24,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":""},{"domain":"newyorker.com","parent":"Condé Nast (Advance Publications)","vertical":"News & Publishing","cert_id":"PART202_RADAR-AEADA8CB61B2","payload_sha256_prefix":"aeada8cb61b28477","issued_at":"2026-12-06T14:32:09Z","ads_total":51,"ads_direct":48,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"51-line shared template (2 sites)"},{"domain":"vogue.com","parent":"Condé Nast (Advance Publications)","vertical":"Lifestyle","cert_id":"PART202_RADAR-79DADD745204","payload_sha256_prefix":"79dadd745204bed7","issued_at":"2026-12-06T14:32:00Z","ads_total":51,"ads_direct":48,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"51-line shared template (2 sites)"},{"domain":"arstechnica.com","parent":"Condé Nast (Advance Publications)","vertical":"Tech Media","cert_id":"PART202_RADAR-9C6AA92C3B2F","payload_sha256_prefix":"9c6aa92c3b2fcb20","issued_at":"2026-12-06T14:32:10Z","ads_total":49,"ads_direct":46,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"49-line shared template (5 sites)"},{"domain":"gq.com","parent":"Condé Nast (Advance Publications)","vertical":"Lifestyle","cert_id":"PART202_RADAR-123E5AF39BDC","payload_sha256_prefix":"123e5af39bdc1e3d","issued_at":"2026-12-06T14:32:18Z","ads_total":49,"ads_direct":46,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"49-line shared template (5 sites)"},{"domain":"self.com","parent":"Condé Nast (Advance Publications)","vertical":"Health","cert_id":"PART202_RADAR-657D06E800CD","payload_sha256_prefix":"657d06e800cdc501","issued_at":"2026-12-06T14:22:13Z","ads_total":49,"ads_direct":46,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"49-line shared template (5 sites)"},{"domain":"vanityfair.com","parent":"Condé Nast (Advance Publications)","vertical":"News & Publishing","cert_id":"PART202_RADAR-919863BE5805","payload_sha256_prefix":"919863be5805f920","issued_at":"2026-12-06T14:32:03Z","ads_total":49,"ads_direct":46,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"49-line shared template (5 sites)"},{"domain":"wired.com","parent":"Condé Nast (Advance Publications)","vertical":"Tech Media","cert_id":"PART202_RADAR-28719477CE88","payload_sha256_prefix":"28719477ce88ac40","issued_at":"2026-12-06T14:25:59Z","ads_total":49,"ads_direct":46,"ads_reseller":3,"exchanges":23,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":"49-line shared template (5 sites)"},{"domain":"realtor.com","parent":"News Corp / Dow Jones","vertical":"Real Estate","cert_id":"PART202_RADAR-57F6E590E755","payload_sha256_prefix":"57f6e590e7553f72","issued_at":"2026-12-06T14:24:34Z","ads_total":34,"ads_direct":34,"ads_reseller":0,"exchanges":18,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":33,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":""},{"domain":"clevelandclinic.org","parent":"Cleveland Clinic Foundation","vertical":"Health","cert_id":"PART202_RADAR-D58AFD97E2ED","payload_sha256_prefix":"d58afd97e2ed8038","issued_at":"2026-12-06T14:20:37Z","ads_total":30,"ads_direct":29,"ads_reseller":1,"exchanges":18,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":30,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"creditcards.com","parent":"Red Ventures / RVO Health","vertical":"Finance","cert_id":"PART202_RADAR-69CE8B1CD402","payload_sha256_prefix":"69ce8b1cd4025d50","issued_at":"2026-12-06T14:23:22Z","ads_total":28,"ads_direct":28,"ads_reseller":0,"exchanges":14,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":30,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"bankrate.com","parent":"Red Ventures / RVO Health","vertical":"Finance","cert_id":"PART202_RADAR-62752D11EEB8","payload_sha256_prefix":"62752d11eeb83c6b","issued_at":"2026-12-06T12:22:19Z","ads_total":27,"ads_direct":27,"ads_reseller":0,"exchanges":14,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":30,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"goodrx.com","parent":"GoodRx Holdings","vertical":"Health","cert_id":"PART202_RADAR-2AB09963F117","payload_sha256_prefix":"2ab09963f1176c47","issued_at":"2026-12-06T12:16:30Z","ads_total":18,"ads_direct":10,"ads_reseller":8,"exchanges":12,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":25,"ssp_breakdown":[{"ssp":"pubmatic.com","seats":17},{"ssp":"rubiconproject.com","seats":8}],"template_group":""},{"domain":"cbssports.com","parent":"Paramount Global","vertical":"News & Publishing","cert_id":"PART202_RADAR-430BAECC0B31","payload_sha256_prefix":"430baecc0b318f1c","issued_at":"2026-12-06T14:31:49Z","ads_total":679,"ads_direct":302,"ads_reseller":377,"exchanges":111,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":23,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"cnbc.com","parent":"NBCUniversal (Comcast)","vertical":"Finance","cert_id":"PART202_RADAR-8E6F1AFB4F23","payload_sha256_prefix":"8e6f1afb4f2333d0","issued_at":"2026-12-06T14:22:41Z","ads_total":203,"ads_direct":128,"ads_reseller":75,"exchanges":57,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":23,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"nbcnews.com","parent":"NBCUniversal (Comcast)","vertical":"News & Publishing","cert_id":"PART202_RADAR-61FB1AB5A768","payload_sha256_prefix":"61fb1ab5a768f39d","issued_at":"2026-12-06T14:25:48Z","ads_total":194,"ads_direct":115,"ads_reseller":79,"exchanges":55,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":23,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"foxnews.com","parent":"Fox Corporation","vertical":"News & Publishing","cert_id":"PART202_RADAR-18DF5FF6C37D","payload_sha256_prefix":"18df5ff6c37dabd1","issued_at":"2026-12-06T14:35:44Z","ads_total":183,"ads_direct":86,"ads_reseller":97,"exchanges":47,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":23,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"foxbusiness.com","parent":"Fox Corporation","vertical":"Finance","cert_id":"PART202_RADAR-C4076B66E47C","payload_sha256_prefix":"c4076b66e47c3b3e","issued_at":"2026-12-06T14:30:30Z","ads_total":178,"ads_direct":86,"ads_reseller":92,"exchanges":45,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":23,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"applovin.com","seats":8},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"businessinsider.com","parent":"Axel Springer","vertical":"Finance","cert_id":"PART202_RADAR-64231245382E","payload_sha256_prefix":"64231245382e87bf","issued_at":"2026-12-06T14:22:51Z","ads_total":112,"ads_direct":42,"ads_reseller":70,"exchanges":37,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":21,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"inmobi.com","seats":6},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"wsj.com","parent":"News Corp / Dow Jones","vertical":"Finance","cert_id":"PART202_RADAR-64425E1CC641","payload_sha256_prefix":"64425e1cc641ac83","issued_at":"2026-12-06T14:22:44Z","ads_total":91,"ads_direct":54,"ads_reseller":37,"exchanges":31,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":18,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"healthgrades.com","parent":"Red Ventures / RVO Health","vertical":"Health","cert_id":"PART202_RADAR-55348EEC686F","payload_sha256_prefix":"55348eec686f470a","issued_at":"2026-12-06T13:07:17Z","ads_total":5,"ads_direct":4,"ads_reseller":1,"exchanges":5,"ads_hits":[],"ssp_checked":3,"ssp_covered_seats":17,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"rubiconproject.com","seats":8}],"template_group":""},{"domain":"marketwatch.com","parent":"News Corp / Dow Jones","vertical":"Finance","cert_id":"PART202_RADAR-68F4EC10BE57","payload_sha256_prefix":"68f4ec10be57835c","issued_at":"2026-12-06T13:07:26Z","ads_total":90,"ads_direct":53,"ads_reseller":37,"exchanges":30,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":16,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"criteo.com","seats":3}],"template_group":""},{"domain":"buzzfeed.com","parent":"BuzzFeed, Inc.","vertical":"Lifestyle","cert_id":"PART202_RADAR-06E112D5C8A4","payload_sha256_prefix":"06e112d5c8a419b1","issued_at":"2026-12-06T14:31:58Z","ads_total":774,"ads_direct":199,"ads_reseller":575,"exchanges":133,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"yahoo.com","parent":"Yahoo (Apollo)","vertical":"Finance","cert_id":"PART202_RADAR-8F66BBBF3757","payload_sha256_prefix":"8f66bbbf375773fd","issued_at":"2026-12-06T14:23:06Z","ads_total":723,"ads_direct":307,"ads_reseller":416,"exchanges":101,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"msn.com","parent":"Microsoft","vertical":"News & Publishing","cert_id":"PART202_RADAR-DBD7208A582D","payload_sha256_prefix":"dbd7208a582dc19e","issued_at":"2026-12-06T14:22:53Z","ads_total":710,"ads_direct":201,"ads_reseller":509,"exchanges":119,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"benzinga.com","parent":"Benzinga","vertical":"Finance","cert_id":"PART202_RADAR-0A308846BB1A","payload_sha256_prefix":"0a308846bb1aaa0c","issued_at":"2026-12-06T14:22:21Z","ads_total":704,"ads_direct":220,"ads_reseller":484,"exchanges":125,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"mensjournal.com","parent":"The Arena Group (Paradium.AI)","vertical":"Health","cert_id":"PART202_RADAR-8A7647C507A4","payload_sha256_prefix":"8a7647c507a41854","issued_at":"2026-12-06T14:29:53Z","ads_total":456,"ads_direct":128,"ads_reseller":328,"exchanges":91,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"rollingstone.com","parent":"Penske Media (PMC)","vertical":"News & Publishing","cert_id":"PART202_RADAR-2888AB66F4AB","payload_sha256_prefix":"2888ab66f4ab1abd","issued_at":"2026-12-06T14:32:37Z","ads_total":404,"ads_direct":103,"ads_reseller":301,"exchanges":100,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"allrecipes.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-E628CEAC8276","payload_sha256_prefix":"e628ceac827630fe","issued_at":"2026-12-06T12:16:56Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"bhg.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-199B7DD9CE82","payload_sha256_prefix":"199b7dd9ce82ee00","issued_at":"2026-12-06T14:30:06Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"eatingwell.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-7867BD7AF8CF","payload_sha256_prefix":"7867bd7af8cf7ca5","issued_at":"2026-12-06T14:19:59Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"foodandwine.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-78C8A511667B","payload_sha256_prefix":"78c8a511667b46ca","issued_at":"2026-12-06T14:30:08Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"health.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-736936CC3A33","payload_sha256_prefix":"736936cc3a339db7","issued_at":"2026-12-06T12:23:09Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"investopedia.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Finance","cert_id":"PART202_RADAR-3C7CA98B1B7C","payload_sha256_prefix":"3c7ca98b1b7c7d7e","issued_at":"2026-12-06T12:23:08Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"marthastewart.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-69D47242A365","payload_sha256_prefix":"69d47242a36587ea","issued_at":"2026-12-06T14:30:16Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"parents.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-3062844B0981","payload_sha256_prefix":"3062844b09819d6c","issued_at":"2026-12-06T14:22:12Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"people.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"News & Publishing","cert_id":"PART202_RADAR-068B9662B774","payload_sha256_prefix":"068b9662b774b9fb","issued_at":"2026-12-06T14:25:16Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"realsimple.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-B9DD1B1A5857","payload_sha256_prefix":"b9dd1b1a585706c7","issued_at":"2026-12-06T14:30:00Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"shape.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-2956A4117866","payload_sha256_prefix":"2956a4117866a28e","issued_at":"2026-12-06T14:19:59Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"southernliving.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-1A662052A096","payload_sha256_prefix":"1a662052a0961af2","issued_at":"2026-12-06T14:30:13Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"thebalancemoney.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Finance","cert_id":"PART202_RADAR-7FE8C225B3EE","payload_sha256_prefix":"7fe8c225b3eedf36","issued_at":"2026-12-06T14:23:05Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"thespruce.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Lifestyle","cert_id":"PART202_RADAR-4C39850040E5","payload_sha256_prefix":"4c39850040e59090","issued_at":"2026-12-06T14:30:13Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"verywellfit.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-BE28057983A7","payload_sha256_prefix":"be28057983a7255c","issued_at":"2026-12-06T13:42:28Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"verywellhealth.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-9398FEF651E1","payload_sha256_prefix":"9398fef651e18c6e","issued_at":"2026-12-06T12:25:15Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"verywellmind.com","parent":"Dotdash Meredith / People Inc. (IAC)","vertical":"Health","cert_id":"PART202_RADAR-75F1AD458B92","payload_sha256_prefix":"75f1ad458b923306","issued_at":"2026-12-06T13:42:25Z","ads_total":386,"ads_direct":253,"ads_reseller":133,"exchanges":62,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"386-line shared template (17 sites)"},{"domain":"apnews.com","parent":"Associated Press","vertical":"News & Publishing","cert_id":"PART202_RADAR-1314B3F80F01","payload_sha256_prefix":"1314b3f80f018cda","issued_at":"2026-12-06T14:35:39Z","ads_total":367,"ads_direct":92,"ads_reseller":275,"exchanges":73,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"usnews.com","parent":"U.S. News & World Report","vertical":"News & Publishing","cert_id":"PART202_RADAR-4AD211D5514D","payload_sha256_prefix":"4ad211d5514da697","issued_at":"2026-12-06T14:22:54Z","ads_total":358,"ads_direct":130,"ads_reseller":228,"exchanges":91,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"techcrunch.com","parent":"Regent","vertical":"Tech Media","cert_id":"PART202_RADAR-272D2FEA2B2A","payload_sha256_prefix":"272d2fea2b2a231c","issued_at":"2026-12-06T14:35:26Z","ads_total":353,"ads_direct":70,"ads_reseller":283,"exchanges":80,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"hollywoodreporter.com","parent":"Penske Media (PMC)","vertical":"News & Publishing","cert_id":"PART202_RADAR-2045C1B21795","payload_sha256_prefix":"2045c1b2179594a2","issued_at":"2026-12-06T14:32:41Z","ads_total":350,"ads_direct":73,"ads_reseller":277,"exchanges":89,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"variety.com","parent":"Penske Media (PMC)","vertical":"News & Publishing","cert_id":"PART202_RADAR-223D31F2304F","payload_sha256_prefix":"223d31f2304fb9a6","issued_at":"2026-12-06T14:32:38Z","ads_total":327,"ads_direct":73,"ads_reseller":254,"exchanges":82,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"thestreet.com","parent":"The Arena Group (Paradium.AI)","vertical":"Finance","cert_id":"PART202_RADAR-77414B171FC5","payload_sha256_prefix":"77414b171fc5474b","issued_at":"2026-12-06T14:21:16Z","ads_total":318,"ads_direct":99,"ads_reseller":219,"exchanges":77,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"parade.com","parent":"The Arena Group (Paradium.AI)","vertical":"Lifestyle","cert_id":"PART202_RADAR-6A67C9504C87","payload_sha256_prefix":"6a67c9504c876f6c","issued_at":"2026-12-06T14:32:35Z","ads_total":317,"ads_direct":99,"ads_reseller":218,"exchanges":77,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"pcmag.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-EA0B44B7EDC0","payload_sha256_prefix":"ea0b44b7edc0cb01","issued_at":"2026-12-06T14:25:59Z","ads_total":302,"ads_direct":133,"ads_reseller":169,"exchanges":67,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"investing.com","parent":"Investing.com","vertical":"Finance","cert_id":"PART202_RADAR-514719E49193","payload_sha256_prefix":"514719e491939657","issued_at":"2026-12-06T14:30:23Z","ads_total":298,"ads_direct":73,"ads_reseller":225,"exchanges":63,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"thehill.com","parent":"Nexstar Media Group","vertical":"News & Publishing","cert_id":"PART202_RADAR-4BF6E6426C2D","payload_sha256_prefix":"4bf6e6426c2d86cd","issued_at":"2026-12-06T14:25:44Z","ads_total":287,"ads_direct":128,"ads_reseller":159,"exchanges":80,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"mashable.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-6B4884FB0741","payload_sha256_prefix":"6b4884fb0741c7c4","issued_at":"2026-12-06T14:26:06Z","ads_total":286,"ads_direct":136,"ads_reseller":150,"exchanges":57,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"cnet.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-53584DEC5DBD","payload_sha256_prefix":"53584dec5dbd2e22","issued_at":"2026-12-06T12:23:27Z","ads_total":283,"ads_direct":128,"ads_reseller":155,"exchanges":70,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"283-line shared template (2 sites)"},{"domain":"lifehacker.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-5BF45C2B14BC","payload_sha256_prefix":"5bf45c2b14bcba03","issued_at":"2026-12-06T14:32:51Z","ads_total":283,"ads_direct":134,"ads_reseller":149,"exchanges":56,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"zdnet.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-34D6CC7E6A49","payload_sha256_prefix":"34d6cc7e6a499be0","issued_at":"2026-12-06T12:23:37Z","ads_total":283,"ads_direct":128,"ads_reseller":155,"exchanges":70,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"283-line shared template (2 sites)"},{"domain":"bleacherreport.com","parent":"Warner Bros. Discovery","vertical":"News & Publishing","cert_id":"PART202_RADAR-4A67A477DF76","payload_sha256_prefix":"4a67a477df761726","issued_at":"2026-12-06T14:31:52Z","ads_total":248,"ads_direct":125,"ads_reseller":123,"exchanges":59,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"fool.com","parent":"The Motley Fool","vertical":"Finance","cert_id":"PART202_RADAR-06ED92C0A5DB","payload_sha256_prefix":"06ed92c0a5db738d","issued_at":"2026-12-06T14:21:21Z","ads_total":230,"ads_direct":76,"ads_reseller":154,"exchanges":50,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"chron.com","parent":"Hearst Communications","vertical":"News & Publishing","cert_id":"PART202_RADAR-E1CBDE16E27E","payload_sha256_prefix":"e1cbde16e27e99cd","issued_at":"2026-12-06T14:32:26Z","ads_total":223,"ads_direct":126,"ads_reseller":97,"exchanges":49,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"223-line shared template (2 sites)"},{"domain":"sfgate.com","parent":"Hearst Communications","vertical":"News & Publishing","cert_id":"PART202_RADAR-6DBE28034E21","payload_sha256_prefix":"6dbe28034e214042","issued_at":"2026-12-06T14:32:25Z","ads_total":223,"ads_direct":126,"ads_reseller":97,"exchanges":49,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"223-line shared template (2 sites)"},{"domain":"washingtonpost.com","parent":"Nash Holdings","vertical":"News & Publishing","cert_id":"PART202_RADAR-9B2AF9BB50F7","payload_sha256_prefix":"9b2af9bb50f793ae","issued_at":"2026-12-06T14:28:23Z","ads_total":209,"ads_direct":69,"ads_reseller":140,"exchanges":66,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"theverge.com","parent":"Vox Media","vertical":"Tech Media","cert_id":"PART202_RADAR-B05AAC268C26","payload_sha256_prefix":"b05aac268c269da6","issued_at":"2026-12-06T14:26:04Z","ads_total":206,"ads_direct":75,"ads_reseller":131,"exchanges":61,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"ign.com","parent":"Ziff Davis","vertical":"Tech Media","cert_id":"PART202_RADAR-457DAD3D2F69","payload_sha256_prefix":"457dad3d2f6911bb","issued_at":"2026-12-06T14:32:48Z","ads_total":203,"ads_direct":118,"ads_reseller":85,"exchanges":60,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"weather.com","parent":"Francisco Partners","vertical":"News & Publishing","cert_id":"PART202_RADAR-F4682BE4E199","payload_sha256_prefix":"f4682be4e199046a","issued_at":"2026-12-06T14:31:51Z","ads_total":191,"ads_direct":110,"ads_reseller":81,"exchanges":51,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"mindbodygreen.com","parent":"MindBodyGreen","vertical":"Health","cert_id":"PART202_RADAR-971451DEB8B3","payload_sha256_prefix":"971451deb8b3892a","issued_at":"2026-12-06T14:22:31Z","ads_total":184,"ads_direct":34,"ads_reseller":150,"exchanges":63,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"vox.com","parent":"Vox Media","vertical":"News & Publishing","cert_id":"PART202_RADAR-00B84E499794","payload_sha256_prefix":"00b84e499794210b","issued_at":"2026-12-06T14:25:47Z","ads_total":183,"ads_direct":68,"ads_reseller":115,"exchanges":56,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"newsweek.com","parent":"Newsweek","vertical":"News & Publishing","cert_id":"PART202_RADAR-A723ED574467","payload_sha256_prefix":"a723ed5744673239","issued_at":"2026-12-06T14:25:25Z","ads_total":177,"ads_direct":63,"ads_reseller":114,"exchanges":53,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"sleepfoundation.org","parent":"Sleep Doctor","vertical":"Health","cert_id":"PART202_RADAR-F11D0D0D81B7","payload_sha256_prefix":"f11d0d0d81b776a1","issued_at":"2026-12-06T14:29:53Z","ads_total":164,"ads_direct":59,"ads_reseller":105,"exchanges":39,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"nypost.com","parent":"News Corp / Dow Jones","vertical":"News & Publishing","cert_id":"PART202_RADAR-351899836511","payload_sha256_prefix":"3518998365117eed","issued_at":"2026-12-06T14:25:30Z","ads_total":148,"ads_direct":56,"ads_reseller":92,"exchanges":44,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"usatoday.com","parent":"Gannett","vertical":"News & Publishing","cert_id":"PART202_RADAR-8566E5085C1B","payload_sha256_prefix":"8566e5085c1baea4","issued_at":"2026-12-06T14:25:22Z","ads_total":148,"ads_direct":67,"ads_reseller":81,"exchanges":46,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"latimes.com","parent":"Nant Capital","vertical":"News & Publishing","cert_id":"PART202_RADAR-DE18D2EEB263","payload_sha256_prefix":"de18d2eeb263c94c","issued_at":"2026-12-06T14:25:33Z","ads_total":138,"ads_direct":36,"ads_reseller":102,"exchanges":65,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"babycenter.com","parent":"Ziff Davis","vertical":"Health","cert_id":"PART202_RADAR-795C3C54FD23","payload_sha256_prefix":"795c3c54fd239dcf","issued_at":"2026-12-06T14:20:49Z","ads_total":132,"ads_direct":59,"ads_reseller":73,"exchanges":42,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"whattoexpect.com","parent":"Ziff Davis","vertical":"Health","cert_id":"PART202_RADAR-4A4A0CB7F9C5","payload_sha256_prefix":"4a4a0cb7f9c56cd2","issued_at":"2026-12-06T14:20:48Z","ads_total":123,"ads_direct":50,"ads_reseller":73,"exchanges":42,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"politico.com","parent":"Axel Springer","vertical":"News & Publishing","cert_id":"PART202_RADAR-A313229EDBC1","payload_sha256_prefix":"a313229edbc120ca","issued_at":"2026-12-06T14:30:31Z","ads_total":122,"ads_direct":36,"ads_reseller":86,"exchanges":52,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"pagesix.com","parent":"News Corp / Dow Jones","vertical":"News & Publishing","cert_id":"PART202_RADAR-705E132356B5","payload_sha256_prefix":"705e132356b53124","issued_at":"2026-12-06T14:32:37Z","ads_total":108,"ads_direct":53,"ads_reseller":55,"exchanges":37,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"forbes.com","parent":"Forbes Media","vertical":"Finance","cert_id":"PART202_RADAR-0F3B98A0647B","payload_sha256_prefix":"0f3b98a0647bd252","issued_at":"2026-12-06T12:16:51Z","ads_total":89,"ads_direct":59,"ads_reseller":30,"exchanges":33,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"engadget.com","parent":"Yahoo (Apollo)","vertical":"Tech Media","cert_id":"PART202_RADAR-7B802A7088F8","payload_sha256_prefix":"7b802a7088f8a581","issued_at":"2026-12-06T14:35:28Z","ads_total":73,"ads_direct":61,"ads_reseller":12,"exchanges":35,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"moneywise.com","parent":"Wise Publishing","vertical":"Finance","cert_id":"PART202_RADAR-3D873972A437","payload_sha256_prefix":"3d873972a43733ef","issued_at":"2026-12-06T14:23:03Z","ads_total":73,"ads_direct":61,"ads_reseller":12,"exchanges":35,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"bicycling.com","parent":"Hearst Communications","vertical":"Health","cert_id":"PART202_RADAR-74AF1D301EE4","payload_sha256_prefix":"74af1d301ee46222","issued_at":"2026-12-06T14:30:01Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"cosmopolitan.com","parent":"Hearst Communications","vertical":"Lifestyle","cert_id":"PART202_RADAR-D76E731440DC","payload_sha256_prefix":"d76e731440dc0adb","issued_at":"2026-12-06T14:32:16Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"delish.com","parent":"Hearst Communications","vertical":"Lifestyle","cert_id":"PART202_RADAR-B194429294A0","payload_sha256_prefix":"b194429294a04322","issued_at":"2026-12-06T14:30:31Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"elle.com","parent":"Hearst Communications","vertical":"Lifestyle","cert_id":"PART202_RADAR-825508871EEA","payload_sha256_prefix":"825508871eeac92e","issued_at":"2026-12-06T14:32:26Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"esquire.com","parent":"Hearst Communications","vertical":"Lifestyle","cert_id":"PART202_RADAR-68460EA81406","payload_sha256_prefix":"68460ea814067d27","issued_at":"2026-12-06T14:32:27Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"goodhousekeeping.com","parent":"Hearst Communications","vertical":"Lifestyle","cert_id":"PART202_RADAR-F82C4CBDFD87","payload_sha256_prefix":"f82c4cbdfd87a13b","issued_at":"2026-12-06T14:20:30Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"menshealth.com","parent":"Hearst Communications","vertical":"Health","cert_id":"PART202_RADAR-E12906FA70CF","payload_sha256_prefix":"e12906fa70cfe071","issued_at":"2026-12-06T14:22:28Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"popularmechanics.com","parent":"Hearst Communications","vertical":"Tech Media","cert_id":"PART202_RADAR-D7DB5F254CEC","payload_sha256_prefix":"d7db5f254cecd1e5","issued_at":"2026-12-06T14:32:29Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"prevention.com","parent":"Hearst Communications","vertical":"Health","cert_id":"PART202_RADAR-F65A26513465","payload_sha256_prefix":"f65a265134655cc0","issued_at":"2026-12-06T13:42:39Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"runnersworld.com","parent":"Hearst Communications","vertical":"Health","cert_id":"PART202_RADAR-6BE9DD63C531","payload_sha256_prefix":"6be9dd63c5316912","issued_at":"2026-12-06T14:30:02Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"womenshealthmag.com","parent":"Hearst Communications","vertical":"Health","cert_id":"PART202_RADAR-900C55619031","payload_sha256_prefix":"900c55619031053a","issued_at":"2026-12-06T14:20:08Z","ads_total":70,"ads_direct":69,"ads_reseller":1,"exchanges":26,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":15,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4},{"ssp":"sharethrough.com","seats":2}],"template_group":"70-line shared template (11 sites)"},{"domain":"nasdaq.com","parent":"Nasdaq, Inc.","vertical":"Finance","cert_id":"PART202_RADAR-AD8B996CC459","payload_sha256_prefix":"ad8b996cc459fd33","issued_at":"2026-12-06T14:22:37Z","ads_total":138,"ads_direct":41,"ads_reseller":97,"exchanges":38,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":13,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"triplelift.com","seats":4}],"template_group":""},{"domain":"myfitnesspal.com","parent":"Francisco Partners","vertical":"Health","cert_id":"PART202_RADAR-6FDB5115361B","payload_sha256_prefix":"6fdb5115361b08e6","issued_at":"2026-12-06T14:21:12Z","ads_total":70,"ads_direct":24,"ads_reseller":46,"exchanges":28,"ads_hits":[],"ssp_checked":5,"ssp_covered_seats":11,"ssp_breakdown":[{"ssp":"indexexchange.com","seats":9},{"ssp":"sharethrough.com","seats":2}],"template_group":""},{"domain":"nerdwallet.com","parent":"NerdWallet, Inc.","vertical":"Finance","cert_id":"PART202_RADAR-DF773A4B10A9","payload_sha256_prefix":"df773a4b10a971a8","issued_at":"2026-12-06T12:23:15Z","ads_total":4,"ads_direct":4,"ads_reseller":0,"exchanges":1,"ads_hits":[],"ssp_checked":1,"ssp_covered_seats":0,"ssp_breakdown":[],"template_group":""},{"domain":"experian.com","parent":"Experian plc","vertical":"Finance","cert_id":"PART202_RADAR-6F1FB7089F27","payload_sha256_prefix":"6f1fb7089f271863","issued_at":"2026-12-06T14:23:20Z","ads_total":1,"ads_direct":1,"ads_reseller":0,"exchanges":1,"ads_hits":[],"ssp_checked":0,"ssp_covered_seats":0,"ssp_breakdown":[],"template_group":""},{"domain":"money.com","parent":"Ad Practitioners","vertical":"Finance","cert_id":"PART202_RADAR-BF61FB9DCC57","payload_sha256_prefix":"bf61fb9dcc5781c6","issued_at":"2026-12-06T14:22:22Z","ads_total":1,"ads_direct":1,"ads_reseller":0,"exchanges":1,"ads_hits":[],"ssp_checked":1,"ssp_covered_seats":0,"ssp_breakdown":[],"template_group":""},{"domain":"morningstar.com","parent":"Morningstar, Inc.","vertical":"Finance","cert_id":"PART202_RADAR-61C5A1AC100D","payload_sha256_prefix":"61c5a1ac100de134","issued_at":"2026-12-06T14:22:34Z","ads_total":1,"ads_direct":1,"ads_reseller":0,"exchanges":1,"ads_hits":[],"ssp_checked":0,"ssp_covered_seats":0,"ssp_breakdown":[],"template_group":""}];
+    const PARENT_ROLLUPS = [{"parent":"Red Ventures / RVO Health","brand_count":7,"hit_brand_count":4,"total_hit_lines":4,"max_ssp_seats":30,"avg_records":221,"templates":["372-line shared template (4 sites) · L265 mintegral.com"],"hit_summaries":["L265 mintegral.com (10003 RESELLER [CN])"],"verticals":["Finance","Health"],"domains":["greatist.com","healthline.com","medicalnewstoday.com","psychcentral.com","bankrate.com","creditcards.com","healthgrades.com"]},{"parent":"Internet Brands / WebMD (KKR)","brand_count":4,"hit_brand_count":4,"total_hit_lines":4,"max_ssp_seats":27,"avg_records":623,"templates":["623-line shared template (4 sites) · L289 mintegral.com"],"hit_summaries":["L289 mintegral.com (10026 RESELLER [CN])"],"verticals":["Health"],"domains":["emedicinehealth.com","medicinenet.com","rxlist.com","webmd.com"]},{"parent":"Yahoo (Apollo)","brand_count":3,"hit_brand_count":1,"total_hit_lines":2,"max_ssp_seats":27,"avg_records":651,"templates":[],"hit_summaries":["L1240 mintegral.com (10043 RESELLER [CN])","L1364 bigo.sg (tf1ora1ldf RESELLER [CN])"],"verticals":["Finance","News & Publishing","Tech Media"],"domains":["aol.com","engadget.com","yahoo.com"]},{"parent":"Warner Bros. Discovery","brand_count":2,"hit_brand_count":1,"total_hit_lines":1,"max_ssp_seats":33,"avg_records":554,"templates":[],"hit_summaries":["L383 mintegral.com (10043 RESELLER [CN])"],"verticals":["News & Publishing"],"domains":["cnn.com","bleacherreport.com"]},{"parent":"BuzzFeed, Inc.","brand_count":2,"hit_brand_count":1,"total_hit_lines":1,"max_ssp_seats":27,"avg_records":1644,"templates":[],"hit_summaries":["L948 mintegral.com (16124 RESELLER [CN])"],"verticals":["Lifestyle","News & Publishing"],"domains":["huffpost.com","buzzfeed.com"]},{"parent":"Dotdash Meredith / People Inc. (IAC)","brand_count":17,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":386,"templates":["386-line shared template (17 sites)"],"hit_summaries":[],"verticals":["Finance","Health","Lifestyle","News & Publishing"],"domains":["allrecipes.com","bhg.com","eatingwell.com","foodandwine.com","health.com","investopedia.com","marthastewart.com","parents.com","people.com","realsimple.com","shape.com","southernliving.com","thebalancemoney.com","thespruce.com","verywellfit.com","verywellhealth.com","verywellmind.com"]},{"parent":"Hearst Communications","brand_count":13,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":94,"templates":["70-line shared template (11 sites)","223-line shared template (2 sites)"],"hit_summaries":[],"verticals":["Health","Lifestyle","News & Publishing","Tech Media"],"domains":["bicycling.com","chron.com","cosmopolitan.com","delish.com","elle.com","esquire.com","goodhousekeeping.com","menshealth.com","popularmechanics.com","prevention.com","runnersworld.com","sfgate.com","womenshealthmag.com"]},{"parent":"Ziff Davis","brand_count":9,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":38,"avg_records":222,"templates":["283-line shared template (2 sites)"],"hit_summaries":[],"verticals":["Health","Tech Media"],"domains":["everydayhealth.com","babycenter.com","cnet.com","ign.com","lifehacker.com","mashable.com","pcmag.com","whattoexpect.com","zdnet.com"]},{"parent":"Condé Nast (Advance Publications)","brand_count":7,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":33,"avg_records":50,"templates":["49-line shared template (5 sites)","51-line shared template (2 sites)"],"hit_summaries":[],"verticals":["Health","Lifestyle","News & Publishing","Tech Media"],"domains":["arstechnica.com","gq.com","newyorker.com","self.com","vanityfair.com","vogue.com","wired.com"]},{"parent":"News Corp / Dow Jones","brand_count":7,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":38,"avg_records":84,"templates":[],"hit_summaries":[],"verticals":["Finance","News & Publishing","Real Estate"],"domains":["mansionglobal.com","barrons.com","realtor.com","wsj.com","marketwatch.com","nypost.com","pagesix.com"]},{"parent":"Penske Media (PMC)","brand_count":3,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":360,"templates":[],"hit_summaries":[],"verticals":["News & Publishing"],"domains":["hollywoodreporter.com","rollingstone.com","variety.com"]},{"parent":"The Arena Group (Paradium.AI)","brand_count":3,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":364,"templates":[],"hit_summaries":[],"verticals":["Finance","Health","Lifestyle"],"domains":["mensjournal.com","parade.com","thestreet.com"]},{"parent":"Zillow Group","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":38,"avg_records":14,"templates":[],"hit_summaries":[],"verticals":["Real Estate"],"domains":["trulia.com","zillow.com"]},{"parent":"Fox Corporation","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":23,"avg_records":180,"templates":[],"hit_summaries":[],"verticals":["Finance","News & Publishing"],"domains":["foxbusiness.com","foxnews.com"]},{"parent":"NBCUniversal (Comcast)","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":23,"avg_records":198,"templates":[],"hit_summaries":[],"verticals":["Finance","News & Publishing"],"domains":["cnbc.com","nbcnews.com"]},{"parent":"Axel Springer","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":21,"avg_records":117,"templates":[],"hit_summaries":[],"verticals":["Finance","News & Publishing"],"domains":["businessinsider.com","politico.com"]},{"parent":"Francisco Partners","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":130,"templates":[],"hit_summaries":[],"verticals":["Health","News & Publishing"],"domains":["weather.com","myfitnesspal.com"]},{"parent":"Vox Media","brand_count":2,"hit_brand_count":0,"total_hit_lines":0,"max_ssp_seats":15,"avg_records":194,"templates":[],"hit_summaries":[],"verticals":["News & Publishing","Tech Media"],"domains":["theverge.com","vox.com"]}];
 
     /* =========================================================================
      * 3. Shared Helpers & Tabs
@@ -1104,6 +1263,15 @@
     function escHtml(s) {
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
 
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
@@ -1118,10 +1286,252 @@
     }
     tabBtns.forEach(btn => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
     const initHash = (window.location.hash || "").replace("#", "");
-    if (["auditor", "threshold", "index"].includes(initHash)) activateTab(initHash);
+    if (["index", "auditor", "threshold"].includes(initHash)) activateTab(initHash);
 
     /* =========================================================================
-     * 4. Tab 1: Live In-Browser /ads.txt Passive Auditor
+     * 4. Tab 1: 2026 U.S. Top-100 Programmatic Audit Index & Parent Rollups
+     * ========================================================================= */
+
+    const indexKpiRow = document.getElementById("index-kpi-row");
+    const parentRollupGrid = document.getElementById("parent-rollup-grid");
+    const parentSelect = document.getElementById("parent-select");
+    const btnClearParent = document.getElementById("btn-clear-parent");
+    const indexTbody = document.getElementById("index-table-body");
+    const indexSearch = document.getElementById("index-search");
+    const indexCountBadge = document.getElementById("index-count-badge");
+
+    let activeFilter = "all";
+    let activeParent = "";
+    let sortField = "ads_hits";
+    let sortDir = "desc";
+    let lastFilteredRows = VERIFIED_PUBLISHERS.slice();
+
+    const totalPubs = VERIFIED_PUBLISHERS.length;
+    const withAdsHits = VERIFIED_PUBLISHERS.filter(p => p.ads_hits.length > 0).length;
+    const withSspSeats = VERIFIED_PUBLISHERS.filter(p => p.ssp_covered_seats > 0).length;
+    const totalAdsRecords = VERIFIED_PUBLISHERS.reduce((acc, p) => acc + p.ads_total, 0);
+
+    indexKpiRow.innerHTML = `
+      <div class="kpi">
+        <div class="k">Active Programmatic Index</div>
+        <div class="v" style="color:#7dd3fc;">${totalPubs} Publishers</div>
+        <div class="sub">From ${INDEX_META.total_scanned_domains} Ed25519 certs (${INDEX_META.excluded_non_programmatic_count} non-prog filtered)</div>
+      </div>
+      <div class="kpi">
+        <div class="k">/ads.txt &sect;202.209 Matches</div>
+        <div class="v" style="color:#fbbf24;">${withAdsHits} / ${totalPubs} (${Math.round((withAdsHits / totalPubs) * 100)}%)</div>
+        <div class="sub">${INDEX_META.total_hit_lines} lines (${INDEX_META.direct_lines} DIRECT &middot; ${INDEX_META.reseller_lines} RESELLER)</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Upstream SSP sellers.json Exposure</div>
+        <div class="v" style="color:#f87171;">${withSspSeats} / ${totalPubs} (${Math.round((withSspSeats / totalPubs) * 100)}%)</div>
+        <div class="sub">Referencing SSPs with &sect;202.209 partner seats</div>
+      </div>
+      <div class="kpi">
+        <div class="k">Total /ads.txt Lines Parsed</div>
+        <div class="v">${totalAdsRecords.toLocaleString("en-US")}</div>
+        <div class="sub">${INDEX_META.shared_template_sites} sites on exact shared parent templates</div>
+      </div>`;
+
+    function renderParentRollups() {
+      parentRollupGrid.innerHTML = PARENT_ROLLUPS.map(g => {
+        const isSel = activeParent === g.parent;
+        const hitBadge = g.hit_brand_count > 0
+          ? `<span class="badge badge-amber">${g.hit_brand_count}/${g.brand_count} /ads.txt hits (${g.total_hit_lines} ${g.total_hit_lines === 1 ? "line" : "lines"})</span>`
+          : `<span class="badge badge-green">0 /ads.txt lines</span>`;
+        const sspBadgeClass = g.max_ssp_seats >= 25 ? "badge-red" : "badge-cyan";
+        const tplHtml = g.templates.length
+          ? `<div class="parent-template">${g.templates.map(t => escHtml(t)).join("<br/>")}</div>`
+          : (g.hit_summaries.length
+            ? `<div class="parent-template" style="color:#fbbf24;border-color:rgba(245,158,11,0.35);background:rgba(245,158,11,0.08);">${g.hit_summaries.map(h => escHtml(h)).join("<br/>")}</div>`
+            : "");
+        const domPreview = g.domains.slice(0, 6).join(", ") + (g.domains.length > 6 ? ` +${g.domains.length - 6} more` : "");
+        return `
+          <div class="parent-card ${g.hit_brand_count > 0 ? "has-hits" : ""} ${isSel ? "active" : ""}" data-parent="${escHtml(g.parent)}" role="button" tabindex="0" aria-pressed="${isSel ? "true" : "false"}">
+            <div class="parent-card-head">
+              <div class="parent-name">${escHtml(g.parent)}</div>
+              <span class="badge">${g.brand_count} brands</span>
+            </div>
+            <div class="parent-meta">
+              ${hitBadge}
+              <span class="badge ${sspBadgeClass}">Up to ${g.max_ssp_seats} SSP seats</span>
+            </div>
+            ${tplHtml}
+            <div class="parent-domains">${escHtml(domPreview)}</div>
+          </div>`;
+      }).join("");
+
+      parentRollupGrid.querySelectorAll(".parent-card").forEach(card => {
+        const toggle = () => {
+          const p = card.dataset.parent;
+          activeParent = (activeParent === p) ? "" : p;
+          parentSelect.value = activeParent;
+          btnClearParent.style.display = activeParent ? "inline-flex" : "none";
+          renderParentRollups();
+          renderIndexTable();
+        };
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+    }
+
+    function renderIndexTable() {
+      const q = (indexSearch.value || "").trim().toLowerCase();
+      let rows = VERIFIED_PUBLISHERS.filter(p => {
+        if (activeParent && p.parent !== activeParent) return false;
+        if (activeFilter === "ads_hits" && p.ads_hits.length === 0) return false;
+        if (activeFilter === "shared_tpl" && !p.template_group) return false;
+        if (activeFilter === "health" && p.vertical !== "Health") return false;
+        if (activeFilter === "finance" && p.vertical !== "Finance") return false;
+        if (activeFilter === "news" && p.vertical !== "News & Publishing") return false;
+        if (activeFilter === "tech_life" && !["Tech Media", "Lifestyle", "Real Estate"].includes(p.vertical)) return false;
+        if (activeFilter === "ssp_high" && p.ssp_covered_seats < 25) return false;
+        if (!q) return true;
+        const hay = [
+          p.domain, p.parent, p.vertical, p.cert_id, p.payload_sha256_prefix, p.template_group,
+          ...p.ads_hits.map(h => `L${h.line} ${h.exchange} ${h.entity} ${h.seat_id} ${h.rel} ${h.jurisdiction}`),
+          ...p.ssp_breakdown.map(s => s.ssp)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      rows.sort((a, b) => {
+        let cmp = 0;
+        if (sortField === "domain") cmp = a.domain.localeCompare(b.domain);
+        else if (sortField === "vertical") cmp = a.vertical.localeCompare(b.vertical) || a.domain.localeCompare(b.domain);
+        else if (sortField === "ads_total") cmp = a.ads_total - b.ads_total;
+        else if (sortField === "ads_hits") {
+          const ad = a.ads_hits.filter(h => h.rel === "DIRECT").length;
+          const bd = b.ads_hits.filter(h => h.rel === "DIRECT").length;
+          cmp = ad - bd || a.ads_hits.length - b.ads_hits.length || a.ssp_covered_seats - b.ssp_covered_seats || a.ads_total - b.ads_total;
+        }
+        else if (sortField === "ssp_covered_seats") cmp = a.ssp_covered_seats - b.ssp_covered_seats || a.ads_hits.length - b.ads_hits.length || a.ads_total - b.ads_total;
+        return sortDir === "asc" ? cmp : -cmp;
+      });
+
+      lastFilteredRows = rows;
+      indexCountBadge.textContent = `Showing ${rows.length} of ${totalPubs}${activeParent ? ` · ${activeParent}` : ""}`;
+
+      if (!rows.length) {
+        indexTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No verified publisher records match the current search and filter criteria.</td></tr>`;
+        return;
+      }
+
+      indexTbody.innerHTML = rows.map(p => {
+        const adsHitHtml = p.ads_hits.length
+          ? p.ads_hits.map(h => `
+              <div style="margin-bottom:4px;">
+                <span class="badge ${h.rel === "DIRECT" ? "badge-red" : "badge-amber"}">L${h.line} &middot; ${escHtml(h.rel)}</span>
+                <code style="color:#ffffff;font-family:var(--mono);font-size:12px;margin-left:4px;">${escHtml(h.exchange)}</code>
+                <div style="font-size:11.2px;color:var(--text-dim);margin-top:2px;">
+                  Seat <code>${escHtml(h.seat_id)}</code> &middot; ${escHtml(h.entity)} [<code>${escHtml(h.jurisdiction)}</code>]
+                </div>
+              </div>`).join("")
+          : `<span class="badge badge-green">None observed</span>`;
+
+        const sspChips = p.ssp_breakdown.length
+          ? `<div style="margin-top:4px;">${p.ssp_breakdown.map(s => `<span class="ssp-chip">${escHtml(s.ssp)}: <strong>${s.seats}</strong></span>`).join("")}</div>`
+          : `<div style="font-size:11.2px;color:var(--text-muted);margin-top:3px;">${p.ssp_checked === 0 ? "No prioritized SSPs" : `0 observed (${p.ssp_checked} SSP sampled)`}</div>`;
+
+        const sspBadgeClass = p.ssp_covered_seats >= 25 ? "badge-red" : (p.ssp_covered_seats > 0 ? "badge-amber" : "badge-green");
+        const tplBadge = p.template_group
+          ? `<div style="margin-top:4px;"><span class="badge badge-purple" style="font-size:10.3px;padding:2px 7px;">${escHtml(p.template_group)}</span></div>`
+          : "";
+
+        return `
+          <tr>
+            <td>
+              <div style="font-family:var(--mono);font-weight:700;color:#ffffff;">${escHtml(p.domain)}</div>
+              <div style="font-size:11.5px;color:#cbd5e1;margin-top:1px;">${escHtml(p.parent)}</div>
+              <div style="font-size:10.6px;color:var(--text-muted);font-family:var(--mono);">${escHtml(p.issued_at)}</div>
+            </td>
+            <td><span class="badge">${escHtml(p.vertical)}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="cert-btn" data-copy-cert="${escHtml(p.cert_id)}" title="Click to copy Ed25519 Certificate ID">${escHtml(p.cert_id)}</button>
+              <div style="font-family:var(--mono);font-size:10.5px;color:var(--text-muted);margin-top:2px;">sha256:${escHtml(p.payload_sha256_prefix)}&hellip;</div>
+            </td>
+            <td style="font-family:var(--mono);white-space:nowrap;">
+              <strong>${p.ads_total.toLocaleString("en-US")}</strong>
+              <div style="font-size:11px;color:var(--text-muted);">${p.ads_direct}D / ${p.ads_reseller}R &middot; ${p.exchanges} exch</div>
+              ${tplBadge}
+            </td>
+            <td>${adsHitHtml}</td>
+            <td>
+              <span class="badge ${sspBadgeClass}">${p.ssp_covered_seats} ecosystem seats (${p.ssp_checked} SSPs)</span>
+              ${sspChips}
+            </td>
+          </tr>`;
+      }).join("");
+
+      indexTbody.querySelectorAll("[data-copy-cert]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copyCert, btn.dataset.copyCert));
+      });
+    }
+
+    indexSearch.addEventListener("input", renderIndexTable);
+    parentSelect.addEventListener("change", () => {
+      activeParent = parentSelect.value;
+      btnClearParent.style.display = activeParent ? "inline-flex" : "none";
+      renderParentRollups();
+      renderIndexTable();
+    });
+    btnClearParent.addEventListener("click", () => {
+      activeParent = "";
+      parentSelect.value = "";
+      btnClearParent.style.display = "none";
+      renderParentRollups();
+      renderIndexTable();
+    });
+    document.querySelectorAll("#index-filter-pills .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("#index-filter-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderIndexTable();
+      });
+    });
+    document.querySelectorAll("th.sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const f = th.dataset.sort;
+        if (sortField === f) sortDir = sortDir === "desc" ? "asc" : "desc";
+        else { sortField = f; sortDir = f === "domain" || f === "vertical" ? "asc" : "desc"; }
+        renderIndexTable();
+      });
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const header = ["domain","parent_holding_company","vertical","cert_id","payload_sha256_prefix","issued_at_utc","ads_total","ads_direct","ads_reseller","exchanges","template_group","ads_txt_hit_count","ads_txt_hits","ssp_checked","ssp_covered_seats","ssp_breakdown"];
+      const csvEsc = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const lines = [header.join(",")];
+      for (const r of lastFilteredRows) {
+        const hitStr = r.ads_hits.map(h => `L${h.line} ${h.exchange} (${h.seat_id} ${h.rel} [${h.jurisdiction}])`).join("; ");
+        const sspStr = r.ssp_breakdown.map(s => `${s.ssp}:${s.seats}`).join("; ");
+        lines.push([
+          r.domain, r.parent, r.vertical, r.cert_id, r.payload_sha256_prefix, r.issued_at,
+          r.ads_total, r.ads_direct, r.ads_reseller, r.exchanges, r.template_group,
+          r.ads_hits.length, hitStr, r.ssp_checked, r.ssp_covered_seats, sspStr
+        ].map(csvEsc).join(","));
+      }
+      downloadBlob(lines.join("\n") + "\n", "part202_2026_us_top100_audit_index.csv", "text/csv;charset=utf-8");
+    });
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = {
+        schema: "part202.us_top100_index.v2",
+        generated_date_utc: "2026-12-06",
+        disclaimer: OBJECTIVE_DISCLAIMER,
+        corpus_summary: INDEX_META,
+        exported_count: lastFilteredRows.length,
+        publishers: lastFilteredRows
+      };
+      downloadBlob(JSON.stringify(payload, null, 2) + "\n", "part202_2026_us_top100_audit_index.json", "application/json;charset=utf-8");
+    });
+
+    renderParentRollups();
+    renderIndexTable();
+
+    /* =========================================================================
+     * 5. Tab 2: Live In-Browser /ads.txt Passive Auditor
      * ========================================================================= */
 
     const SAMPLE_ADS_TXT = `# Anonymized Publisher /ads.txt Sample (example-health-media.test)
@@ -1353,13 +1763,11 @@ google.com, pub-0000000000009002, DIRECT, f08c47fec0942fa0`;
     const btnFmtJson = document.getElementById("btn-fmt-json");
 
     let reportFmt = "md";
-    let lastReport = null;
     let lastMd = "";
     let lastJson = "";
 
     function runAdsAudit() {
       const rep = parseAdsTxt(adsInput.value);
-      lastReport = rep;
       lastMd = renderAuditMarkdown(rep);
       lastJson = JSON.stringify(rep, null, 2);
 
@@ -1487,13 +1895,7 @@ google.com, pub-0000000000009002, DIRECT, f08c47fec0942fa0`;
       const content = reportFmt === "md" ? lastMd : lastJson;
       const ext = reportFmt === "md" ? "md" : "json";
       const mime = reportFmt === "md" ? "text/markdown;charset=utf-8" : "application/json;charset=utf-8";
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = `part202_audit_report.${ext}`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`Downloaded part202_audit_report.${ext}`);
+      downloadBlob(content, `part202_audit_report.${ext}`, mime);
     });
 
     document.getElementById("btn-load-sample").addEventListener("click", () => { adsInput.value = SAMPLE_ADS_TXT; runAdsAudit(); });
@@ -1505,7 +1907,7 @@ google.com, pub-0000000000009002, DIRECT, f08c47fec0942fa0`;
     runAdsAudit();
 
     /* =========================================================================
-     * 5. Tab 2: 28 CFR §202.206 Rolling 12-Month Bulk Threshold Calculator
+     * 6. Tab 3: 28 CFR §202.206 Rolling 12-Month Bulk Threshold Calculator
      * ========================================================================= */
 
     const CATEGORIES = [
@@ -1595,136 +1997,6 @@ google.com, pub-0000000000009002, DIRECT, f08c47fec0942fa0`;
       });
     });
     updateThresholdCalc();
-
-    /* =========================================================================
-     * 6. Tab 3: 2026 Public U.S. Programmatic Supply-Chain Observation Index
-     * ========================================================================= */
-
-    const indexKpiRow = document.getElementById("index-kpi-row");
-    const indexTbody = document.getElementById("index-table-body");
-    const indexSearch = document.getElementById("index-search");
-    const indexCountBadge = document.getElementById("index-count-badge");
-
-    let activeFilter = "all";
-    let sortField = "ads_hits";
-    let sortDir = "desc";
-
-    const totalPubs = VERIFIED_PUBLISHERS.length;
-    const withAdsHits = VERIFIED_PUBLISHERS.filter(p => p.ads_hits.length > 0).length;
-    const withSspSeats = VERIFIED_PUBLISHERS.filter(p => p.ssp_covered_seats > 0).length;
-    const totalAdsRecords = VERIFIED_PUBLISHERS.reduce((acc, p) => acc + p.ads_total, 0);
-
-    indexKpiRow.innerHTML = `
-      <div class="kpi">
-        <div class="k">Verified U.S. Publishers</div>
-        <div class="v" style="color:#7dd3fc;">${totalPubs}</div>
-        <div class="sub">HTTP 200 /ads.txt &middot; Ed25519 attested</div>
-      </div>
-      <div class="kpi">
-        <div class="k">With /ads.txt Reference Lines</div>
-        <div class="v" style="color:#fbbf24;">${withAdsHits} / ${totalPubs} (${Math.round((withAdsHits / totalPubs) * 100)}%)</div>
-        <div class="sub">Public RESELLER lines to mintegral.com (CN)</div>
-      </div>
-      <div class="kpi">
-        <div class="k">With SSP sellers.json Seats</div>
-        <div class="v" style="color:#f87171;">${withSspSeats} / ${totalPubs} (${Math.round((withSspSeats / totalPubs) * 100)}%)</div>
-        <div class="sub">Upstream SSPs listing &sect;202.209 partner seats</div>
-      </div>
-      <div class="kpi">
-        <div class="k">Total /ads.txt Lines Parsed</div>
-        <div class="v">${totalAdsRecords.toLocaleString("en-US")}</div>
-        <div class="sub">Snapshot date: 2026-12-06 UTC</div>
-      </div>`;
-
-    function renderIndexTable() {
-      const q = (indexSearch.value || "").trim().toLowerCase();
-      let rows = VERIFIED_PUBLISHERS.filter(p => {
-        if (activeFilter === "ads_hits" && p.ads_hits.length === 0) return false;
-        if (activeFilter === "health" && !p.vertical.toLowerCase().includes("health")) return false;
-        if (activeFilter === "finance" && !p.vertical.toLowerCase().includes("finance")) return false;
-        if (activeFilter === "ssp_hits" && p.ssp_covered_seats === 0) return false;
-        if (!q) return true;
-        const hay = [
-          p.domain, p.vertical, p.cert_id,
-          ...p.ads_hits.map(h => `${h.exchange} ${h.entity} ${h.seat_id} ${h.jurisdiction}`),
-          ...p.ssp_breakdown.map(s => s.ssp)
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
-      });
-
-      rows.sort((a, b) => {
-        let cmp = 0;
-        if (sortField === "domain") cmp = a.domain.localeCompare(b.domain);
-        else if (sortField === "vertical") cmp = a.vertical.localeCompare(b.vertical) || a.domain.localeCompare(b.domain);
-        else if (sortField === "ads_total") cmp = a.ads_total - b.ads_total;
-        else if (sortField === "ads_hits") cmp = a.ads_hits.length - b.ads_hits.length || a.ssp_covered_seats - b.ssp_covered_seats || a.ads_total - b.ads_total;
-        else if (sortField === "ssp_covered_seats") cmp = a.ssp_covered_seats - b.ssp_covered_seats || a.ads_hits.length - b.ads_hits.length;
-        return sortDir === "asc" ? cmp : -cmp;
-      });
-
-      indexCountBadge.textContent = `Showing ${rows.length} of ${totalPubs}`;
-
-      if (!rows.length) {
-        indexTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No verified publisher records match the current search filter.</td></tr>`;
-        return;
-      }
-
-      indexTbody.innerHTML = rows.map(p => {
-        const adsHitHtml = p.ads_hits.length
-          ? p.ads_hits.map(h => `
-              <div>
-                <span class="badge badge-amber">L${h.line} &middot; ${escHtml(h.rel)}</span>
-                <code style="color:#ffffff;font-family:var(--mono);font-size:12.2px;margin-left:4px;">${escHtml(h.exchange)}</code>
-                <div style="font-size:11.5px;color:var(--text-dim);margin-top:3px;">
-                  Seat <code>${escHtml(h.seat_id)}</code> &middot; ${escHtml(h.entity)} [<code>${escHtml(h.jurisdiction)}</code>]
-                </div>
-              </div>`).join("")
-          : `<span class="badge badge-green">None observed</span>`;
-
-        const sspChips = p.ssp_breakdown.length
-          ? `<div style="margin-top:5px;">${p.ssp_breakdown.map(s => `<span class="ssp-chip">${escHtml(s.ssp)}: <strong>${s.seats}</strong></span>`).join("")}</div>`
-          : `<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">google.com only (${p.ssp_checked} SSP sampled)</div>`;
-
-        const sspBadgeClass = p.ssp_covered_seats >= 25 ? "badge-red" : (p.ssp_covered_seats > 0 ? "badge-amber" : "badge-green");
-
-        return `
-          <tr>
-            <td>
-              <div style="font-family:var(--mono);font-weight:700;color:#ffffff;">${escHtml(p.domain)}</div>
-              <div style="font-size:11px;color:var(--text-muted);font-family:var(--mono);">${escHtml(p.issued_at)}</div>
-            </td>
-            <td><span class="badge">${escHtml(p.vertical)}</span></td>
-            <td style="font-family:var(--mono);font-size:11.8px;color:#7dd3fc;white-space:nowrap;">${escHtml(p.cert_id)}</td>
-            <td style="font-family:var(--mono);white-space:nowrap;">
-              <strong>${p.ads_total.toLocaleString("en-US")}</strong>
-              <div style="font-size:11px;color:var(--text-muted);">${p.ads_direct}D / ${p.ads_reseller}R &middot; ${p.exchanges} exch</div>
-            </td>
-            <td>${adsHitHtml}</td>
-            <td>
-              <span class="badge ${sspBadgeClass}">${p.ssp_covered_seats} ecosystem seats (${p.ssp_checked} SSPs)</span>
-              ${sspChips}
-            </td>
-          </tr>`;
-      }).join("");
-    }
-
-    indexSearch.addEventListener("input", renderIndexTable);
-    document.querySelectorAll("#index-filter-pills .filter-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll("#index-filter-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
-        renderIndexTable();
-      });
-    });
-    document.querySelectorAll("th.sortable").forEach(th => {
-      th.addEventListener("click", () => {
-        const f = th.dataset.sort;
-        if (sortField === f) sortDir = sortDir === "desc" ? "asc" : "desc";
-        else { sortField = f; sortDir = f === "domain" || f === "vertical" ? "asc" : "desc"; }
-        renderIndexTable();
-      });
-    });
-    renderIndexTable();
   })();
   </script>
 </body>

@@ -1,14 +1,81 @@
-# `part202-audit-lite` — Passive 28 CFR Part 202 `/ads.txt` & SSP `sellers.json` Supply-Chain Exposure Auditor
+# `part202-audit-lite` — 28 CFR Part 202 Passive `/ads.txt` & SSP `sellers.json` Auditor + 2026 U.S. Top-100 Index
 
 [![CI](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/pjrpjr/part202-audit-lite/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/Release-v0.2.0-7c3aed.svg)](https://github.com/pjrpjr/part202-audit-lite/releases/tag/v0.2.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](./LICENSE)
-[![Live Auditor](https://img.shields.io/badge/Live%20Auditor%20%26%202026%20Index-pjrpjr.github.io%2Fpart202--audit--lite-0ea5e9.svg)](https://pjrpjr.github.io/part202-audit-lite/)
+[![2026 Top-100 Index](https://img.shields.io/badge/2026%20U.S.%20Top--100%20Index-122%20Verified%20Publishers-0ea5e9.svg)](https://pjrpjr.github.io/part202-audit-lite/)
 
-> **Try it now in your browser (zero install, 100% client-side):**
-> **[Live Interactive Auditor & 2026 Benchmark Explorer -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)** — Paste any `/ads.txt` for instant passive auditing, calculate `28 CFR §202.206` rolling 12-month bulk thresholds, and explore our verified 2026 U.S. Publisher Supply-Chain Observation Index.
+> **Explore the Live Interactive Index & In-Browser Auditor (zero install, 100% client-side):**
+> **[The 2026 U.S. Top-100 Health, Finance & Publishing 28 CFR Part 202 Programmatic Audit Index -> `https://pjrpjr.github.io/part202-audit-lite/`](https://pjrpjr.github.io/part202-audit-lite/)**
+> Search, filter, and export **122 active programmatic U.S. publishers** (filtered from 173 offline-verifiable Ed25519 certificates), inspect Corporate Parent Holding Company `/ads.txt` template rollups, paste any `/ads.txt` for instant client-side auditing, or calculate `28 CFR §202.206` rolling 12-month bulk thresholds.
 
 > **Instant, passive, zero-dependency supply-chain audit for DOJ 28 CFR Part 202 (EO 14117).**
 > Single-file Python 3 stdlib CLI · Zero pip dependencies · MIT licensed · Strictly factual & anti-defamation safe.
+
+---
+
+## 2026 U.S. Top-100 Health, Finance & Publishing Benchmark Findings (`v0.2.0`)
+
+Captured passively on `2026-12-06 UTC` via direct U.S. read-only HTTP 200 `/ads.txt` and public SSP `/sellers.json` endpoints, backed by **173/173 offline-verifiable Ed25519 certificates** (`0` signature verification failures):
+
+| Benchmark Metric | Observed 2026 Value |
+|---|---|
+| Unique U.S. Domains Scanned & Ed25519 Attested | **173** (`100% VERIFIED_ED25519`) |
+| Active Programmatic Publishers (`/ads.txt` HTTP 200 & `>0` records) | **122** (`34,088` `/ads.txt` lines parsed) |
+| Excluded Non-Programmatic / Blocked / Social-Link-Only Domains | **51** (strict anti-false-positive filter; excludes social-only hits such as `lendingtree.com`, `moneygeek.com`, `policygenius.com`, `seekingalpha.com`, `thepointsguy.com`) |
+| Publishers with Explicit `/ads.txt` `§202.209` Reference Lines | **17 / 122** (14%) — **20 total lines** (1 `DIRECT`, 19 `RESELLER`) |
+| Publishers Referencing Upstream SSPs with `§202.209` Partner Seats | **118 / 122** (97%) |
+| Brands Sharing Exact Corporate Parent `/ads.txt` Templates | **47 brands** across **18 multi-brand holding companies** |
+
+### Key Structural Finding: Shared Corporate `/ads.txt` Templates Multiply Diligence Scope
+
+Programmatic ad-ops teams at major U.S. publishing conglomerates routinely deploy **byte- or line-identical `/ads.txt` templates** across dozens of sibling properties. As a result, a single `§202.209` reference authorization or upstream SSP `sellers.json` configuration repeats across entire corporate portfolios — meaning one holding-company remediation pass covers every sibling brand simultaneously:
+
+| Corporate Parent Holding Company | Verified Brands | `/ads.txt` `§202.209` Hits | Max Upstream SSP Seats | Observed Shared Template / Hit Signature | Sample Verified Brands |
+|---|---:|---|---:|---|---|
+| **Red Ventures / RVO Health** | 7 | **4/7** (4 lines) | Up to **30** | 372-line shared template (4 sites) · L265 mintegral.com | `greatist.com`, `healthline.com`, `medicalnewstoday.com`, `psychcentral.com`, `bankrate.com` (+2 more) |
+| **Internet Brands / WebMD (KKR)** | 4 | **4/4** (4 lines) | Up to **27** | 623-line shared template (4 sites) · L289 mintegral.com | `emedicinehealth.com`, `medicinenet.com`, `rxlist.com`, `webmd.com` |
+| **Yahoo (Apollo)** | 3 | **1/3** (2 lines) | Up to **27** | L1240 mintegral.com (10043 RESELLER [CN]); L1364 bigo.sg (tf1ora1ldf RESELLER [CN]) | `aol.com`, `engadget.com`, `yahoo.com` |
+| **Warner Bros. Discovery** | 2 | **1/2** (1 line) | Up to **33** | L383 mintegral.com (10043 RESELLER [CN]) | `cnn.com`, `bleacherreport.com` |
+| **BuzzFeed, Inc.** | 2 | **1/2** (1 line) | Up to **27** | L948 mintegral.com (16124 RESELLER [CN]) | `huffpost.com`, `buzzfeed.com` |
+| **Dotdash Meredith / People Inc. (IAC)** | 17 | **0/17** (0 lines) | Up to **15** | 386-line shared template (17 sites) | `allrecipes.com`, `bhg.com`, `eatingwell.com`, `foodandwine.com`, `health.com` (+12 more) |
+| **Hearst Communications** | 13 | **0/13** (0 lines) | Up to **15** | 70-line shared template (11 sites); 223-line shared template (2 sites) | `bicycling.com`, `chron.com`, `cosmopolitan.com`, `delish.com`, `elle.com` (+8 more) |
+| **Ziff Davis** | 9 | **0/9** (0 lines) | Up to **38** | 283-line shared template (2 sites) | `everydayhealth.com`, `babycenter.com`, `cnet.com`, `ign.com`, `lifehacker.com` (+4 more) |
+| **Condé Nast (Advance Publications)** | 7 | **0/7** (0 lines) | Up to **33** | 49-line shared template (5 sites); 51-line shared template (2 sites) | `arstechnica.com`, `gq.com`, `newyorker.com`, `self.com`, `vanityfair.com` (+2 more) |
+| **News Corp / Dow Jones** | 7 | **0/7** (0 lines) | Up to **38** | Distinct brand templates | `mansionglobal.com`, `barrons.com`, `realtor.com`, `wsj.com`, `marketwatch.com` (+2 more) |
+| **Penske Media (PMC)** | 3 | **0/3** (0 lines) | Up to **15** | Distinct brand templates | `hollywoodreporter.com`, `rollingstone.com`, `variety.com` |
+| **The Arena Group (Paradium.AI)** | 3 | **0/3** (0 lines) | Up to **15** | Distinct brand templates | `mensjournal.com`, `parade.com`, `thestreet.com` |
+| **Zillow Group** | 2 | **0/2** (0 lines) | Up to **38** | Distinct brand templates | `trulia.com`, `zillow.com` |
+| **Fox Corporation** | 2 | **0/2** (0 lines) | Up to **23** | Distinct brand templates | `foxbusiness.com`, `foxnews.com` |
+| **NBCUniversal (Comcast)** | 2 | **0/2** (0 lines) | Up to **23** | Distinct brand templates | `cnbc.com`, `nbcnews.com` |
+| **Axel Springer** | 2 | **0/2** (0 lines) | Up to **21** | Distinct brand templates | `businessinsider.com`, `politico.com` |
+| **Francisco Partners** | 2 | **0/2** (0 lines) | Up to **15** | Distinct brand templates | `weather.com`, `myfitnesspal.com` |
+| **Vox Media** | 2 | **0/2** (0 lines) | Up to **15** | Distinct brand templates | `theverge.com`, `vox.com` |
+
+### All 17 Verified Publishers with Observed `/ads.txt` `28 CFR §202.209` Reference Lines
+
+| Publisher Domain | Corporate Parent | Vertical | `/ads.txt` Lines | Observed `/ads.txt` Reference Line(s) | Upstream SSP Seats | Verified Ed25519 Cert ID |
+|---|---|---|---:|---|---:|---|
+| `singlecare.com` | RxSense / SingleCare | Health | 762 | L224 `mintegral.com` (`10043` `RESELLER` [`CN`]); L444 `mintegral.com` (`10026` `RESELLER` [`CN`]); L605 `yandex.com` (`a90af27cf576c45e86984e256f43ed23` `DIRECT` [`RU`]) | **27** | `PART202_RADAR-C81C4F76E790` |
+| `aol.com` | Yahoo (Apollo) | News & Publishing | 1,157 | L1240 `mintegral.com` (`10043` `RESELLER` [`CN`]); L1364 `bigo.sg` (`tf1ora1ldf` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-17CFAFB13209` |
+| `cnn.com` | Warner Bros. Discovery | News & Publishing | 860 | L383 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **33** | `PART202_RADAR-696FF21FDB68` |
+| `huffpost.com` | BuzzFeed, Inc. | News & Publishing | 2,513 | L948 `mintegral.com` (`16124` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-9365E273D956` |
+| `espn.com` | The Walt Disney Company | News & Publishing | 828 | L565 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-7277138268FD` |
+| `fortune.com` | Fortune Media | Finance | 753 | L268 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-6297F15BDB3E` |
+| `emedicinehealth.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-005EC8005DC4` |
+| `medicinenet.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-4D970666451C` |
+| `rxlist.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-8022E977E03E` |
+| `webmd.com` | Internet Brands / WebMD (KKR) | Health | 623 | L289 `mintegral.com` (`10026` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-ADC9BB5DAB8B` |
+| `drugs.com` | Drugsite Trust | Health | 480 | L237 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-A5DC943803E4` |
+| `greatist.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-220FED74B094` |
+| `healthline.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-0764A2658CBA` |
+| `medicalnewstoday.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-1B958900C621` |
+| `psychcentral.com` | Red Ventures / RVO Health | Health | 372 | L265 `mintegral.com` (`10003` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-C0163A38B96E` |
+| `barchart.com` | Barchart | Finance | 262 | L70 `mintegral.com` (`10043` `RESELLER` [`CN`]) | **27** | `PART202_RADAR-7A0E06342E45` |
+| `patient.info` | Navigate Health | Health | 524 | L274 `bigo.sg` (`tef1q2vbni` `RESELLER` [`CN`]) | **15** | `PART202_RADAR-3FA2E66C4A50` |
+
+> **Notable High-Exposure Upstream SSP `sellers.json` Observations (`0` direct `/ads.txt` hits, `>=30` upstream SSP partner seats):**
+> `bloomberg.com` (40 seats), `everydayhealth.com` (38 seats), `mansionglobal.com` (38 seats), `nytimes.com` (38 seats), `accuweather.com` (38 seats), `zillow.com` (38 seats), `trulia.com` (38 seats), `barrons.com` (33 seats), `newyorker.com` (33 seats), `vogue.com` (33 seats). Browse and export all **122** verified publishers interactively at **[pjrpjr.github.io/part202-audit-lite](https://pjrpjr.github.io/part202-audit-lite/)**.
 
 ---
 
@@ -123,7 +190,7 @@ python3 part202_audit.py example.com --external-registry ./kharon_entities.json 
 > **Objective Technical Observation Only — Not Legal Advice.**
 > `part202-audit-lite` performs strictly passive, read-only parsing of publicly accessible IAB Tech Lab `/ads.txt` and SSP `/sellers.json` files cross-referenced against publicly verifiable corporate filings (such as SEC Form 20-F and HKEX annual reports) associated with `28 CFR §202.209` jurisdictions.
 >
-> A match in this report **does not** establish legal covered-person status, 50%+ beneficial ownership, actual transmission of U.S. sensitive personal data, threshold exceedance, or regulatory non-compliance. Every generated Markdown and JSON output passes an automated wording guardrail to remain strictly factual and non-accusatory. All legal interpretations and `28 CFR §202.1001` determinations must be performed by qualified legal counsel.
+> A match in this report **does not** establish legal covered-person status, 50%+ beneficial ownership, actual transmission of U.S. sensitive personal data, threshold exceedance, or regulatory non-compliance. Every generated Markdown, HTML, and JSON output passes an automated wording guardrail to remain strictly factual and non-accusatory. All legal interpretations and `28 CFR §202.1001` determinations must be performed by qualified legal counsel.
 
 ---
 
@@ -144,10 +211,10 @@ For U.S. publishers, health/fintech platforms, and enterprise legal teams requir
 1. **Live Multi-Hop `301/302/307` Cookie-Sync & Payload Forensics**: Captures live external scripts, redirect chains, `Set-Cookie` sync headers, MAIDs, SHA-256/MD5 hashed emails, and precise geolocation (`lat`/`lon`) parameters across your web/app properties.
 2. **Ed25519 Cryptographically Signed 10-Year `§202.1101` Chain-of-Custody**: Tamper-evident forensic dossiers signed with offline-verifiable OpenSSL Ed25519 keys for your mandatory 10-year compliance ledger (`28 CFR §202.1101`).
 3. **Lossless Server-Side GTM (`sGTM`) Sanitizer Container**: Importable `sGTM` JSON container that strips MAIDs, precise geolocation coordinates, and plaintext/hashed emails prior to third-party egress **while preserving revenue & attribution parameters** (`gclid`, `fbclid`, `utm_*`, `transaction_id`, `value`, `currency`).
-4. **Automated `28 CFR §202.1001` Written Vendor Compliance Affidavit Generator**: Ready-to-send written due-diligence & non-onward-transfer certification packets mapped to every observed SSP and counterparty.
+4. **Automated `28 CFR §202.1001` Written Vendor Compliance Affidavit Generator**: Ready-to-send written due-diligence & non-onward-transfer certification packets mapped to every observed SSP and counterparty across your entire holding-company portfolio.
 
 **Request a privileged outside-counsel briefing or Kovel technical scoping call:**
-- Open an inquiry at [github.com/pjrpjr/part202-audit-lite/issues](https://github.com/pjrpjr/part202-audit-lite/issues) (tag: `kovel-enterprise-inquiry`), or reach out via the GitHub profile contact at [@pjrpjr](https://github.com/pjrpjr).
+- Submit a structured 30-second inquiry via our [Privileged Kovel Briefing Form](https://github.com/pjrpjr/part202-audit-lite/issues/new?template=kovel-privileged-briefing.yml) (or [github.com/pjrpjr/part202-audit-lite/issues](https://github.com/pjrpjr/part202-audit-lite/issues), tag: `kovel-enterprise-inquiry`), or reach out via [@pjrpjr](https://github.com/pjrpjr).
 - Privacy law firms & outside counsel: white-label Kovel forensic engineering engagements available under direct counsel retention.
 
 ---
