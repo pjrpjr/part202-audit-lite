@@ -1,0 +1,82 @@
+name: "Enterprise Privileged Kovel Briefing (28 CFR Part 202)"
+description: "30-second strictly non-accusatory scoping intake for General Counsel, Privacy Officers, and Outside Counsel"
+title: "[Kovel Briefing] "
+labels:
+  - "kovel-enterprise-inquiry"
+  - "enterprise-inquiry"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Enterprise Privileged Kovel Full Edition — Technical Scoping Intake
+        - **Strictly Factual & Non-Accusatory**: `part202-audit-lite` documents public IAB `/ads.txt` and `sellers.json` declarations only and asserts no legal conclusions.
+        - **Privilege Boundary Notice**: Public GitHub Issues are **not** confidential or attorney-client privileged. Do **not** paste privileged communications, client-confidential findings, or accusatory statements about any publisher or vendor. Use this form strictly to initiate a private outside-counsel / Kovel scoping call.
+
+  - type: dropdown
+    id: counsel_role
+    attributes:
+      label: "Counsel / In-House Role"
+      description: "Primary stakeholder initiating technical scoping."
+      options:
+        - "Outside Privacy / Litigation Counsel (Kovel Retention)"
+        - "General Counsel / Chief Legal Officer"
+        - "VP / Head of Privacy & AdTech Governance"
+        - "CISO / Privacy Engineering Lead"
+        - "Authorized Corporate / Ad-Ops Representative"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain_count
+    attributes:
+      label: "Web / App Property Domain Count"
+      description: "Approximate number of U.S.-facing domains or digital properties in diligence scope."
+      options:
+        - "1 domain"
+        - "2 – 5 domains"
+        - "6 – 20 domains (Multi-Brand Publisher Portfolio)"
+        - "21+ domains (Enterprise / Holding Group)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_vertical
+    attributes:
+      label: "Primary Industry Vertical (§202.206 Threshold Tier)"
+      description: "Helps determine applicable §202.206 rolling 12-month bulk threshold framing."
+      options:
+        - "Digital Health / Healthcare Media (§202.206(f) 10k U.S. persons)"
+        - "Financial / FinTech / Credit Media (§202.206(g) 10k U.S. persons)"
+        - "News / General Consumer Media (§202.206(e) 100k identifiers)"
+        - "Mobile / Precise Geolocation Apps (§202.206(d) 1k U.S. devices)"
+        - "Other / Multi-Vertical"
+    validations:
+      required: false
+
+  - type: input
+    id: private_routing
+    attributes:
+      label: "Preferred Private Channel / Organization Reference (Optional)"
+      description: "Non-confidential routing note (e.g., request direct contact via GitHub handle for private Kovel engagement intake)."
+      placeholder: "e.g., Outside counsel @ Firm LLP — please reply with private intake channel"
+    validations:
+      required: false
+
+  - type: textarea
+    id: scoping_focus
+    attributes:
+      label: "Technical Deliverables Requested (Strictly Non-Accusatory)"
+      description: "Select or describe technical capabilities needed (live 301/302/307 cookie-sync forensics, Ed25519 §202.1101 chain-of-custody ledger, lossless sGTM sanitizer, §202.1001 written vendor diligence packets)."
+      placeholder: "e.g., Interested in live 302 cookie-sync telemetry verification + lossless sGTM container review under counsel retention."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: kovel_confirmations
+    attributes:
+      label: "Kovel Privilege & Strictly Non-Accusatory Confirmation"
+      options:
+        - label: "Strictly Non-Accusatory Scope: I understand this request initiates a strictly factual, passive technical briefing and makes no assertion of legal non-compliance or covered-person liability."
+          required: true
+        - label: "Kovel Privilege Boundary: I acknowledge that public GitHub Issues are non-privileged; I have excluded privileged facts and confidential domain audit reports, and any Kovel privilege framework applies only after formal written engagement with counsel."
+          required: true

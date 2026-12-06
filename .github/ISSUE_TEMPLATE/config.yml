@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Live /ads.txt Auditor & 2026 U.S. Index (Zero Install)"
+    url: "https://pjrpjr.github.io/part202-audit-lite/"
+    about: "Run passive 28 CFR Part 202 /ads.txt auditing, §202.206 bulk threshold math, and browse verified 2026 publisher observations."
+  - name: "Sovereign Proof Hub & Ed25519 Certificate Verifier"
+    url: "https://pjrpjr.github.io/"
+    about: "Explore all 4 Sovereign Proof tools, verified 2026 benchmarks, and the pure-JS Ed25519 / SHA-256 certificate inspector."
